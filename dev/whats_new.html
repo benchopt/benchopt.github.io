@@ -521,6 +521,11 @@ is settable from the CLI (<code class="docutils literal notranslate"><span class
 <section id="fix">
 <h3>FIX<a class="headerlink" href="#fix" title="Link to this heading">#</a></h3>
 <ul class="simple">
+<li><p>Short labels in the report no longer merge names formatted with a
+<code class="docutils literal notranslate"><span class="pre">parameter_template</span></code>, which are kept as is, and never give the same
+label to two names. The results store the names without template, in
+<code class="docutils literal notranslate"><span class="pre">solver_default_name</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset_default_name</span></code> and <code class="docutils literal notranslate"><span class="pre">obj_default_name</span></code>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1053">#1053</a>)</p></li>
 <li><p>The sampling strategy, stopping criterion and <code class="docutils literal notranslate"><span class="pre">get_next</span></code> of a solver are
 resolved for each run, from the solver then the <code class="docutils literal notranslate"><span class="pre">Objective</span></code>, instead of
 being copied on the solver class. A <code class="docutils literal notranslate"><span class="pre">&quot;run_once&quot;</span></code> solver now always runs
