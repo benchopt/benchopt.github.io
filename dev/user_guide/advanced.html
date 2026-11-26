@@ -628,6 +628,21 @@ once and <code class="docutils literal notranslate"><span class="pre">set_data</
 same solver instance, but reloads each dataset for every solver.</p>
 <p>Attributes stored on an instance during a run do not survive a release. The
 warmup described above is kept, so it runs once per solver and process.</p>
+<p>A solver can list in <code class="docutils literal notranslate"><span class="pre">keep_state</span></code> the attributes that do not depend on the
+data, such as model weights. They are kept when the same solver instance runs
+with another dataset or objective, and released with the rest once the runs
+move to another solver:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Solver</span><span class="p">(</span><span class="n">BaseSolver</span><span class="p">):</span>
+    <span class="n">keep_state</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"model"</span><span class="p">,)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_objective</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">load_weights</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>With the default order, each dataset runs all the solvers in turn, so the
+solver changes between runs and the weights are loaded again. Use
+<code class="docutils literal notranslate"><span class="pre">--group-by</span> <span class="pre">solver</span></code> to load them once per solver.</p>
 </section>
 </section>
 

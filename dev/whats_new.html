@@ -546,8 +546,9 @@ and solver, and release it once a run uses another component. Memory no
 longer grows with the number of solvers, and <code class="docutils literal notranslate"><span class="pre">Objective.set_data</span></code> is
 called once per dataset and objective instead of once per run. The front
 node applies the same rule to the runs it sends to other processes. See
-<a class="reference internal" href="user_guide/advanced.html#data-memory"><span class="std std-ref">Data loading and memory</span></a>. By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> and <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a>
-(<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1030">#1030</a>)</p></li>
+<a class="reference internal" href="user_guide/advanced.html#data-memory"><span class="std std-ref">Data loading and memory</span></a>. A solver lists in <code class="docutils literal notranslate"><span class="pre">keep_state</span></code> the attributes that do
+not depend on the data, such as model weights, to keep them across datasets.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> and <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1030">#1030</a>, <a class="reference external" href="https://github.com/benchopt/benchopt/pull/1055">#1055</a>)</p></li>
 <li><p>The “Export LaTeX” button of the HTML report shows the table in a text box
 when the clipboard is unavailable, and no longer adds an extra column. By
 <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1023">#1023</a>)</p></li>
