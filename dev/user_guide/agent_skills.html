@@ -38,7 +38,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
-    <link rel="stylesheet" type="text/css" href="../_static/style.css?v=b70fdc00" />
+    <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ae991a55" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -56,7 +56,7 @@
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/agent_skills';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../_static/benchopt.js?v=2bf30a8d"></script>
+    <script src="../_static/benchopt.js?v=5e0a59ab"></script>
     <link rel="icon" href="../_static/logo_benchopt.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -193,8 +193,8 @@
       
     
     
-    <img src="../_static/logo_benchopt.png" class="logo__image only-light" alt="benchopt logo"/>
-    <img src="../_static/logo_benchopt.png" class="logo__image only-dark pst-js-only" alt="benchopt logo"/>
+    <img src="../_static/logo_benchopt.svg" class="logo__image only-light" alt="benchopt logo"/>
+    <img src="../_static/logo_benchopt_dark.svg" class="logo__image only-dark pst-js-only" alt="benchopt logo"/>
   
   
     <p class="title logo__title">1.10.1dev0</p>
@@ -392,6 +392,7 @@
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-the-skill">Installing the skill</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-a-project-with-your-agent">Start a project with your agent</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keeping-the-skill-up-to-date">Keeping the skill up to date</a></li>
 </ul>
             </nav>
@@ -432,6 +433,17 @@ mode).</p>
 which targets <code class="docutils literal notranslate"><span class="pre">~/.agents/skills/</span></code>:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span class="prompt1">benchopt<span class="w"> </span>sync-skills<span class="w"> </span>--global</span>
 </pre></div></div><p>Use <code class="docutils literal notranslate"><span class="pre">--no-claude</span></code> to skip the <code class="docutils literal notranslate"><span class="pre">.claude/skills</span></code> mirror.</p>
+</section>
+<section id="start-a-project-with-your-agent">
+<h2>Start a project with your agent<a class="headerlink" href="#start-a-project-with-your-agent" title="Link to this heading">#</a></h2>
+<p>To start a benchmark for your project, give this prompt to your coding agent,
+from your project folder:</p>
+<div class="agent-prompt highlight-none notranslate"><div class="highlight"><pre><span></span>Set up a benchopt benchmark for &lt;task&gt;, starting from &lt;the paper, repository or evaluation code I am using&gt;.
+
+Install benchopt in this project's environment if needed (python -m pip install benchopt), run `benchopt sync-skills` in this folder, then read .agents/skills/using-benchopt/SKILL.md and follow it.
+</pre></div>
+</div>
+<p><a class="reference external" href="https://github.com/benchopt/benchopt/blob/main/benchopt/skills/using-benchopt/create.md">See what the agent will do</a>.</p>
 </section>
 <section id="keeping-the-skill-up-to-date">
 <h2>Keeping the skill up to date<a class="headerlink" href="#keeping-the-skill-up-to-date" title="Link to this heading">#</a></h2>
@@ -493,6 +505,7 @@ against <code class="docutils literal notranslate"><span class="pre">benchopt</s
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-the-skill">Installing the skill</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-a-project-with-your-agent">Start a project with your agent</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keeping-the-skill-up-to-date">Keeping the skill up to date</a></li>
 </ul>
   </nav></div>
