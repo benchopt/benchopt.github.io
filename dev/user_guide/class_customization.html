@@ -455,6 +455,20 @@ the same arity:</p>
 </div>
 <p>This keeps <code class="docutils literal notranslate"><span class="pre">n_samples</span></code> and <code class="docutils literal notranslate"><span class="pre">n_features</span></code> paired together, while still
 forming the cartesian product with <code class="docutils literal notranslate"><span class="pre">reg</span></code>.</p>
+<p>A class inherits the <code class="docutils literal notranslate"><span class="pre">parameters</span></code> of its base classes, for instance a base
+class shared by several solvers in <code class="docutils literal notranslate"><span class="pre">benchmark_utils</span></code>. Its own <code class="docutils literal notranslate"><span class="pre">parameters</span></code>
+update the inherited ones, so it only lists the new or changed ones. To drop
+the inherited parameters, set <code class="docutils literal notranslate"><span class="pre">&quot;__inherit__&quot;:</span> <span class="pre">False</span></code> in its <code class="docutils literal notranslate"><span class="pre">parameters</span></code>.
+The classes deriving from it inherit its parameters as usual:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Solver</span><span class="p">(</span><span class="n">StochasticSolver</span><span class="p">):</span>
+    <span class="c1"># Also runs the parameters of `StochasticSolver`, e.g. `batch_size`.</span>
+    <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"step_size"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]}</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">TabularSolver</span><span class="p">(</span><span class="n">BaseFMSolver</span><span class="p">):</span>
+    <span class="c1"># Does not run the parameters of `BaseFMSolver`.</span>
+    <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"__inherit__"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"n_estimators"</span><span class="p">:</span> <span class="p">[</span><span class="mi">8</span><span class="p">]}</span>
+</pre></div>
+</div>
 <p>Parameters can be overridden directly from the command line when selecting an
 objective, dataset, or solver:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><style type="text/css">
@@ -555,6 +569,10 @@ repository, give pip a direct reference after the package name:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">requirements</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'pip::pkg @ git+https://github.com/org/pkg@branch'</span><span class="p">]</span>
 </pre></div>
 </div>
+<p>A class also installs the <code class="docutils literal notranslate"><span class="pre">requirements</span></code> of its base classes, so a base
+class in <code class="docutils literal notranslate"><span class="pre">benchmark_utils</span></code> can declare the dependencies shared by the
+components deriving from it. A list of requirements is added to both lists
+of a <code class="docutils literal notranslate"><span class="pre">{'cpu':</span> <span class="pre">[...],</span> <span class="pre">'gpu':</span> <span class="pre">[...]}</span></code> requirement dict.</p>
 </section>
 <section id="specifying-a-python-version">
 <span id="specify-python-version"></span><h3>Specifying a Python version<a class="headerlink" href="#specifying-a-python-version" title="Link to this heading">#</a></h3>

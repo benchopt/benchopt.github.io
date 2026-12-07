@@ -572,6 +572,11 @@ By <a class="reference external" href="https://github.com/sagnikpal2004">Sagnik 
 <section id="api">
 <h3>API<a class="headerlink" href="#api" title="Link to this heading">#</a></h3>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">requirements</span></code> and <code class="docutils literal notranslate"><span class="pre">parameters</span></code> are merged with those of the base
+classes: a component installs the <code class="docutils literal notranslate"><span class="pre">requirements</span></code> of its bases and runs
+their <code class="docutils literal notranslate"><span class="pre">parameters</span></code>, updated by its own. Set <code class="docutils literal notranslate"><span class="pre">&quot;__inherit__&quot;:</span> <span class="pre">False</span></code> in
+<code class="docutils literal notranslate"><span class="pre">parameters</span></code> to drop the inherited ones. See <a class="reference internal" href="user_guide/class_customization.html#parametrized"><span class="std std-ref">Parametrization</span></a>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1054">#1054</a>)</p></li>
 <li><p>Component classes are represented as <code class="docutils literal notranslate"><span class="pre">Solver&lt;name&gt;</span></code>, e.g. in error
 messages, instead of the default class representation.
 By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1032">#1032</a>)</p></li>
