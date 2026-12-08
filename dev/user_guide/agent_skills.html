@@ -393,6 +393,7 @@
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-the-skill">Installing the skill</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-a-project-with-your-agent">Start a project with your agent</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-the-skill-explicitly">Loading the skill explicitly</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keeping-the-skill-up-to-date">Keeping the skill up to date</a></li>
 </ul>
             </nav>
@@ -444,6 +445,13 @@ Install benchopt in this project's environment if needed (python -m pip install 
 </pre></div>
 </div>
 <p><a class="reference external" href="https://github.com/benchopt/benchopt/blob/main/benchopt/skills/using-benchopt/create.md">See what the agent will do</a>.</p>
+</section>
+<section id="loading-the-skill-explicitly">
+<h2>Loading the skill explicitly<a class="headerlink" href="#loading-the-skill-explicitly" title="Link to this heading">#</a></h2>
+<p>Agents do not always open a skill on their own, and smaller models may go
+straight to the code. With such a model, load the skill explicitly at the
+start of the session: <code class="docutils literal notranslate"><span class="pre">/using-benchopt</span></code> in Claude Code,
+<code class="docutils literal notranslate"><span class="pre">/skill:using-benchopt</span></code> in pi, or the equivalent skill command of your agent.</p>
 </section>
 <section id="keeping-the-skill-up-to-date">
 <h2>Keeping the skill up to date<a class="headerlink" href="#keeping-the-skill-up-to-date" title="Link to this heading">#</a></h2>
@@ -506,6 +514,7 @@ against <code class="docutils literal notranslate"><span class="pre">benchopt</s
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-the-skill">Installing the skill</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#start-a-project-with-your-agent">Start a project with your agent</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#loading-the-skill-explicitly">Loading the skill explicitly</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#keeping-the-skill-up-to-date">Keeping the skill up to date</a></li>
 </ul>
   </nav></div>
