@@ -452,6 +452,15 @@ plot type.</p></li>
 the resulting visualization, and the <code class="code docutils literal notranslate"><span class="pre">plot</span></code> method outputs the data
 necessary to render it.
 The visualization is rendered using either the <code class="docutils literal notranslate"><span class="pre">plotly</span></code> or <code class="docutils literal notranslate"><span class="pre">matplotly</span></code> backend.</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">scatter</span></code>, <code class="docutils literal notranslate"><span class="pre">bar_chart</span></code> and <code class="docutils literal notranslate"><span class="pre">boxplot</span></code> plots, the metadata can also
+contain <code class="code docutils literal notranslate"><span class="pre">style</span></code>, the default style of the plot: a dict of the options of
+the <code class="docutils literal notranslate"><span class="pre">Customize</span> <span class="pre">plot</span></code> panel of the HTML report, as in the <code class="code docutils literal notranslate"><span class="pre">style</span></code> of a
+view (see <span class="xref std std-ref">plot_configs</span>), e.g. the axes <code class="code docutils literal notranslate"><span class="pre">scale</span></code> (“linear”,
+“semilog-x”, “semilog-y” or “loglog”). For instance,
+<code class="code docutils literal notranslate"><span class="pre">{&quot;scale&quot;:</span> <span class="pre">&quot;semilog-y&quot;,</span> <span class="pre">&quot;markers&quot;:</span> <span class="pre">False,</span> <span class="pre">&quot;font_family&quot;:</span> <span class="pre">&quot;serif&quot;}</span></code>.
+The HTML report uses it on the first visit of the plot, and the style of a
+view is relative to it. The matplotlib backend applies it too, and keeps its
+own look for the options it does not set.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BasePlot</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">Plot</span><span class="p">(</span><span class="n">BasePlot</span><span class="p">):</span>
@@ -506,8 +515,15 @@ name shows its description and fixed parameters by default. Set it to
 override this, or to <code class="code docutils literal notranslate"><span class="pre">None</span></code> to hide the icon.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">color</span></code> (optional): The color of the trace.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">marker</span></code> (optional): The marker style of the trace.</p></li>
-<li><p><code class="code docutils literal notranslate"><span class="pre">marker_size</span></code> (optional): The size of the trace markers, 10 by
-default.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">tags</span></code> (optional): A list of strings, e.g. <code class="code docutils literal notranslate"><span class="pre">[&quot;GPU&quot;,</span> <span class="pre">&quot;pareto&quot;]</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">Groups</span></code> tab of the <code class="docutils literal notranslate"><span class="pre">Customize</span> <span class="pre">plot</span></code> panel of the HTML report lists
+groups of traces. A group selects traces from terms, each a tag, a solver
+name or part of one, or <code class="code docutils literal notranslate"><span class="pre">all</span></code>, and shows or hides them, labels them
+next to their last point or not, and dims them or not. Groups are sorted by
+priority: a trace follows the first group it is in. A trace labeled
+with a solver name is also tagged with its base name when several solvers
+share it. A trace tagged <code class="code docutils literal notranslate"><span class="pre">all</span></code>, e.g. a reference line, is never
+selected, and not in the legend.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">y_low</span></code>, <code class="code docutils literal notranslate"><span class="pre">y_high</span></code> (optional): Lists of values to display uncertainty in the plot.
 They will be used to display shaded area around the plot.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">x_low</span></code>, <code class="code docutils literal notranslate"><span class="pre">x_high</span></code> (optional): Lists of values to display uncertainty in the plot.
@@ -519,10 +535,10 @@ x_low/x_high, but not both.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">title</span></code>: The title of the plot.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">xlabel</span></code>: The label of the x-axis.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">ylabel</span></code>: The label of the y-axis.</p></li>
-<li><p><code class="code docutils literal notranslate"><span class="pre">grid</span></code> (optional, default=True): Whether to show grid lines in the plot.
-This only affects the matplotlib backend, not the html page.</p></li>
-<li><p><code class="code docutils literal notranslate"><span class="pre">scale</span></code> (optional, default=”loglog”): The scale of the axes in the matplotlib backend,
-can be either “linear”, “semilog-x”, “semilog-y” or “loglog”.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">highlight</span></code> (optional): A term or list of terms, see <code class="code docutils literal notranslate"><span class="pre">tags</span></code>
+above, e.g. to point at the best solvers. The matching traces are labelled
+by default, and the others dimmed. The groups of the <code class="docutils literal notranslate"><span class="pre">Customize</span> <span class="pre">plot</span></code>
+panel, and views, take precedence.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">dataset</span><span class="p">,</span> <span class="n">objective</span><span class="p">,</span> <span class="n">my_parameter</span><span class="p">,</span> <span class="n">solver</span><span class="p">):</span>
     <span class="c1"># Filter the dataframe</span>
@@ -575,8 +591,6 @@ scatter points. The dictionary should contain:</p>
 <ul class="simple">
 <li><p><code class="code docutils literal notranslate"><span class="pre">title</span></code>: The title of the plot.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">ylabel</span></code>: The label of the y-axis.</p></li>
-<li><p><code class="code docutils literal notranslate"><span class="pre">grid</span></code> (optional, default=True): Whether to show grid lines on the y-axis in the plot.
-This only affects the matplotlib backend, not the html page.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">dataset</span><span class="p">,</span> <span class="n">objective</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
     <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
@@ -617,13 +631,6 @@ where each dictionary represents a box. Each dictionary should contain:</p>
 <li><p><code class="code docutils literal notranslate"><span class="pre">title</span></code>: The title of the plot.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">xlabel</span></code>: The label of the x-axis.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">ylabel</span></code>: The label of the y-axis.</p></li>
-<li><p><code class="code docutils literal notranslate"><span class="pre">grid</span></code> (optional, default=True): Whether to show grid lines on the y-axis in the plot.
-This only affects the matplotlib backend, not the html page.</p></li>
-<li><p><code class="code docutils literal notranslate"><span class="pre">box_width</span></code> (optional, default=0.6): The width of the boxes, only affects
-the matplotlib backend, not the html page.</p></li>
-<li><p><code class="code docutils literal notranslate"><span class="pre">showfliers</span></code> (optional, default=False): Whether to show fliers in the boxplot.
-Fliers are points that are outside the whiskers of the boxplot, which represent
-outliers in the data. This only affects the matplotlib backend, not the html page.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">dataset</span><span class="p">,</span> <span class="n">objective</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
     <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>

@@ -607,11 +607,21 @@ e.g. some of the default plots. By <a class="reference external" href="https://w
 <section id="plot">
 <h3>PLOT<a class="headerlink" href="#plot" title="Link to this heading">#</a></h3>
 <ul class="simple">
+<li><p>A <code class="docutils literal notranslate"><span class="pre">Customize</span> <span class="pre">plot</span></code> panel in the HTML report sets the style of the
+figure. The scale, quantiles toggle and figure size options moved there.
+Each plot keeps its style, and views save it. The <code class="docutils literal notranslate"><span class="pre">style</span></code> can be set
+using <code class="docutils literal notranslate"><span class="pre">get_metadata</span></code> or in a view, with old styling options <code class="docutils literal notranslate"><span class="pre">grid</span></code>,
+<code class="docutils literal notranslate"><span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">with_quantiles</span></code>, <code class="docutils literal notranslate"><span class="pre">box_width</span></code> and <code class="docutils literal notranslate"><span class="pre">showfliers</span></code> read with a
+warning.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> &amp; <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1061">#1061</a>)</p></li>
+<li><p>Traces of custom <code class="docutils literal notranslate"><span class="pre">scatter</span></code> plots can have <code class="docutils literal notranslate"><span class="pre">tags</span></code>, that allow selection
+in <code class="docutils literal notranslate"><span class="pre">Customize</span> <span class="pre">plot</span></code> panel and in views. Extra tags are automatically
+created for traces from the same base components. The plot metadata sets
+the traces labelled by default with <code class="docutils literal notranslate"><span class="pre">highlight</span></code>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> &amp; <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1061">#1061</a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">plot</span> <span class="pre">--html-template</span></code> renders the HTML result page with a
 custom Mako template. The template gets the results in <code class="docutils literal notranslate"><span class="pre">result['df']</span></code>.
 By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1058">#1058</a>)</p></li>
-<li><p>Custom <code class="docutils literal notranslate"><span class="pre">scatter</span></code> plots can set the size of a trace’s markers with
-<code class="docutils literal notranslate"><span class="pre">marker_size</span></code>. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1052">#1052</a>)</p></li>
 <li><p>The “Suboptimal Curve” and “Relative Curve” toggles are replaced by a
 <code class="docutils literal notranslate"><span class="pre">Y_axis</span></code> option of the <code class="docutils literal notranslate"><span class="pre">objective_curve</span></code> plot, so they no longer apply
 to custom scatter plots. Views using the deprecated <code class="docutils literal notranslate"><span class="pre">suboptimal_curve</span></code>

@@ -1727,6 +1727,15 @@ input:checked+.slider:before {
   transform: translateX(var(--slider-on));
 }
 
+/* Unset, e.g. left to the next groups: the knob in the middle. */
+input:indeterminate+.slider {
+  background-color: #e5e7eb;
+}
+
+input:indeterminate+.slider:before {
+  transform: translateX(calc(var(--slider-on) / 2));
+}
+
 .slider.round {
   border-radius: var(--slider-height);
 }
@@ -2003,162 +2012,54 @@ g.hovertext:has(path + [data-unformatted*="lower fence"])
     display: none;
 }
 
-/* Plot containers: fixed default size, freely resizable by dragging an
-   edge/corner or typing a size. Same behavior on phones and desktop -- a fixed
-   default plays better with drag-resize than the old per-orientation aspect
-   ratios (which fight the explicit width/height a drag sets). */
+/* Plot containers: as wide as the page, with a fixed height. A figure with an
+   aspect ratio set from the style panel fits in this box. */
 #plot_with_legend_container,
 #plot_container.js-plotly-plot {
+  --fig-height: 600px;
   aspect-ratio: auto;
   min-height: 200px;
   max-height: none;
-  height: 600px; /* default height, freely resizable down to min-height */
-  /* flex:none so dragged/typed sizes stick instead of being stretched by the
-     flex layout; position:relative anchors the edge resize handles; max-width
-     keeps the figure (and its right handle) clear of the scrollbar. */
+  height: var(--fig-height);
+  /* flex:none so the height sticks instead of being stretched by the flex
+     layout; max-width keeps the figure clear of the scrollbar. */
   flex: none;
-  position: relative;
   /* Margin, not padding, so it stays outside the box Plotly measures. */
   margin: 1.5rem;
   max-width: calc(100% - 4rem); /* 3rem of margin + 1rem clear of the scrollbar */
 }
 
-/* Drag handles on the right, bottom, and bottom-right corner of the figure. */
+/* Drag handle on the right edge of the legend, to set its width. */
 .resize-handle {
   position: absolute;
   z-index: 5;
-  background: transparent;
-  transition: background 0.15s;
-  touch-action: none; /* so a touch-drag resizes instead of scrolling the page */
-}
-/* Fatter edge handles on touch devices -- 8px is too thin for a fingertip. */
-@media (pointer: coarse) {
-  .resize-handle-x { width: 16px; }
-  .resize-handle-y { height: 16px; }
-}
-.resize-handle:hover {
-  background: rgba(59, 130, 246, 0.35);
-}
-/* Hovering the diagonal corner highlights both edge handles too. */
-:has(> .resize-handle-xy:hover) > .resize-handle-x,
-:has(> .resize-handle-xy:hover) > .resize-handle-y {
-  background: rgba(59, 130, 246, 0.35);
-}
-.resize-handle-x {
   top: 0;
   right: 0;
   width: 8px;
   height: 100%;
   cursor: ew-resize;
+  background: transparent;
+  transition: background 0.15s;
+  touch-action: none; /* so a touch-drag resizes instead of scrolling the page */
 }
-.resize-handle-y {
-  left: 0;
-  bottom: 0;
-  height: 8px;
-  width: 100%;
-  cursor: ns-resize;
+/* Fatter on touch devices -- 8px is too thin for a fingertip. */
+@media (pointer: coarse) {
+  .resize-handle { width: 16px; }
 }
-/* Centered grip lines so the edges read as draggable. */
-.resize-handle-x::after,
-.resize-handle-y::after {
+.resize-handle:hover {
+  background: rgba(59, 130, 246, 0.35);
+}
+/* Centered grip line so the edge reads as draggable. */
+.resize-handle::after {
   content: "";
   position: absolute;
   top: 50%;
   left: 50%;
+  width: 2px;
+  height: 30px;
   transform: translate(-50%, -50%);
   background: rgba(59, 130, 246, 0.7);
   border-radius: 2px;
-}
-.resize-handle-x::after { width: 2px; height: 30px; }
-.resize-handle-y::after { width: 30px; height: 2px; }
-
-/* Diagonal corner handle, resizes both dimensions at once. */
-.resize-handle-xy {
-  right: 0;
-  bottom: 0;
-  width: 16px;
-  height: 16px;
-  z-index: 6; /* above the edge handles it overlaps */
-  background: transparent;
-  cursor: nwse-resize;
-}
-.resize-handle-xy:hover { background: transparent; }
-.resize-handle-xy::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(135deg,
-    transparent 0 46%,
-    rgba(59, 130, 246, 0.7) 46% 54%,
-    transparent 54% 70%,
-    rgba(59, 130, 246, 0.7) 70% 78%,
-    transparent 78%);
-}
-
-/* Shift the figure's own handles out into its margin, so they sit beside the
-   plot instead of over it. Scoped to the figure divs: the legend carries a
-   .resize-handle-x too, and that one belongs on the legend's edge. */
-#plot_container,
-#plot_with_legend_container {
-  --handle: 10px;      /* thickness of the drag bands */
-  --handle-xy: 20px;   /* corner grip */
-  --handle-gap: 4px;   /* clear space between a band and the plot */
-  --handle-offset: calc(-1 * (var(--handle) + var(--handle-gap)));
-}
-#plot_container > .resize-handle-x,
-#plot_with_legend_container > .resize-handle-x {
-  right: var(--handle-offset);
-  width: var(--handle);
-}
-#plot_container > .resize-handle-y,
-#plot_with_legend_container > .resize-handle-y {
-  bottom: var(--handle-offset);
-  height: var(--handle);
-}
-#plot_container > .resize-handle-xy,
-#plot_with_legend_container > .resize-handle-xy {
-  right: var(--handle-offset);
-  bottom: var(--handle-offset);
-  width: var(--handle-xy);
-  height: var(--handle-xy);
-}
-
-/* Compact size readout, tucked into the figure's bottom-right corner (the
-   handles sit outside it). Stays out of the way until you hover the figure or
-   drag a handle. JS appends it into the current figure div. */
-#figsize_controls {
-  position: absolute;
-  bottom: 0.5rem;
-  right: 0.5rem;
-  z-index: 7;
-  gap: 0.25rem;
-  padding: 0.15rem 0.4rem;
-  font-size: 0.75rem;
-  color: #6b7280;
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid #e5e7eb;
-  border-radius: 0.375rem;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.15s;
-}
-#plot_container:hover > #figsize_controls,
-#plot_with_legend_container:hover > #figsize_controls,
-#plot_container.resizing > #figsize_controls,
-#plot_with_legend_container.resizing > #figsize_controls {
-  opacity: 1;
-  pointer-events: auto;
-}
-#figsize_controls input {
-  width: 4rem;
-  padding: 0.05rem 0.3rem;
-  background: #fff;
-  border: 1px solid #d1d5db;
-  border-radius: 0.25rem;
-}
-#figsize_controls .unit {
-  color: #9ca3af;
 }
 
 /* Dropdown next to the PDF button: what to put in the exported file.
@@ -2189,6 +2090,154 @@ g.hovertext:has(path + [data-unformatted*="lower fence"])
 .pdf-menu a:hover {
   background-color: #f3f4f6;
 }
+
+/*----------------------------------------*/
+/***** Style panel *****/
+/*----------------------------------------*/
+
+/* Toggle button of the sidebar, lit while the panel is open. */
+.style-panel-toggle a {
+  background-color: #4b5563;
+  border: 1px solid #6b7280;
+}
+.style-panel-toggle a:hover {
+  background-color: #6b7280;
+}
+.style-panel-toggle.active a {
+  background-color: #1f2937;
+  border-color: #60a5fa;
+}
+
+/* The plot and, on its right, the panel. */
+#plot_row {
+  display: flex;
+  flex: 1 1 0%;
+}
+#style_panel {
+  flex: none;
+  width: 20rem;
+  font-size: 0.875rem;
+  color: #374151;
+  background: #f9fafb;
+  border-left: 1px solid #e5e7eb;
+}
+/* On small screens, the panel goes above the plot. */
+@media (max-width: 1023px) {
+  #plot_row { flex-direction: column-reverse; }
+  #style_panel {
+    width: auto;
+    border-left: 0;
+    border-bottom: 1px solid #e5e7eb;
+  }
+}
+
+#style_panel header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  font-weight: 500;
+  color: #111827;
+  border-bottom: 1px solid #e5e7eb;
+}
+#style_panel header span { flex: 1; }
+#style_panel header button { color: #6b7280; }
+#style_panel header button:hover { color: #111827; }
+
+/* Tabs, underlined like the plot views. */
+#style_tabs {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+#style_tabs button {
+  padding: 0.5rem 0.25rem;
+  margin-bottom: -1px;
+  color: #6b7280;
+  border-bottom: 2px solid transparent;
+}
+#style_tabs button:hover { color: #374151; border-color: #d1d5db; }
+#style_tabs button.active { color: #2563eb; border-color: #2563eb; }
+
+/* Foldable sections. Their content, and the options under a title, are
+   indented along a guide line. */
+#style_tree { padding: 0.5rem 1rem 1rem; }
+.style-section { margin-top: 0.5rem; }
+.style-section summary {
+  padding: 0.35rem 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #6b7280;
+  cursor: pointer;
+  user-select: none;
+}
+.style-section summary::marker { color: #9ca3af; }
+.style-children {
+  margin-left: 0.3rem;
+  padding-left: 0.85rem;
+  border-left: 1px solid #d1d5db;
+}
+.style-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.25rem 0;
+}
+.style-children[inert] { opacity: 0.4; }
+/* Title of a group of options. */
+.style-branch > .style-row > span { font-weight: 500; }
+.style-row > input,
+.style-row > select {
+  width: 8rem;
+  padding: 0.1rem 0.35rem;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.25rem;
+}
+/* Options changed from their default. */
+.style-row:has(.modified) > span { color: #2563eb; }
+
+/* Groups tab: the button to add a group, then a card per group. */
+#group-form-group { padding: 1rem; }
+#group-form-group > p {
+  margin: 0.5rem 0 0.75rem;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+.group-add {
+  width: 100%;
+  padding: 0.35rem;
+  color: #4b5563;
+  border: 1px dashed #9ca3af;
+  border-radius: 0.375rem;
+}
+.group-add:hover { color: #2563eb; border-color: #2563eb; }
+.group-card {
+  padding: 0.35rem 0.75rem 0.5rem;
+  margin-bottom: 0.75rem;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.375rem;
+}
+.group-card > .style-row:first-child > span { font-weight: 500; }
+/* Number of curves in the group, after its name. */
+.group-card [data-hint]::after {
+  content: attr(data-hint);
+  margin-left: 0.5rem;
+  font-weight: 400;
+  color: #9ca3af;
+}
+/* Move up, move down and remove. */
+.group-tools { display: flex; gap: 0.5rem; }
+.group-tools button { padding: 0 0.1rem; line-height: 1; color: #6b7280; }
+.group-tools button:hover { color: #2563eb; }
+.group-tools button:last-child:hover { color: #dc2626; }
+.group-tools button:disabled { visibility: hidden; }
 
 /* Image grid: no boxes, images keep their own aspect ratio */
 .image-title {
@@ -2360,7 +2409,7 @@ g.hovertext:has(path + [data-unformatted*="lower fence"])
                     <div class="mt-8 px-8">
                         <label for="plot_kind" class="block text-sm font-medium text-white">Chart type</label>
                         <div class="mt-1 rounded-md shadow-sm">
-                            <select id="plot_kind" class="focus:ring-blue-500 focus:border-blue-500 block w-full h-8 px-4 sm:text-sm border-gray-300 rounded-md" onchange="setState({plot_kind: this.value, scale: (this.value === 'boxplot' || this.value === 'bar_chart' ? 'linear' : state().scale)})">
+                            <select id="plot_kind" class="focus:ring-blue-500 focus:border-blue-500 block w-full h-8 px-4 sm:text-sm border-gray-300 rounded-md" onchange="setState({plot_kind: this.value})">
                                 <option value="objective_curve">
                                     Objective curve
                                 </option>
@@ -2377,27 +2426,6 @@ g.hovertext:has(path + [data-unformatted*="lower fence"])
                         </div>
                     </div>
                     <div class="flex-1 flex flex-col">
-                        <div id="scale-form-group" class="mt-8 px-8">
-                            <label for="change_scale" class="block text-sm font-medium text-white">Scale</label>
-                            <div class="mt-1 rounded-md shadow-sm">
-                                <select id="change_scale" class="focus:ring-blue-500 focus:border-blue-500 block w-full h-8 px-4 sm:text-sm border-gray-300 rounded-md" onchange="setState({scale: this.value})">
-                                    <option value="linear">linear</option>
-                                    <!-- Options for other plots -->
-                                    <option class="other_plot_option" value="semilog-y">semilog-y</option>
-                                    <option class="other_plot_option" value="semilog-x">semilog-x</option>
-                                    <option class="other_plot_option" value="loglog">loglog</option>
-                                    <!-- Option for boxplot -->
-                                    <option class="boxplot_option" value="log">log</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div id="change-shades-form-group" class="flex items-center justify-between mt-8 px-8">
-                            <div class="block text-sm font-medium text-white">Quantiles</div>
-                            <label class="block switch">
-                                <input id="change_shades" type="checkbox" checked onchange="setState({with_quantiles: this.checked})">
-                                <span class="slider round"></span>
-                            </label>
-                        </div>
                             <div id="objective_curve-custom-params-container">
                                 <div id="objective_curve_dataset_form_group" class="mt-8 px-8">
                                     <label for="change_objective_curve_dataset" class="block text-sm font-medium text-white">
@@ -2572,6 +2600,15 @@ g.hovertext:has(path + [data-unformatted*="lower fence"])
                                     </div>
                                 </div>
                             </div>
+                        <!-- Opens the style panel, on the right of the plot -->
+                        <div class="style-panel-toggle mt-8 px-8">
+                            <a href="#" class="w-full inline-flex items-center justify-center px-4 py-2 space-x-2 rounded-md shadow-sm text-sm font-medium text-white" onclick="return toggleStylePanel()">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+                            </svg>
+                            <span>Customize plot</span>
+                            </a>
+                        </div>
                         <div class="flex items-center justify-between mt-8 px-8">
                             <a href="#" class="w-full inline-flex items-center justify-center px-4 py-2 space-x-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" onclick="return saveView()">
                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
@@ -2626,7 +2663,7 @@ g.hovertext:has(path + [data-unformatted*="lower fence"])
                             <a href="https://github.com/benchopt/benchopt" class="text-white block px-3 py-2 rounded-md text-base font-medium">Github</a>
                             <a href="#" class="text-white block px-3 py-2 rounded-md text-base font-medium" onclick="return exportConfigs()">Download config</a>
                             <a href="#" class="text-white block px-3 py-2 rounded-md text-base font-medium" onclick="return exportHTML()">Download HTML</a>
-                            <a href="benchopt_run_2026-12-08_12h46m39.parquet" class="text-white block px-3 py-2 rounded-md text-base font-medium">Download data</a>
+                            <a href="benchopt_run_2026-12-08_16h04m29.parquet" class="text-white block px-3 py-2 rounded-md text-base font-medium">Download data</a>
                             <span class="pdf-export-btn relative inline-flex items-center">
                                 <a href="#" class="text-white block px-3 py-2 rounded-md text-base font-medium" onclick="return exportPDF()">Download PDF</a>
                                 <a href="#" title="Choose what to download" class="pdf-legend-choice text-white px-1" onclick="return togglePDFMenu(event)">
@@ -2673,34 +2710,13 @@ g.hovertext:has(path + [data-unformatted*="lower fence"])
                             <div class="px-8">
                                 <label for="plot_kind" class="block text-sm font-medium text-white">Chart type</label>
                                 <div class="mt-1 rounded-md shadow-sm">
-                                    <select id="plot_kind" class="focus:ring-blue-500 focus:border-blue-500 block w-full h-8 px-4 sm:text-sm border-gray-300 rounded-md" onchange="setState({plot_kind: this.value, scale: (this.value === 'boxplot' || this.value  === 'bar_chart' ? 'linear' : state().scale)})">
+                                    <select id="plot_kind" class="focus:ring-blue-500 focus:border-blue-500 block w-full h-8 px-4 sm:text-sm border-gray-300 rounded-md" onchange="setState({plot_kind: this.value})">
                                         <option value="objective_curve">objective_curve</option>
                                         <option value="bar_chart">bar_chart</option>
                                         <option value="boxplot">boxplot</option>
                                         <option value="table">table</option>
                                     </select>
                                 </div>
-                            </div>
-                            <div id="scale-form-group" class="px-8">
-                                <label for="change_scale" class="block text-sm font-medium text-white">Scale</label>
-                                <div class="mt-1 rounded-md shadow-sm">
-                                    <select id="change_scale" class="focus:ring-blue-500 focus:border-blue-500 block w-full h-8 px-4 sm:text-sm border-gray-300 rounded-md" onchange="setState({scale: this.value})">
-                                        <option value="linear">linear</option>
-                                        <!-- Options for other plots -->
-                                        <option class="other_plot_option" value="semilog-y">semilog-y</option>
-                                        <option class="other_plot_option" value="semilog-x">semilog-x</option>
-                                        <option class="other_plot_option" value="loglog">loglog</option>
-                                        <!-- Option for boxplot -->
-                                        <option class="boxplot_option" value="log">log</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div id="change-shades-form-group" class="flex items-center justify-between mt-8 px-8">
-                                <div class="block text-sm font-medium text-white">Quantiles</div>
-                                <label class="block switch">
-                                    <input id="change_shades" type="checkbox" checked onchange="setState({with_quantiles: this.checked})">
-                                    <span class="slider round"></span>
-                                </label>
                             </div>
                             <div>
                             <div>
@@ -2879,6 +2895,14 @@ g.hovertext:has(path + [data-unformatted*="lower fence"])
                                     </div>
                                 </div>
                             </div>
+                            <div class="style-panel-toggle mt-8 px-8">
+                                <a href="#" class="w-full inline-flex items-center px-4 py-2 space-x-2 rounded-md shadow-sm text-sm font-medium text-white" onclick="document.getElementById('mobile-plot-form').style.display = 'none'; return toggleStylePanel()">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+                                    </svg>
+                                    <span>Customize plot</span>
+                                </a>
+                            </div>
                             <div class="flex items-center justify-between mt-8 px-8">
                                 <a href="#"
                                    class="w-full inline-flex items-center px-4 py-2 space-x-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
@@ -2937,7 +2961,7 @@ g.hovertext:has(path + [data-unformatted*="lower fence"])
                         </span>
 
                         <span>
-                            <a href="benchopt_run_2026-12-08_12h46m39.parquet" class="inline-flex items-center px-4 py-2 space-x-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                            <a href="benchopt_run_2026-12-08_16h04m29.parquet" class="inline-flex items-center px-4 py-2 space-x-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                                 </svg>
@@ -2998,28 +3022,43 @@ g.hovertext:has(path + [data-unformatted*="lower fence"])
                     </div>
                 </div>
 
-                <!-- Figure size overlay: tucked into the figure corner, revealed on hover (or while dragging, on touch). JS anchors it to the current figure. -->
-                <div id="figsize_controls" class="hidden items-center" title="Figure size (px)">
-                    <input id="figsize_width" type="number" min="200" step="10" onchange="setFigSize()" title="Width (px)">
-                    <span>×</span>
-                    <input id="figsize_height" type="number" min="200" step="10" onchange="setFigSize()" title="Height (px)">
-                    <span class="unit">px</span>
-                </div>
-
-                <!-- Plot -->
-                <div id="table_container" class="flex flex-col flex-1 gap-4 p-10">
-                </div>
-                <div id="image_container" class="flex flex-col flex-1 p-10">
-                </div>
-                <div id="plot_container" class="flex flex-col flex-1">
-                    <div id="plot_with_legend_container" class="flex-1"></div>
-                    <div id="legend_container" class="pb-10 bg-slate-200">
-                        <div class="px-10 mb-4 mt-4 text-base font-medium text-gray-700">
-                            Solvers
-                            <span class="text-sm font-medium text-gray-400">(Click on a solver to hide it or double click to hide all the others)</span>
+                <!-- Plot, with the style panel on its right -->
+                <div id="plot_row">
+                    <div class="flex flex-col flex-1 min-w-0">
+                        <div id="table_container" class="flex flex-col flex-1 gap-4 p-10">
                         </div>
-                        <div id="plot_legend" class="px-10 space-r-2"></div>
+                        <div id="image_container" class="flex flex-col flex-1 p-10">
+                        </div>
+                        <div id="plot_container" class="flex flex-col flex-1">
+                            <div id="plot_with_legend_container" class="flex-1"></div>
+                            <div id="legend_container" class="pb-10 bg-slate-200">
+                                <div class="px-10 mb-4 mt-4 text-base font-medium text-gray-700">
+                                    Solvers
+                                    <span class="text-sm font-medium text-gray-400">(Click on a solver to hide it or double click to hide all the others)</span>
+                                    <span id="legend_group_summary" class="text-sm font-medium text-gray-700" style="margin-left: 1.5rem"></span>
+                                </div>
+                                <div id="plot_legend" class="px-10 space-r-2"></div>
+                            </div>
+                        </div>
                     </div>
+                    <!-- Style panel: its options are built by JS from STYLE_TREE -->
+                    <aside id="style_panel" style="display: none">
+                        <header>
+                            <span>Customize plot</span>
+                            <button type="button" aria-label="Close" onclick="toggleStylePanel(false)">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </button>
+                        </header>
+                        <!-- Tabs: the style options, and the groups of curves (scatter only) -->
+                        <nav id="style_tabs">
+                            <button type="button" data-tab="style" onclick="setStyleTab('style')">Style</button>
+                            <button type="button" data-tab="groups" onclick="setStyleTab('groups')">Groups</button>
+                        </nav>
+                        <div id="style_tree"></div>
+                        <div id="group-form-group"></div>
+                    </aside>
                 </div>
             </div>
         </div>
@@ -3052,7 +3091,7 @@ g.hovertext:has(path + [data-unformatted*="lower fence"])
                                             <li> <b>CPU</b>: 2 </li>
                                             <li> <b>RAM (GB)</b>: 4 </li>
                                             <li> <b>platform</b>: Linux7.0.0-1017-aws-x86_64 </li>
-                                            <li> <b>processor</b>: Intel(R) Xeon(R) Platinum 8223CL CPU @ 3.00GHz </li>
+                                            <li> <b>processor</b>: Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz </li>
                                             
                                             <li> <b>numpy</b>: 2.5.5 </li>
                                             
@@ -3122,16 +3161,13 @@ g.hovertext:has(path + [data-unformatted*="lower fence"])
         </script>
         <!-- Manage plot -->
         <script>
-            window._plots = {"objective_curve": {"objective_curve_simulated_Quadratic_objective_value_Time_Objective": {"title": "Quadratic<br />Data: simulated ", "xlabel": "Time", "ylabel": "Objective", "type": "scatter", "data": [{"x": [2.778000180114759e-06, 2.3896500351838768e-05, 3.674600066005951e-05, 4.677450078816037e-05, 5.64580004720483e-05, 7.017050074864528e-05, 8.609700125816744e-05, 0.00010588600162009243, 0.0001306530011788709, 0.00016464250120407087, 0.00021502450135812978, 0.0002904115012825059, 0.00039661400205659447, 0.0005723700028283929, 0.0008004405058272823, 0.0011577185041460325, 0.0016864774997884524, 0.0024988960003611282, 0.0036875905016131583, 0.0054176670009837835, 0.008001305001471337], "y": [4.0437536241078265, 4.039709870483718, 4.035670160613235, 4.031634490452621, 4.027602855962168, 4.019551677853101, 4.007505077455023, 3.9914990861496547, 3.9676098843489163, 3.9320438965658013, 3.877351670672605, 3.796736395688859, 3.68078610233839, 3.5117090522750685, 3.2741811428460084, 2.947670714267621, 2.5166690393301674, 1.9853945066833518, 1.3918586606826882, 0.8165830493464593, 0.36713471609948134], "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)", "marker": 0, "x_low": [2.54400019912282e-06, 2.3610000243934338e-05, 3.523640079947654e-05, 4.312320106691914e-05, 5.0581600953591986e-05, 6.156440103950444e-05, 7.428660119330743e-05, 8.993320170702646e-05, 0.00010981980103679234, 0.00013790140037599484, 0.000179183200452826, 0.00024165279919543536, 0.00032829439933266256, 0.0004649868009437341, 0.0006537522063808865, 0.0009510968066024361, 0.0013834160030455679, 0.002072231205056596, 0.003060546405504283, 0.0044833320051111515, 0.006628280005134002], "x_high": [3.0120001611066984e-06, 2.4183000459743197e-05, 3.8255600520642476e-05, 5.04258005094016e-05, 6.23343999905046e-05, 7.877660045778612e-05, 9.790740132302745e-05, 0.0001218388015331584, 0.0001514862013209495, 0.0001913836020321469, 0.0002508658022634336, 0.00033917020336957646, 0.0004649336047805264, 0.0006797532047130517, 0.0009471288052736782, 0.0013643402016896289, 0.001989538996531337, 0.0029255607956656608, 0.004314634597722034, 0.006352001996856416, 0.009374329997808673], "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.001</td></tr></table>"}, {"x": [2.3940001483424567e-06, 1.9307499769638525e-05, 3.0492499718093313e-05, 4.021749964522314e-05, 5.130449926582514e-05, 6.496699916169746e-05, 8.111599936455605e-05, 0.00010102949954671203, 0.00012460349944376503, 0.00016017800089684897, 0.0002173845005017938, 0.00029124950106051983, 0.0004037684980175982, 0.0005486379996000323, 0.0007697885034758656, 0.001131053003064153, 0.0016455310005767387, 0.0024138214939739555, 0.00355226550163934, 0.005256969490346819, 0.007700168489918724], "y": [4.0437536241078265, 4.0033160878667475, 3.9632829269880805, 3.9236500977182, 3.884413596741018, 3.8071137661658714, 3.6940386801969787, 3.5484788169828843, 3.3408223667593293, 3.0518988528137654, 2.6513243493764067, 2.1468512133836732, 1.5721463777074962, 0.9802731909868361, 0.4850770718699437, 0.16885198871608276, 0.03450379989698078, 0.0031871906749853084, 8.992948953177621e-05, 4.2409274998376545e-07, 1.3803160195615611e-10], "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)", "marker": 1, "x_low": [2.158200186386239e-06, 1.6605399832769762e-05, 2.4839599609549624e-05, 3.223359963158146e-05, 4.209119942970574e-05, 5.290699955367018e-05, 6.592519985133549e-05, 8.149259974743472e-05, 0.00010110420007549691, 0.00013006460067117588, 0.00018133680041501065, 0.00024108740126393968, 0.00034265099893673325, 0.00046534900102415124, 0.0006524966047436465, 0.0009442928048883914, 0.0013668772025994258, 0.002005129397002747, 0.0029534682053053984, 0.00435370338964276, 0.006416112385159068], "x_high": [2.6298001102986744e-06, 2.200959970650729e-05, 3.6145399826637e-05, 4.8201399658864835e-05, 6.0517799101944544e-05, 7.702699876972475e-05, 9.63067988777766e-05, 0.00012056639934598934, 0.00014810279881203315, 0.00019029140112252206, 0.00025343220058857694, 0.0003414116008571, 0.0004648859970984631, 0.0006319269981759134, 0.0008870804022080847, 0.0013178132012399146, 0.0019241847985540517, 0.002822513590945164, 0.004151062797973282, 0.006160235591050878, 0.00898422459467838], "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.01</td></tr></table>"}]}, "objective_curve_simulated_Quadratic_objective_value_Time_Suboptimality": {"title": "Quadratic<br />Data: simulated ", "xlabel": "Time", "ylabel": "Suboptimality", "type": "scatter", "data": [{"x": [2.778000180114759e-06, 2.3896500351838768e-05, 3.674600066005951e-05, 4.677450078816037e-05, 5.64580004720483e-05, 7.017050074864528e-05, 8.609700125816744e-05, 0.00010588600162009243, 0.0001306530011788709, 0.00016464250120407087, 0.00021502450135812978, 0.0002904115012825059, 0.00039661400205659447, 0.0005723700028283929, 0.0008004405058272823, 0.0011577185041460325, 0.0016864774997884524, 0.0024988960003611282, 0.0036875905016131583, 0.0054176670009837835, 0.008001305001471337], "y": [4.043753624069795, 4.039709870445686, 4.0356701605752034, 4.031634490414589, 4.027602855924136, 4.019551677815069, 4.007505077416991, 3.991499086111623, 3.9676098843108845, 3.9320438965277695, 3.877351670634573, 3.7967363956508273, 3.6807861023003583, 3.5117090522370367, 3.2741811428079766, 2.9476707142295893, 2.5166690392921356, 1.9853945066453202, 1.3918586606446566, 0.8165830493084277, 0.36713471606144976], "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)", "marker": 0, "x_low": [2.54400019912282e-06, 2.3610000243934338e-05, 3.523640079947654e-05, 4.312320106691914e-05, 5.0581600953591986e-05, 6.156440103950444e-05, 7.428660119330743e-05, 8.993320170702646e-05, 0.00010981980103679234, 0.00013790140037599484, 0.000179183200452826, 0.00024165279919543536, 0.00032829439933266256, 0.0004649868009437341, 0.0006537522063808865, 0.0009510968066024361, 0.0013834160030455679, 0.002072231205056596, 0.003060546405504283, 0.0044833320051111515, 0.006628280005134002], "x_high": [3.0120001611066984e-06, 2.4183000459743197e-05, 3.8255600520642476e-05, 5.04258005094016e-05, 6.23343999905046e-05, 7.877660045778612e-05, 9.790740132302745e-05, 0.0001218388015331584, 0.0001514862013209495, 0.0001913836020321469, 0.0002508658022634336, 0.00033917020336957646, 0.0004649336047805264, 0.0006797532047130517, 0.0009471288052736782, 0.0013643402016896289, 0.001989538996531337, 0.0029255607956656608, 0.004314634597722034, 0.006352001996856416, 0.009374329997808673], "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.001</td></tr></table>"}, {"x": [2.3940001483424567e-06, 1.9307499769638525e-05, 3.0492499718093313e-05, 4.021749964522314e-05, 5.130449926582514e-05, 6.496699916169746e-05, 8.111599936455605e-05, 0.00010102949954671203, 0.00012460349944376503, 0.00016017800089684897, 0.0002173845005017938, 0.00029124950106051983, 0.0004037684980175982, 0.0005486379996000323, 0.0007697885034758656, 0.001131053003064153, 0.0016455310005767387, 0.0024138214939739555, 0.00355226550163934, 0.005256969490346819, 0.007700168489918724], "y": [4.043753624069795, 4.003316087828716, 3.9632829269500487, 3.9236500976801683, 3.884413596702986, 3.8071137661278396, 3.694038680158947, 3.5484788169448525, 3.3408223667212975, 3.0518988527757336, 2.651324349338375, 2.1468512133456414, 1.5721463776694646, 0.9802731909488045, 0.4850770718319121, 0.16885198867805115, 0.034503799858949184, 0.0031871906369537067, 8.992945150017426e-05, 4.240547183818093e-07, 1e-10], "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)", "marker": 1, "x_low": [2.158200186386239e-06, 1.6605399832769762e-05, 2.4839599609549624e-05, 3.223359963158146e-05, 4.209119942970574e-05, 5.290699955367018e-05, 6.592519985133549e-05, 8.149259974743472e-05, 0.00010110420007549691, 0.00013006460067117588, 0.00018133680041501065, 0.00024108740126393968, 0.00034265099893673325, 0.00046534900102415124, 0.0006524966047436465, 0.0009442928048883914, 0.0013668772025994258, 0.002005129397002747, 0.0029534682053053984, 0.00435370338964276, 0.006416112385159068], "x_high": [2.6298001102986744e-06, 2.200959970650729e-05, 3.6145399826637e-05, 4.8201399658864835e-05, 6.0517799101944544e-05, 7.702699876972475e-05, 9.63067988777766e-05, 0.00012056639934598934, 0.00014810279881203315, 0.00019029140112252206, 0.00025343220058857694, 0.0003414116008571, 0.0004648859970984631, 0.0006319269981759134, 0.0008870804022080847, 0.0013178132012399146, 0.0019241847985540517, 0.002822513590945164, 0.004151062797973282, 0.006160235591050878, 0.00898422459467838], "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.01</td></tr></table>"}]}, "objective_curve_simulated_Quadratic_objective_value_Time_Relative Suboptimality": {"title": "Quadratic<br />Data: simulated ", "xlabel": "Time", "ylabel": "Relative Suboptimality", "type": "scatter", "data": [{"x": [2.778000180114759e-06, 2.3896500351838768e-05, 3.674600066005951e-05, 4.677450078816037e-05, 5.64580004720483e-05, 7.017050074864528e-05, 8.609700125816744e-05, 0.00010588600162009243, 0.0001306530011788709, 0.00016464250120407087, 0.00021502450135812978, 0.0002904115012825059, 0.00039661400205659447, 0.0005723700028283929, 0.0008004405058272823, 0.0011577185041460325, 0.0016864774997884524, 0.0024988960003611282, 0.0036875905016131583, 0.0054176670009837835, 0.008001305001471337], "y": [1.0, 0.9989999999999905, 0.9980009999999813, 0.9970029989999717, 0.9960059960009621, 0.9940149800149377, 0.9910359161257897, 0.9870777147135931, 0.9811700348642219, 0.9723747443768357, 0.9588496310841639, 0.9389138777029745, 0.9102399514132289, 0.868428044511454, 0.8096885832309215, 0.7289441910318305, 0.6223596374200612, 0.4909781087620121, 0.3441996694259119, 0.20193689458424177, 0.09079057484514864], "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)", "marker": 0, "x_low": [2.54400019912282e-06, 2.3610000243934338e-05, 3.523640079947654e-05, 4.312320106691914e-05, 5.0581600953591986e-05, 6.156440103950444e-05, 7.428660119330743e-05, 8.993320170702646e-05, 0.00010981980103679234, 0.00013790140037599484, 0.000179183200452826, 0.00024165279919543536, 0.00032829439933266256, 0.0004649868009437341, 0.0006537522063808865, 0.0009510968066024361, 0.0013834160030455679, 0.002072231205056596, 0.003060546405504283, 0.0044833320051111515, 0.006628280005134002], "x_high": [3.0120001611066984e-06, 2.4183000459743197e-05, 3.8255600520642476e-05, 5.04258005094016e-05, 6.23343999905046e-05, 7.877660045778612e-05, 9.790740132302745e-05, 0.0001218388015331584, 0.0001514862013209495, 0.0001913836020321469, 0.0002508658022634336, 0.00033917020336957646, 0.0004649336047805264, 0.0006797532047130517, 0.0009471288052736782, 0.0013643402016896289, 0.001989538996531337, 0.0029255607956656608, 0.004314634597722034, 0.006352001996856416, 0.009374329997808673], "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.001</td></tr></table>"}, {"x": [2.3940001483424567e-06, 1.9307499769638525e-05, 3.0492499718093313e-05, 4.021749964522314e-05, 5.130449926582514e-05, 6.496699916169746e-05, 8.111599936455605e-05, 0.00010102949954671203, 0.00012460349944376503, 0.00016017800089684897, 0.0002173845005017938, 0.00029124950106051983, 0.0004037684980175982, 0.0005486379996000323, 0.0007697885034758656, 0.001131053003064153, 0.0016455310005767387, 0.0024138214939739555, 0.00355226550163934, 0.005256969490346819, 0.007700168489918724], "y": [1.0, 0.9899999999999057, 0.9800999999998128, 0.9702989999997207, 0.9605960099996294, 0.9414801494004496, 0.9135172474828274, 0.8775210229978161, 0.8261686238339518, 0.7547192872013259, 0.6556592205709052, 0.5309055429507016, 0.3887839180684786, 0.2424166460374553, 0.11995712818520117, 0.04175625034942455, 0.008532616738460733, 0.0007881762672143194, 2.223910254197576e-05, 1.0486660608047227e-07, 2.4729498702583175e-11], "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)", "marker": 1, "x_low": [2.158200186386239e-06, 1.6605399832769762e-05, 2.4839599609549624e-05, 3.223359963158146e-05, 4.209119942970574e-05, 5.290699955367018e-05, 6.592519985133549e-05, 8.149259974743472e-05, 0.00010110420007549691, 0.00013006460067117588, 0.00018133680041501065, 0.00024108740126393968, 0.00034265099893673325, 0.00046534900102415124, 0.0006524966047436465, 0.0009442928048883914, 0.0013668772025994258, 0.002005129397002747, 0.0029534682053053984, 0.00435370338964276, 0.006416112385159068], "x_high": [2.6298001102986744e-06, 2.200959970650729e-05, 3.6145399826637e-05, 4.8201399658864835e-05, 6.0517799101944544e-05, 7.702699876972475e-05, 9.63067988777766e-05, 0.00012056639934598934, 0.00014810279881203315, 0.00019029140112252206, 0.00025343220058857694, 0.0003414116008571, 0.0004648859970984631, 0.0006319269981759134, 0.0008870804022080847, 0.0013178132012399146, 0.0019241847985540517, 0.002822513590945164, 0.004151062797973282, 0.006160235591050878, 0.00898422459467838], "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.01</td></tr></table>"}]}, "objective_curve_simulated_Quadratic_objective_value_Iteration_Objective": {"title": "Quadratic<br />Data: simulated ", "xlabel": "Iteration", "ylabel": "Objective", "type": "scatter", "data": [{"x": [0, 1, 2, 3, 4, 6, 9, 13, 19, 28, 42, 63, 94, 141, 211, 316, 474, 711, 1066, 1599, 2398], "y": [4.0437536241078265, 4.039709870483718, 4.035670160613235, 4.031634490452621, 4.027602855962168, 4.019551677853101, 4.007505077455023, 3.9914990861496547, 3.9676098843489163, 3.9320438965658013, 3.877351670672605, 3.796736395688859, 3.68078610233839, 3.5117090522750685, 3.2741811428460084, 2.947670714267621, 2.5166690393301674, 1.9853945066833518, 1.3918586606826882, 0.8165830493464593, 0.36713471609948134], "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)", "marker": 0, "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.001</td></tr></table>"}, {"x": [0, 1, 2, 3, 4, 6, 9, 13, 19, 28, 42, 63, 94, 141, 211, 316, 474, 711, 1066, 1599, 2398], "y": [4.0437536241078265, 4.0033160878667475, 3.9632829269880805, 3.9236500977182, 3.884413596741018, 3.8071137661658714, 3.6940386801969787, 3.5484788169828843, 3.3408223667593293, 3.0518988528137654, 2.6513243493764067, 2.1468512133836732, 1.5721463777074962, 0.9802731909868361, 0.4850770718699437, 0.16885198871608276, 0.03450379989698078, 0.0031871906749853084, 8.992948953177621e-05, 4.2409274998376545e-07, 1.3803160195615611e-10], "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)", "marker": 1, "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.01</td></tr></table>"}]}, "objective_curve_simulated_Quadratic_objective_value_Iteration_Suboptimality": {"title": "Quadratic<br />Data: simulated ", "xlabel": "Iteration", "ylabel": "Suboptimality", "type": "scatter", "data": [{"x": [0, 1, 2, 3, 4, 6, 9, 13, 19, 28, 42, 63, 94, 141, 211, 316, 474, 711, 1066, 1599, 2398], "y": [4.043753624069795, 4.039709870445686, 4.0356701605752034, 4.031634490414589, 4.027602855924136, 4.019551677815069, 4.007505077416991, 3.991499086111623, 3.9676098843108845, 3.9320438965277695, 3.877351670634573, 3.7967363956508273, 3.6807861023003583, 3.5117090522370367, 3.2741811428079766, 2.9476707142295893, 2.5166690392921356, 1.9853945066453202, 1.3918586606446566, 0.8165830493084277, 0.36713471606144976], "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)", "marker": 0, "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.001</td></tr></table>"}, {"x": [0, 1, 2, 3, 4, 6, 9, 13, 19, 28, 42, 63, 94, 141, 211, 316, 474, 711, 1066, 1599, 2398], "y": [4.043753624069795, 4.003316087828716, 3.9632829269500487, 3.9236500976801683, 3.884413596702986, 3.8071137661278396, 3.694038680158947, 3.5484788169448525, 3.3408223667212975, 3.0518988527757336, 2.651324349338375, 2.1468512133456414, 1.5721463776694646, 0.9802731909488045, 0.4850770718319121, 0.16885198867805115, 0.034503799858949184, 0.0031871906369537067, 8.992945150017426e-05, 4.240547183818093e-07, 1e-10], "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)", "marker": 1, "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.01</td></tr></table>"}]}, "objective_curve_simulated_Quadratic_objective_value_Iteration_Relative Suboptimality": {"title": "Quadratic<br />Data: simulated ", "xlabel": "Iteration", "ylabel": "Relative Suboptimality", "type": "scatter", "data": [{"x": [0, 1, 2, 3, 4, 6, 9, 13, 19, 28, 42, 63, 94, 141, 211, 316, 474, 711, 1066, 1599, 2398], "y": [1.0, 0.9989999999999905, 0.9980009999999813, 0.9970029989999717, 0.9960059960009621, 0.9940149800149377, 0.9910359161257897, 0.9870777147135931, 0.9811700348642219, 0.9723747443768357, 0.9588496310841639, 0.9389138777029745, 0.9102399514132289, 0.868428044511454, 0.8096885832309215, 0.7289441910318305, 0.6223596374200612, 0.4909781087620121, 0.3441996694259119, 0.20193689458424177, 0.09079057484514864], "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)", "marker": 0, "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.001</td></tr></table>"}, {"x": [0, 1, 2, 3, 4, 6, 9, 13, 19, 28, 42, 63, 94, 141, 211, 316, 474, 711, 1066, 1599, 2398], "y": [1.0, 0.9899999999999057, 0.9800999999998128, 0.9702989999997207, 0.9605960099996294, 0.9414801494004496, 0.9135172474828274, 0.8775210229978161, 0.8261686238339518, 0.7547192872013259, 0.6556592205709052, 0.5309055429507016, 0.3887839180684786, 0.2424166460374553, 0.11995712818520117, 0.04175625034942455, 0.008532616738460733, 0.0007881762672143194, 2.223910254197576e-05, 1.0486660608047227e-07, 2.4729498702583175e-11], "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)", "marker": 1, "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.01</td></tr></table>"}]}}, "bar_chart": {"bar_chart_simulated_Quadratic_objective_value_True": {"title": "Quadratic<br />Data: simulated", "ylabel": "Time [sec]", "type": "bar_chart", "data": [{"y": [0.005712930007575778, 0.010289679995366896], "text": "", "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)"}, {"y": [0.009840261997851485, 0.005560074981985963], "text": "", "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)"}]}, "bar_chart_simulated_Quadratic_objective_value_False": {"title": "Quadratic<br />Data: simulated", "ylabel": "Time [sec]", "type": "bar_chart", "data": [{"y": [2.3880002117948607e-06, 3.1680001484346576e-06], "text": "", "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)"}, {"y": [2.787000084936153e-06, 2.00100021174876e-06], "text": "", "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)"}]}}, "boxplot": {"boxplot_simulated_Quadratic_objective_value_Solver_Time": {"title": "Quadratic<br />Data: simulated", "xlabel": "Solver", "ylabel": "Time", "type": "boxplot", "data": [{"x": ["gd[lr=0.001]"], "y": [[0.005712930007575778, 0.010289679995366896]], "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)"}, {"x": ["gd[lr=0.01]"], "y": [[0.009840261997851485, 0.005560074981985963]], "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)"}]}, "boxplot_simulated_Quadratic_objective_value_Solver_Objective Metric": {"title": "Quadratic<br />Data: simulated", "xlabel": "Solver", "ylabel": "Objective Metric", "type": "boxplot", "data": [{"x": ["gd[lr=0.001]"], "y": [[0.36713471609948134, 0.36713471609948134]], "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)"}, {"x": ["gd[lr=0.01]"], "y": [[1.3803160195615611e-10, 1.3803160195615611e-10]], "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)"}]}, "boxplot_simulated_Quadratic_objective_value_Iteration_Time": {"title": "Quadratic<br />Data: simulated", "xlabel": "Iteration", "ylabel": "Time", "type": "boxplot", "data": [{"x": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "y": [[2.3880002117948607e-06, 3.1680001484346576e-06], [2.4374000531679485e-05, 2.341900017199805e-05], [3.423000089242123e-05, 3.9262000427697785e-05], [4.068900125275832e-05, 5.286000032356242e-05], [4.6664001274621114e-05, 6.625199966947548e-05], [5.5827001233410556e-05, 8.451400026388001e-05], [6.641300115006743e-05, 0.00010578100136626745], [7.929800176498247e-05, 0.00013247400147520239], [9.59310009420733e-05, 0.00016537500141566852], [0.00012007399982394418, 0.00020921100258419756], [0.00015528899984929012, 0.00027476000286696944], [0.000209146997804055, 0.00037167600476095686], [0.000282747997516708, 0.000510480006596481], [0.00039339799968729494, 0.0007513420059694909], [0.0005559600067499559, 0.0010449210049046087], [0.0008133490082400385, 0.0015020880000520265], [0.001181375005216978, 0.002191579994359927], [0.001787788008186908, 0.0032100039925353485], [0.002642517008098366, 0.00473266399512795], [0.00386044200786273, 0.006974891994104837], [0.005712930007575778, 0.010289679995366896]], "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)"}, {"x": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "y": [[2.787000084936153e-06, 2.00100021174876e-06], [2.3810999664419796e-05, 1.4803999874857254e-05], [3.9913999898999464e-05, 2.1070999537187163e-05], [5.352399966795929e-05, 2.6910999622486997e-05], [6.665999899269082e-05, 3.594899953895947e-05], [8.50669985084096e-05, 4.486699981498532e-05], [0.00010643399855325697, 5.579800017585512e-05], [0.0001335909992121742, 6.846799988124985e-05], [0.00016376899839087855, 8.543800049665151e-05], [0.0002103670012729708, 0.00010998900052072713], [0.0002774640006464324, 0.00015730500035715522], [0.00037485300072148675, 0.00020764600139955292], [0.0005056309964857064, 0.00030190599954948993], [0.0006874529972265009, 0.0004098230019735638], [0.0009652750013628975, 0.0005743020055888337], [0.0014423200000237557, 0.0008197860061045503], [0.0021099539972055936, 0.0011811080039478838], [0.0030949749889259692, 0.0017326679990219418], [0.004550260995529243, 0.0025542700077494374], [0.00676241299152025, 0.0037515259891733876], [0.009840261997851485, 0.005560074981985963]], "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)"}]}, "boxplot_simulated_Quadratic_objective_value_Iteration_Objective Metric": {"title": "Quadratic<br />Data: simulated", "xlabel": "Iteration", "ylabel": "Objective Metric", "type": "boxplot", "data": [{"x": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "y": [[4.0437536241078265, 4.0437536241078265], [4.039709870483718, 4.039709870483718], [4.035670160613235, 4.035670160613235], [4.031634490452621, 4.031634490452621], [4.027602855962168, 4.027602855962168], [4.019551677853101, 4.019551677853101], [4.007505077455023, 4.007505077455023], [3.9914990861496547, 3.9914990861496547], [3.9676098843489163, 3.9676098843489163], [3.9320438965658013, 3.9320438965658013], [3.877351670672605, 3.877351670672605], [3.796736395688859, 3.796736395688859], [3.68078610233839, 3.68078610233839], [3.5117090522750685, 3.5117090522750685], [3.2741811428460084, 3.2741811428460084], [2.947670714267621, 2.947670714267621], [2.5166690393301674, 2.5166690393301674], [1.9853945066833518, 1.9853945066833518], [1.3918586606826882, 1.3918586606826882], [0.8165830493464593, 0.8165830493464593], [0.36713471609948134, 0.36713471609948134]], "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)"}, {"x": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "y": [[4.0437536241078265, 4.0437536241078265], [4.0033160878667475, 4.0033160878667475], [3.9632829269880805, 3.9632829269880805], [3.9236500977182, 3.9236500977182], [3.884413596741018, 3.884413596741018], [3.8071137661658714, 3.8071137661658714], [3.6940386801969787, 3.6940386801969787], [3.5484788169828843, 3.5484788169828843], [3.3408223667593293, 3.3408223667593293], [3.0518988528137654, 3.0518988528137654], [2.6513243493764067, 2.6513243493764067], [2.1468512133836732, 2.1468512133836732], [1.5721463777074962, 1.5721463777074962], [0.9802731909868361, 0.9802731909868361], [0.4850770718699437, 0.4850770718699437], [0.16885198871608276, 0.16885198871608276], [0.03450379989698078, 0.03450379989698078], [0.0031871906749853084, 0.0031871906749853084], [8.992948953177621e-05, 8.992948953177621e-05], [4.2409274998376545e-07, 4.2409274998376545e-07], [1.3803160195615611e-10, 1.3803160195615611e-10]], "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)"}]}}, "table": {"table_simulated_Quadratic": {"title": "Quadratic<br />Data: simulated", "columns": ["solver", "value", "time (s)"], "default_order_ascending": true, "default_order_column": 0, "type": "table", "data": [[{"value": "gd[lr=0.001]", "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.001</td></tr></table>"}, 0.36713471609948134, 0.008001305001471337], [{"value": "gd[lr=0.01]", "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.01</td></tr></table>"}, 1.3803160195615611e-10, 0.007700168489918724]]}}};
-            window.metadata = {"plot_configs": {"Subopt. (log)": {"plot_kind": "objective_curve", "objective_curve_Y_axis": "Suboptimality", "scale": "loglog"}, "Runtimes": {"plot_kind": "bar_chart"}}};
+            window._plots = {"objective_curve": {"objective_curve_simulated_Quadratic_objective_value_Time_Objective": {"title": "Quadratic<br />Data: simulated ", "xlabel": "Time", "ylabel": "Objective", "type": "scatter", "data": [{"x": [2.180500004556052e-06, 1.8177500010096992e-05, 2.577050000240888e-05, 3.1669000009060255e-05, 3.729050001766154e-05, 4.6183000009136776e-05, 5.65285000249105e-05, 6.890200002374058e-05, 8.524250002039935e-05, 0.00010848350000003393, 0.00014332699996089104, 0.0001959904999750961, 0.00026813349998633385, 0.0003758229999704099, 0.0005340594998415327, 0.000788956499974347, 0.0011465600001088205, 0.0017140285000181166, 0.0025223925001256475, 0.003740775000068197, 0.005551709000485516], "y": [4.635841450717059, 4.631205609266343, 4.626574403657076, 4.621947829253419, 4.617325881424167, 4.608095846987199, 4.594285379125682, 4.575935784948907, 4.548548717825884, 4.507775145613745, 4.445074864786522, 4.352655872911601, 4.219728096864043, 4.0258947257170945, 3.753587896322574, 3.3792696960565936, 2.8851606044216247, 2.2760966680157972, 1.5956550948763446, 0.9361474263775029, 0.42089071024121066], "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)", "marker": 0, "x_low": [2.1321999952306214e-06, 1.533020002284502e-05, 2.28572000139593e-05, 2.8713400024571455e-05, 3.432080002880866e-05, 4.319440002404917e-05, 5.344420004576023e-05, 6.574120005211625e-05, 8.195660005867466e-05, 0.00010513940002283561, 0.00013948999996955537, 0.0001931509999735681, 0.0002652975999978935, 0.0003728055999829394, 0.0005304225998315814, 0.0007857101999604766, 0.0011437262001322778, 0.0017007304001424473, 0.002500656000131585, 0.003710502000012639, 0.005518119800422027], "x_high": [2.2288000138814823e-06, 2.1024799997348965e-05, 2.868379999085846e-05, 3.462459999354905e-05, 4.0260200006514427e-05, 4.917159999422438e-05, 5.961280000406077e-05, 7.206279999536492e-05, 8.852839998212403e-05, 0.00011182759997723224, 0.00014716399995222672, 0.0001988299999766241, 0.0002709693999747742, 0.0003788403999578804, 0.0005376963998514839, 0.0007922027999882175, 0.0011493938000853633, 0.0017273265998937859, 0.0025441290001197102, 0.0037710480001237555, 0.005585298200549005], "tags": ["gd"], "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.001</td></tr></table>"}, {"x": [2.3875000039197403e-06, 1.3577000004261208e-05, 2.0788000000493412e-05, 2.663249999557138e-05, 3.204400000811347e-05, 4.053799999326202e-05, 5.161299999656421e-05, 6.376400001784077e-05, 8.022050002409742e-05, 0.00010337850004304983, 0.00013811900006999167, 0.00018953200012106208, 0.0002672155001022247, 0.0004020500000336824, 0.0005612790000526502, 0.0008056859999214794, 0.0011697489998141464, 0.0017087724997821852, 0.002509224999386106, 0.0037296439994776165, 0.0055444139996438935], "y": [4.635841450717059, 4.58948303620989, 4.543588205847791, 4.498152323789312, 4.453170800551418, 4.364552701620446, 4.2349211218296166, 4.0680483322942536, 3.8299867516588835, 3.498758955274234, 3.039532192282455, 2.4611939224467614, 1.8023406027806872, 1.123805136077272, 0.5561022271883049, 0.19357535623816183, 0.03955585840246743, 0.0036538602535893254, 0.00010309699699005145, 4.861885601799814e-07, 1.58242466787658e-10], "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)", "marker": 1, "x_low": [2.3302000045077875e-06, 1.3385000005428083e-05, 1.9985799991673047e-05, 2.5885799988145664e-05, 3.142179999713335e-05, 3.993259997514542e-05, 5.139939997889087e-05, 6.361460000334774e-05, 8.006659999750809e-05, 0.00010316520000515083, 0.00013784960001999024, 0.00018820180010266087, 0.00026244880011176973, 0.00039057680002656524, 0.0005498045999900114, 0.0007993283999496725, 0.001159239399873968, 0.0016988925999100956, 0.0025061589994436416, 0.003723145999430244, 0.005535675599304568], "x_high": [2.444800003331693e-06, 1.3769000003094333e-05, 2.1590200009313776e-05, 2.7379200002997094e-05, 3.2666200019093596e-05, 4.114340001137862e-05, 5.1826600014237556e-05, 6.39134000323338e-05, 8.037440005068675e-05, 0.00010359180008094882, 0.0001383884001199931, 0.0001908622001394633, 0.0002719822000926797, 0.0004135232000407996, 0.000572753400115289, 0.0008120435998932862, 0.0011802585997543248, 0.0017186523996542747, 0.0025122909993285703, 0.003736141999524989, 0.005553152399983219], "tags": ["gd"], "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.01</td></tr></table>"}]}, "objective_curve_simulated_Quadratic_objective_value_Time_Suboptimality": {"title": "Quadratic<br />Data: simulated ", "xlabel": "Time", "ylabel": "Suboptimality", "type": "scatter", "data": [{"x": [2.180500004556052e-06, 1.8177500010096992e-05, 2.577050000240888e-05, 3.1669000009060255e-05, 3.729050001766154e-05, 4.6183000009136776e-05, 5.65285000249105e-05, 6.890200002374058e-05, 8.524250002039935e-05, 0.00010848350000003393, 0.00014332699996089104, 0.0001959904999750961, 0.00026813349998633385, 0.0003758229999704099, 0.0005340594998415327, 0.000788956499974347, 0.0011465600001088205, 0.0017140285000181166, 0.0025223925001256475, 0.003740775000068197, 0.005551709000485516], "y": [4.635841450658817, 4.6312056092081, 4.626574403598834, 4.621947829195177, 4.617325881365924, 4.608095846928957, 4.59428537906744, 4.575935784890665, 4.548548717767642, 4.507775145555502, 4.44507486472828, 4.352655872853359, 4.219728096805801, 4.025894725658852, 3.7535878962643316, 3.3792696959983513, 2.8851606043633824, 2.276096667957555, 1.595655094818102, 0.9361474263192604, 0.4208907101829682], "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)", "marker": 0, "x_low": [2.1321999952306214e-06, 1.533020002284502e-05, 2.28572000139593e-05, 2.8713400024571455e-05, 3.432080002880866e-05, 4.319440002404917e-05, 5.344420004576023e-05, 6.574120005211625e-05, 8.195660005867466e-05, 0.00010513940002283561, 0.00013948999996955537, 0.0001931509999735681, 0.0002652975999978935, 0.0003728055999829394, 0.0005304225998315814, 0.0007857101999604766, 0.0011437262001322778, 0.0017007304001424473, 0.002500656000131585, 0.003710502000012639, 0.005518119800422027], "x_high": [2.2288000138814823e-06, 2.1024799997348965e-05, 2.868379999085846e-05, 3.462459999354905e-05, 4.0260200006514427e-05, 4.917159999422438e-05, 5.961280000406077e-05, 7.206279999536492e-05, 8.852839998212403e-05, 0.00011182759997723224, 0.00014716399995222672, 0.0001988299999766241, 0.0002709693999747742, 0.0003788403999578804, 0.0005376963998514839, 0.0007922027999882175, 0.0011493938000853633, 0.0017273265998937859, 0.0025441290001197102, 0.0037710480001237555, 0.005585298200549005], "tags": ["gd"], "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.001</td></tr></table>"}, {"x": [2.3875000039197403e-06, 1.3577000004261208e-05, 2.0788000000493412e-05, 2.663249999557138e-05, 3.204400000811347e-05, 4.053799999326202e-05, 5.161299999656421e-05, 6.376400001784077e-05, 8.022050002409742e-05, 0.00010337850004304983, 0.00013811900006999167, 0.00018953200012106208, 0.0002672155001022247, 0.0004020500000336824, 0.0005612790000526502, 0.0008056859999214794, 0.0011697489998141464, 0.0017087724997821852, 0.002509224999386106, 0.0037296439994776165, 0.0055444139996438935], "y": [4.635841450658817, 4.589483036151647, 4.543588205789549, 4.49815232373107, 4.453170800493176, 4.364552701562204, 4.234921121771374, 4.068048332236011, 3.829986751600641, 3.4987589552159917, 3.039532192224213, 2.461193922388519, 1.8023406027224447, 1.1238051360190295, 0.5561022271300624, 0.19357535617991936, 0.03955585834422496, 0.0036538601953468586, 0.00010309693874758466, 4.861303177131938e-07, 1e-10], "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)", "marker": 1, "x_low": [2.3302000045077875e-06, 1.3385000005428083e-05, 1.9985799991673047e-05, 2.5885799988145664e-05, 3.142179999713335e-05, 3.993259997514542e-05, 5.139939997889087e-05, 6.361460000334774e-05, 8.006659999750809e-05, 0.00010316520000515083, 0.00013784960001999024, 0.00018820180010266087, 0.00026244880011176973, 0.00039057680002656524, 0.0005498045999900114, 0.0007993283999496725, 0.001159239399873968, 0.0016988925999100956, 0.0025061589994436416, 0.003723145999430244, 0.005535675599304568], "x_high": [2.444800003331693e-06, 1.3769000003094333e-05, 2.1590200009313776e-05, 2.7379200002997094e-05, 3.2666200019093596e-05, 4.114340001137862e-05, 5.1826600014237556e-05, 6.39134000323338e-05, 8.037440005068675e-05, 0.00010359180008094882, 0.0001383884001199931, 0.0001908622001394633, 0.0002719822000926797, 0.0004135232000407996, 0.000572753400115289, 0.0008120435998932862, 0.0011802585997543248, 0.0017186523996542747, 0.0025122909993285703, 0.003736141999524989, 0.005553152399983219], "tags": ["gd"], "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.01</td></tr></table>"}]}, "objective_curve_simulated_Quadratic_objective_value_Time_Relative Suboptimality": {"title": "Quadratic<br />Data: simulated ", "xlabel": "Time", "ylabel": "Relative Suboptimality", "type": "scatter", "data": [{"x": [2.180500004556052e-06, 1.8177500010096992e-05, 2.577050000240888e-05, 3.1669000009060255e-05, 3.729050001766154e-05, 4.6183000009136776e-05, 5.65285000249105e-05, 6.890200002374058e-05, 8.524250002039935e-05, 0.00010848350000003393, 0.00014332699996089104, 0.0001959904999750961, 0.00026813349998633385, 0.0003758229999704099, 0.0005340594998415327, 0.000788956499974347, 0.0011465600001088205, 0.0017140285000181166, 0.0025223925001256475, 0.003740775000068197, 0.005551709000485516], "y": [1.0, 0.9989999999999876, 0.9980009999999749, 0.9970029989999625, 0.9960059960009501, 0.994014980014919, 0.9910359161257615, 0.9870777147135524, 0.9811700348641627, 0.9723747443767485, 0.9588496310840341, 0.9389138777027818, 0.9102399514129456, 0.8684280445110385, 0.8096885832303206, 0.7289441910309746, 0.6223596374188685, 0.49097810876040426, 0.3441996694238405, 0.20193689458172065, 0.09079057484227676], "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)", "marker": 0, "x_low": [2.1321999952306214e-06, 1.533020002284502e-05, 2.28572000139593e-05, 2.8713400024571455e-05, 3.432080002880866e-05, 4.319440002404917e-05, 5.344420004576023e-05, 6.574120005211625e-05, 8.195660005867466e-05, 0.00010513940002283561, 0.00013948999996955537, 0.0001931509999735681, 0.0002652975999978935, 0.0003728055999829394, 0.0005304225998315814, 0.0007857101999604766, 0.0011437262001322778, 0.0017007304001424473, 0.002500656000131585, 0.003710502000012639, 0.005518119800422027], "x_high": [2.2288000138814823e-06, 2.1024799997348965e-05, 2.868379999085846e-05, 3.462459999354905e-05, 4.0260200006514427e-05, 4.917159999422438e-05, 5.961280000406077e-05, 7.206279999536492e-05, 8.852839998212403e-05, 0.00011182759997723224, 0.00014716399995222672, 0.0001988299999766241, 0.0002709693999747742, 0.0003788403999578804, 0.0005376963998514839, 0.0007922027999882175, 0.0011493938000853633, 0.0017273265998937859, 0.0025441290001197102, 0.0037710480001237555, 0.005585298200549005], "tags": ["gd"], "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.001</td></tr></table>"}, {"x": [2.3875000039197403e-06, 1.3577000004261208e-05, 2.0788000000493412e-05, 2.663249999557138e-05, 3.204400000811347e-05, 4.053799999326202e-05, 5.161299999656421e-05, 6.376400001784077e-05, 8.022050002409742e-05, 0.00010337850004304983, 0.00013811900006999167, 0.00018953200012106208, 0.0002672155001022247, 0.0004020500000336824, 0.0005612790000526502, 0.0008056859999214794, 0.0011697489998141464, 0.0017087724997821852, 0.002509224999386106, 0.0037296439994776165, 0.0055444139996438935], "y": [1.0, 0.9899999999998745, 0.9800999999997503, 0.9702989999996269, 0.9605960099995048, 0.9414801494002648, 0.9135172474825544, 0.8775210229974292, 0.826168623833403, 0.7547192872005513, 0.6556592205698177, 0.53090554294922, 0.38878391806654805, 0.2424166460350626, 0.11995712818242146, 0.0417562503463982, 0.00853261673532936, 0.0007881762640582962, 2.2239099383550565e-05, 1.0486344774455302e-07, 2.1571056962223898e-11], "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)", "marker": 1, "x_low": [2.3302000045077875e-06, 1.3385000005428083e-05, 1.9985799991673047e-05, 2.5885799988145664e-05, 3.142179999713335e-05, 3.993259997514542e-05, 5.139939997889087e-05, 6.361460000334774e-05, 8.006659999750809e-05, 0.00010316520000515083, 0.00013784960001999024, 0.00018820180010266087, 0.00026244880011176973, 0.00039057680002656524, 0.0005498045999900114, 0.0007993283999496725, 0.001159239399873968, 0.0016988925999100956, 0.0025061589994436416, 0.003723145999430244, 0.005535675599304568], "x_high": [2.444800003331693e-06, 1.3769000003094333e-05, 2.1590200009313776e-05, 2.7379200002997094e-05, 3.2666200019093596e-05, 4.114340001137862e-05, 5.1826600014237556e-05, 6.39134000323338e-05, 8.037440005068675e-05, 0.00010359180008094882, 0.0001383884001199931, 0.0001908622001394633, 0.0002719822000926797, 0.0004135232000407996, 0.000572753400115289, 0.0008120435998932862, 0.0011802585997543248, 0.0017186523996542747, 0.0025122909993285703, 0.003736141999524989, 0.005553152399983219], "tags": ["gd"], "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.01</td></tr></table>"}]}, "objective_curve_simulated_Quadratic_objective_value_Iteration_Objective": {"title": "Quadratic<br />Data: simulated ", "xlabel": "Iteration", "ylabel": "Objective", "type": "scatter", "data": [{"x": [0, 1, 2, 3, 4, 6, 9, 13, 19, 28, 42, 63, 94, 141, 211, 316, 474, 711, 1066, 1599, 2398], "y": [4.635841450717059, 4.631205609266343, 4.626574403657076, 4.621947829253419, 4.617325881424167, 4.608095846987199, 4.594285379125682, 4.575935784948907, 4.548548717825884, 4.507775145613745, 4.445074864786522, 4.352655872911601, 4.219728096864043, 4.0258947257170945, 3.753587896322574, 3.3792696960565936, 2.8851606044216247, 2.2760966680157972, 1.5956550948763446, 0.9361474263775029, 0.42089071024121066], "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)", "marker": 0, "tags": ["gd"], "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.001</td></tr></table>"}, {"x": [0, 1, 2, 3, 4, 6, 9, 13, 19, 28, 42, 63, 94, 141, 211, 316, 474, 711, 1066, 1599, 2398], "y": [4.635841450717059, 4.58948303620989, 4.543588205847791, 4.498152323789312, 4.453170800551418, 4.364552701620446, 4.2349211218296166, 4.0680483322942536, 3.8299867516588835, 3.498758955274234, 3.039532192282455, 2.4611939224467614, 1.8023406027806872, 1.123805136077272, 0.5561022271883049, 0.19357535623816183, 0.03955585840246743, 0.0036538602535893254, 0.00010309699699005145, 4.861885601799814e-07, 1.58242466787658e-10], "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)", "marker": 1, "tags": ["gd"], "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.01</td></tr></table>"}]}, "objective_curve_simulated_Quadratic_objective_value_Iteration_Suboptimality": {"title": "Quadratic<br />Data: simulated ", "xlabel": "Iteration", "ylabel": "Suboptimality", "type": "scatter", "data": [{"x": [0, 1, 2, 3, 4, 6, 9, 13, 19, 28, 42, 63, 94, 141, 211, 316, 474, 711, 1066, 1599, 2398], "y": [4.635841450658817, 4.6312056092081, 4.626574403598834, 4.621947829195177, 4.617325881365924, 4.608095846928957, 4.59428537906744, 4.575935784890665, 4.548548717767642, 4.507775145555502, 4.44507486472828, 4.352655872853359, 4.219728096805801, 4.025894725658852, 3.7535878962643316, 3.3792696959983513, 2.8851606043633824, 2.276096667957555, 1.595655094818102, 0.9361474263192604, 0.4208907101829682], "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)", "marker": 0, "tags": ["gd"], "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.001</td></tr></table>"}, {"x": [0, 1, 2, 3, 4, 6, 9, 13, 19, 28, 42, 63, 94, 141, 211, 316, 474, 711, 1066, 1599, 2398], "y": [4.635841450658817, 4.589483036151647, 4.543588205789549, 4.49815232373107, 4.453170800493176, 4.364552701562204, 4.234921121771374, 4.068048332236011, 3.829986751600641, 3.4987589552159917, 3.039532192224213, 2.461193922388519, 1.8023406027224447, 1.1238051360190295, 0.5561022271300624, 0.19357535617991936, 0.03955585834422496, 0.0036538601953468586, 0.00010309693874758466, 4.861303177131938e-07, 1e-10], "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)", "marker": 1, "tags": ["gd"], "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.01</td></tr></table>"}]}, "objective_curve_simulated_Quadratic_objective_value_Iteration_Relative Suboptimality": {"title": "Quadratic<br />Data: simulated ", "xlabel": "Iteration", "ylabel": "Relative Suboptimality", "type": "scatter", "data": [{"x": [0, 1, 2, 3, 4, 6, 9, 13, 19, 28, 42, 63, 94, 141, 211, 316, 474, 711, 1066, 1599, 2398], "y": [1.0, 0.9989999999999876, 0.9980009999999749, 0.9970029989999625, 0.9960059960009501, 0.994014980014919, 0.9910359161257615, 0.9870777147135524, 0.9811700348641627, 0.9723747443767485, 0.9588496310840341, 0.9389138777027818, 0.9102399514129456, 0.8684280445110385, 0.8096885832303206, 0.7289441910309746, 0.6223596374188685, 0.49097810876040426, 0.3441996694238405, 0.20193689458172065, 0.09079057484227676], "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)", "marker": 0, "tags": ["gd"], "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.001</td></tr></table>"}, {"x": [0, 1, 2, 3, 4, 6, 9, 13, 19, 28, 42, 63, 94, 141, 211, 316, 474, 711, 1066, 1599, 2398], "y": [1.0, 0.9899999999998745, 0.9800999999997503, 0.9702989999996269, 0.9605960099995048, 0.9414801494002648, 0.9135172474825544, 0.8775210229974292, 0.826168623833403, 0.7547192872005513, 0.6556592205698177, 0.53090554294922, 0.38878391806654805, 0.2424166460350626, 0.11995712818242146, 0.0417562503463982, 0.00853261673532936, 0.0007881762640582962, 2.2239099383550565e-05, 1.0486344774455302e-07, 2.1571056962223898e-11], "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)", "marker": 1, "tags": ["gd"], "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.01</td></tr></table>"}]}}, "bar_chart": {"bar_chart_simulated_Quadratic_objective_value_True": {"title": "Quadratic<br />Data: simulated", "ylabel": "Time [sec]", "type": "bar_chart", "data": [{"y": [0.0056076910005913305, 0.005495727000379702], "text": "", "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)"}, {"y": [0.005558978000209436, 0.005529849999078351], "text": "", "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)"}]}, "bar_chart_simulated_Quadratic_objective_value_False": {"title": "Quadratic<br />Data: simulated", "ylabel": "Time [sec]", "type": "bar_chart", "data": [{"y": [2.099999989013668e-06, 2.261000020098436e-06], "text": "", "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)"}, {"y": [2.292000004899819e-06, 2.4830000029396615e-06], "text": "", "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)"}]}}, "boxplot": {"boxplot_simulated_Quadratic_objective_value_Solver_Time": {"title": "Quadratic<br />Data: simulated", "xlabel": "Solver", "ylabel": "Time", "type": "boxplot", "data": [{"x": ["gd[lr=0.001]"], "y": [[0.0056076910005913305, 0.005495727000379702]], "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)"}, {"x": ["gd[lr=0.01]"], "y": [[0.005558978000209436, 0.005529849999078351]], "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)"}]}, "boxplot_simulated_Quadratic_objective_value_Solver_Objective Metric": {"title": "Quadratic<br />Data: simulated", "xlabel": "Solver", "ylabel": "Objective Metric", "type": "boxplot", "data": [{"x": ["gd[lr=0.001]"], "y": [[0.42089071024121066, 0.42089071024121066]], "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)"}, {"x": ["gd[lr=0.01]"], "y": [[1.58242466787658e-10, 1.58242466787658e-10]], "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)"}]}, "boxplot_simulated_Quadratic_objective_value_Iteration_Time": {"title": "Quadratic<br />Data: simulated", "xlabel": "Iteration", "ylabel": "Time", "type": "boxplot", "data": [{"x": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "y": [[2.099999989013668e-06, 2.261000020098436e-06], [2.292299998885028e-05, 1.3432000031343705e-05], [3.062599998315818e-05, 2.091500002165958e-05], [3.6594999983208254e-05, 2.6743000034912257e-05], [4.223999999908301e-05, 3.2341000036240075e-05], [5.116399998428278e-05, 4.120200003399077e-05], [6.166899999016096e-05, 5.1388000059660044e-05], [7.41699999764478e-05, 6.363400007103337e-05], [9.071899995660715e-05, 7.976600008419155e-05], [0.00011405699996203111, 0.00010291000003803674], [0.00014972199994645052, 0.00013693199997533156], [0.00020072299997764276, 0.00019125799997254944], [0.0002728599999670678, 0.0002634070000055999], [0.00038085199994952745, 0.00037079399999129237], [0.000540120999858118, 0.0005279979998249473], [0.0007943669999974645, 0.0007835459999512295], [0.001151283000069725, 0.0011418370001479161], [0.0017361919998108988, 0.0016918650002253344], [0.002558620000115752, 0.002486165000135543], [0.0037912300001607946, 0.0036903199999756], [0.0056076910005913305, 0.005495727000379702]], "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)"}, {"x": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "y": [[2.292000004899819e-06, 2.4830000029396615e-06], [1.3257000006205999e-05, 1.3897000002316418e-05], [1.9450999985792805e-05, 2.212500001519402e-05], [2.5387999983195186e-05, 2.7877000007947572e-05], [3.1006999989813266e-05, 3.3081000026413676e-05], [3.952899996306769e-05, 4.154700002345635e-05], [5.125699996710864e-05, 5.1969000026019785e-05], [6.35149999936857e-05, 6.401300004199584e-05], [7.996399997978187e-05, 8.047700006841296e-05], [0.00010302299997988484, 0.00010373400010621481], [0.00013766999998665597, 0.00013856800015332738], [0.00018731500009039337, 0.0001917490001517308], [0.0002592710001181331, 0.00027516000008631636], [0.00042117200004554434, 0.0003829280000218205], [0.0005804030001570482, 0.0005421549999482522], [0.0008162819998744908, 0.000795089999968468], [0.0011872649997144435, 0.0011522329999138492], [0.001725238999569001, 0.0016923059999953693], [0.002514334999290213, 0.002504114999481999], [0.0037404739995565706, 0.0037188139993986624], [0.005558978000209436, 0.005529849999078351]], "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)"}]}, "boxplot_simulated_Quadratic_objective_value_Iteration_Objective Metric": {"title": "Quadratic<br />Data: simulated", "xlabel": "Iteration", "ylabel": "Objective Metric", "type": "boxplot", "data": [{"x": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "y": [[4.635841450717059, 4.635841450717059], [4.631205609266343, 4.631205609266343], [4.626574403657076, 4.626574403657076], [4.621947829253419, 4.621947829253419], [4.617325881424167, 4.617325881424167], [4.608095846987199, 4.608095846987199], [4.594285379125682, 4.594285379125682], [4.575935784948907, 4.575935784948907], [4.548548717825884, 4.548548717825884], [4.507775145613745, 4.507775145613745], [4.445074864786522, 4.445074864786522], [4.352655872911601, 4.352655872911601], [4.219728096864043, 4.219728096864043], [4.0258947257170945, 4.0258947257170945], [3.753587896322574, 3.753587896322574], [3.3792696960565936, 3.3792696960565936], [2.8851606044216247, 2.8851606044216247], [2.2760966680157972, 2.2760966680157972], [1.5956550948763446, 1.5956550948763446], [0.9361474263775029, 0.9361474263775029], [0.42089071024121066, 0.42089071024121066]], "label": "gd[lr=0.001]", "color": "rgba(31, 119, 180, 1.0)"}, {"x": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20], "y": [[4.635841450717059, 4.635841450717059], [4.58948303620989, 4.58948303620989], [4.543588205847791, 4.543588205847791], [4.498152323789312, 4.498152323789312], [4.453170800551418, 4.453170800551418], [4.364552701620446, 4.364552701620446], [4.2349211218296166, 4.2349211218296166], [4.0680483322942536, 4.0680483322942536], [3.8299867516588835, 3.8299867516588835], [3.498758955274234, 3.498758955274234], [3.039532192282455, 3.039532192282455], [2.4611939224467614, 2.4611939224467614], [1.8023406027806872, 1.8023406027806872], [1.123805136077272, 1.123805136077272], [0.5561022271883049, 0.5561022271883049], [0.19357535623816183, 0.19357535623816183], [0.03955585840246743, 0.03955585840246743], [0.0036538602535893254, 0.0036538602535893254], [0.00010309699699005145, 0.00010309699699005145], [4.861885601799814e-07, 4.861885601799814e-07], [1.58242466787658e-10, 1.58242466787658e-10]], "label": "gd[lr=0.01]", "color": "rgba(255, 127, 14, 1.0)"}]}}, "table": {"table_simulated_Quadratic": {"title": "Quadratic<br />Data: simulated", "columns": ["solver", "value", "time (s)"], "default_order_ascending": true, "default_order_column": 0, "type": "table", "data": [[{"value": "gd[lr=0.001]", "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.001</td></tr></table>"}, 0.42089071024121066, 0.005551709000485516], [{"value": "gd[lr=0.01]", "description": "<div class=\"param-title\">Parameters</div><table><tr><td class=\"param-key\">lr</td><td class=\"param-val\">0.01</td></tr></table>"}, 1.58242466787658e-10, 0.0055444139996438935]]}}};
+            window.metadata = {"plot_configs": {"Subopt. (log)": {"plot_kind": "objective_curve", "objective_curve_Y_axis": "Suboptimality", "style": {"scale": "loglog"}}, "Runtimes": {"plot_kind": "bar_chart"}}};
 
             window.addEventListener("load", () => {
                 // Initialize plot state
                 setState({
                     'plot_kind': document.getElementById('plot_kind').value,
-                    'scale': document.getElementById('change_scale').value,
-                    'with_quantiles': document.getElementById('change_shades').checked,
-                    'hidden_curves': [],
                             'objective_curve_dataset': document.getElementById('change_objective_curve_dataset').value,
                             'objective_curve_objective': document.getElementById('change_objective_curve_objective').value,
                             'objective_curve_objective_column': document.getElementById('change_objective_curve_objective_column').value,
@@ -3798,9 +3834,13 @@ function createPathString(symbolNumber, r) {
  *   - objective (string),
  *   - objective_column (string),
  *   - plot_kind (string),
- *   - scale (string)
- *   - with_quantiles (boolean)
- *   - hidden_curves (array)
+ *   - groups (array of {terms, visible, labelled, dimmed, color, marker,
+ *     dash, width}, by priority; an unset or null value is left to the
+ *     next groups, then to the curve's own; the legend hides or shows a
+ *     curve with a group of its label)
+ *   - style (object, the options of the style panel, with the scale, kept
+ *     for each plot kind, and the plot's `style` metadata over the defaults
+ *     on a first visit)
  * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  */
 
@@ -3814,14 +3854,18 @@ const setState = (partialState) => {
   const plotKindChanged = (
     "plot_kind" in partialState && partialState.plot_kind !== window._state?.plot_kind
   );
+  if (plotKindChanged && window._state) {
+    visitedStyles[window._state.plot_kind] = window._state.style;
+  }
 
   window._state = {...state(), ...partialState};
 
-  // When changing chart type, apply the default scale defined by the plot data
+  // When changing chart type, apply the style of the last visit of this
+  // kind, or its default.
   if (plotKindChanged) {
-    const plotData = getPlotData();
-    if (plotData && "scale" in plotData) {
-      window._state.scale = plotData.scale;
+    if (!("groups" in partialState)) delete window._state.groups;
+    if (!("style" in partialState)) {
+      window._state.style = visitedStyles[window._state.plot_kind] ?? plotDefaultStyle();
     }
   }
 
@@ -3835,8 +3879,7 @@ const setState = (partialState) => {
     hide(container);
   });
 
-  // Hide the size controls; renderPlot re-shows them for plot charts.
-  hide(document.getElementById('figsize_controls'));
+  renderGroupSelector();
 
   if  (isChart('table')) {
     renderTable();
@@ -3873,9 +3916,8 @@ const config_mapping = {
   'objective': 'objective_selector',
   'objective_column': 'objective_column',
   'plot_kind': 'plot_kind',
-  'scale': 'change_scale',
-  'with_quantiles': 'change_shades',
-  'hidden_curves': '',
+  'groups': '',
+  'style': '',
 };
 
 /*
@@ -3902,8 +3944,8 @@ const renderPlot = () => {
   let div = plot_container;
   if (isChart('scatter')) {
     plot_container.classList.remove('js-plotly-plot');
-    plot_container.style.width = '';
-    plot_container.style.height = '';
+    // Drop the ratio it had as a figure: show() left nothing else in its style.
+    plot_container.removeAttribute('style');
     show(plot_with_legend_container);
     div = plot_with_legend_container;
     renderLegend();
@@ -3914,21 +3956,25 @@ const renderPlot = () => {
   const layout = getLayout();
   Plotly.react(div, data, layout);
 
-  // Enable drag/typed resizing of this figure (works on touch too).
-  const controls = document.getElementById('figsize_controls');
-  controls.style.display = 'flex';
-  div.appendChild(controls);  // anchor the size overlay to the current figure
-  addResizeHandles(div);
+  // By default, the figure takes the width of the page and a fixed height.
+  // With a ratio set in the style panel, it is the largest figure of this
+  // ratio that fits in this box, centered.
+  const ratio = state().style.ratio;
+  Object.assign(div.style, {
+    aspectRatio: ratio ?? '',
+    width: ratio ? `calc(var(--fig-height) * ${ratio})` : '',
+    height: ratio ? 'auto' : '',
+    marginInline: ratio ? 'auto' : '',
+  });
   resizeFig(div);
 };
 
 /*
  * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
- * FIGURE RESIZING
+ * FIGURE SIZE
  *
- * Resize the current Plotly figure by dragging its edges/corner or by typing
- * a width/height into the overlay tucked in the figure's corner. resizeFig
- * refits Plotly to the box and keeps the overlay inputs in sync.
+ * The figure takes the size of its div, which follows the page and the ratio
+ * set from the style panel. resizeFig refits Plotly to it.
  * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
  */
 
@@ -3952,51 +3998,24 @@ const applyLogDtick = (div) => {
   if (Object.keys(update).length) Plotly.relayout(div, update);
 };
 
-// Refit Plotly to the figure box and reflect the actual size in the inputs.
+// Refit Plotly to the figure box.
 const resizeFig = (div) => {
   Plotly.Plots.resize(div).then(() => applyLogDtick(div));
-  document.getElementById('figsize_width').value = Math.round(div.offsetWidth);
-  document.getElementById('figsize_height').value = Math.round(div.offsetHeight);
 };
 
-const setFigSize = () => {
-  const div = getPlotDiv();
-  const w = parseInt(document.getElementById('figsize_width').value, 10);
-  const h = parseInt(document.getElementById('figsize_height').value, 10);
-  if (w > 0) div.style.width = `${w}px`;
-  if (h > 0) div.style.height = `${h}px`;
-  resizeFig(div);
-};
-
-// (Re)create the drag handles on the right ('x') and bottom ('y') edges.
-// Plotly.purge leaves these children in place, so clear any stale ones first.
-const addResizeHandles = (div) => {
-  // Clear both figure divs so handles left on the other chart type's div are
-  // removed too. Direct children only: the legend has its own handle.
-  document.querySelectorAll(
-    '#plot_container > .resize-handle, #plot_with_legend_container > .resize-handle'
-  ).forEach(h => h.remove());
-  ['x', 'y', 'xy'].forEach(axis => div.appendChild(makeResizeHandle(div, axis)));
-};
-
-const makeResizeHandle = (div, axis, onResize = resizeFig) => {
+// Drag handle on the right edge of `div`, to set its width.
+const makeResizeHandle = (div, onResize) => {
   const handle = document.createElement('div');
-  handle.className = `resize-handle resize-handle-${axis}`;
+  handle.className = 'resize-handle';
   handle.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     handle.setPointerCapture(e.pointerId);
-    div.classList.add('resizing');  // keep the size overlay visible while dragging
-    const startX = e.clientX, startY = e.clientY;
-    const startW = div.offsetWidth, startH = div.offsetHeight;
+    const startX = e.clientX, startW = div.offsetWidth;
     const onMove = (ev) => {
-      if (axis !== 'y')
-        div.style.width = `${Math.max(200, startW + ev.clientX - startX)}px`;
-      if (axis !== 'x')
-        div.style.height = `${Math.max(200, startH + ev.clientY - startY)}px`;
+      div.style.width = `${Math.max(200, startW + ev.clientX - startX)}px`;
       onResize(div);
     };
     const onUp = () => {
-      div.classList.remove('resizing');
       handle.removeEventListener('pointermove', onMove);
       handle.removeEventListener('pointerup', onUp);
     };
@@ -4029,11 +4048,11 @@ const getChartData = () => {
  */
 const getLayout = () => {
   if (isChart('scatter')) {
-    return getScatterChartLayout();
+    return styleLayout(getScatterChartLayout());
   } else if (isChart('bar_chart')) {
-    return getBarChartLayout();
+    return styleLayout(getBarChartLayout());
   } else if (isChart('boxplot')) {
-    return getBoxplotChartLayout();
+    return styleLayout(getBoxplotChartLayout());
   }
   throw new Error("Unknown plot kind : " + state().plot_kind);
 }
@@ -4056,6 +4075,7 @@ const getBarData = () => {
     marker: {
       color: colors,
     },
+    width: state().style.bar_width,
     text: texts,
     textposition: 'inside',
     insidetextanchor: 'middle',
@@ -4065,7 +4085,7 @@ const getBarData = () => {
   getPlotData().data.forEach(curveData => {
     // Add the individual times of bars with several values
     let nbTimes = curveData.y.length;
-    if (nbTimes > 1) {
+    if (nbTimes > 1 && state().style.points) {
       barData.push({
         type: 'scatter',
         x: new Array(nbTimes).fill(curveData.label),
@@ -4085,18 +4105,47 @@ const getBarData = () => {
 };
 
 
+// The box of `values`, precomputed for Plotly, which cannot hide the
+// whiskers, and draws them to the extremes without points: its quartiles,
+// computed as Plotly does, whiskers at the furthest values within 1.5 IQR
+// or at the box, and the values beyond them, its outliers.
+const boxStats = (values, whiskers) => {
+  const v = values.filter(Number.isFinite).sort((a, b) => a - b);
+  const quantile = (p) => {
+    const i = Math.min(Math.max(p * v.length - 0.5, 0), v.length - 1);
+    const lo = Math.floor(i);
+    return v[lo] + (v[Math.ceil(i)] - v[lo]) * (i - lo);
+  };
+  const [q1, median, q3] = [0.25, 0.5, 0.75].map(quantile);
+  const [low, high] = [q1 - 1.5 * (q3 - q1), q3 + 1.5 * (q3 - q1)];
+  const outliers = v.filter(x => x < low || x > high);
+  return {
+    q1: [q1], median: [median], q3: [q3],
+    lowerfence: [whiskers ? v.find(x => x >= low) : q1],
+    upperfence: [whiskers ? v.findLast(x => x <= high) : q3],
+    // An empty `y` makes Plotly draw no box.
+    ...(outliers.length && {y: [outliers]}),
+  };
+};
+
 const getBoxplotData = () => {
   const boxplotData = [];
+  const {outliers, whiskers} = state().style;
 
   getPlotData().data.forEach(plotData => {
     plotData.x.forEach((label, i) => {
+      const values = plotData.y[i];
       boxplotData.push({
-        y: plotData.y[i],
+        // Precomputed boxes are placed by `x`, not by `name`.
+        ...(values.some(Number.isFinite)
+          ? {x: [label], ...boxStats(values, whiskers)} : {y: values}),
         name: label,
         type: 'box',
+        // A lighter fill, for the median to show over it.
         line: {color: plotData.color},
-        fillcolor: plotData.color,
-        boxpoints: false
+        fillcolor: pastelColor(plotData.color),
+        width: state().style.box_width,
+        boxpoints: outliers && 'outliers',
       });
     });
   });
@@ -4113,6 +4162,30 @@ const getPlotData = () => {
 }
 
 
+// `color`, in any CSS format, with its opacity scaled by `alpha`.
+const fadeCanvas = document.createElement('canvas').getContext(
+  '2d', {willReadFrequently: true}
+);
+const rgba = (color) => {
+  fadeCanvas.clearRect(0, 0, 1, 1);
+  fadeCanvas.fillStyle = color;
+  fadeCanvas.fillRect(0, 0, 1, 1);
+  return fadeCanvas.getImageData(0, 0, 1, 1).data;
+};
+const fadeColor = (color, alpha) => {
+  const [r, g, b, a] = rgba(color);
+  return `rgba(${r}, ${g}, ${b}, ${alpha * a / 255})`;
+};
+// `color` mixed with white, opaque, e.g. to fill a box under its lines.
+const pastelColor = (color) => {
+  const [r, g, b] = rgba(color).map(c => Math.round(c + 0.6 * (255 - c)));
+  return `rgb(${r}, ${g}, ${b})`;
+};
+
+// Color of the quantile band of a curve: half transparent, and fading faster
+// than its curve, for the band of a dimmed curve not to cover the others.
+const bandColor = (color, opacity) => fadeColor(color, 0.5 * opacity ** 2);
+
 /**
  * Gives the data formatted for plotlyJS scatter chart.
  *
@@ -4121,29 +4194,44 @@ const getPlotData = () => {
 const getScatterData = () => {
   // create a list of object to plot in plotly
   const curves = [];
+  const labelled = labelledCurves();
+  const dimmed = dimmedCurves();
+  const style = state().style;
 
   getPlotData().data.forEach(curveData => {
     label = curveData.label;
     y = curveData.y;
-    if ("y_low" in curveData && "y_high" in curveData && state().with_quantiles) {
+    const look = curveStyle(label);
+    // Labelled curves get their label next to their last point.
+    const tagged = labelled.includes(label);
+    // Dimmed curves fade with their quantiles, through the color of the band:
+    // Plotly drops the opacity of the traces of a filled area.
+    const opacity = dimmed.includes(label) ? 0.3 : 1;
+    if ("y_low" in curveData && "y_high" in curveData && style.quantiles) {
       y_low = curveData.y_low;
       y_high = curveData.y_high;
     }
-    else if ("x_low" in curveData && "x_high" in curveData && state().with_quantiles) {
+    else if ("x_low" in curveData && "x_high" in curveData && style.quantiles) {
       x_low = curveData.x_low;
       x_high = curveData.x_high;
     }
     curves.push({
       type: 'scatter',
       name: label,
-      mode: 'lines+markers',
+      mode: [style.lines && 'lines', style.markers && look.symbol !== null && 'markers', tagged && 'text']
+        .filter(Boolean).join('+') || 'none',
+      text: tagged ? curveData.x.map((_, i) => i === curveData.x.length - 1 ? label : '') : undefined,
+      textposition: 'top right',
+      opacity: opacity,
       line: {
-        color: curveData.color,
+        color: look.color,
+        width: look.width,
+        dash: look.dash,
       },
       marker: {
-        symbol: curveData.marker % N_SYMBOLS,
-        size: curveData.marker_size ?? 10,
-        color: curveData.color,
+        symbol: look.symbol,
+        size: style.marker_size,
+        color: look.color,
       },
       legendgroup: label,
       hovertemplate: label + ' <br> (%{x:.3e},%{y:.3e}) <extra></extra>',
@@ -4153,14 +4241,14 @@ const getScatterData = () => {
     });
 
 
-    if ("y_low" in curveData && "y_high" in curveData && state().with_quantiles) {
+    if ("y_low" in curveData && "y_high" in curveData && style.quantiles) {
       curves.push({
         type: 'scatter',
         mode: 'lines',
         showlegend: false,
         line: {
           width: 0,
-          color: curveData.color,
+          color: look.color,
         },
         legendgroup: label,
         hovertemplate: '(%{x:.3e},%{y:.3e}) <extra></extra>',
@@ -4172,9 +4260,10 @@ const getScatterData = () => {
         mode: 'lines',
         showlegend: false,
         fill: 'tonextx',
+        fillcolor: bandColor(look.color, opacity),
         line: {
           width: 0,
-          color: curveData.color,
+          color: look.color,
         },
         legendgroup: label,
         hovertemplate: '(%{x:.3e},%{y:.3e}) <extra></extra>',
@@ -4183,14 +4272,14 @@ const getScatterData = () => {
         y: y_high,
       });
     }
-    else if ("x_low" in curveData && "x_high" in curveData && state().with_quantiles) {
+    else if ("x_low" in curveData && "x_high" in curveData && style.quantiles) {
       curves.push({
         type: 'scatter',
         mode: 'lines',
         showlegend: false,
         line: {
           width: 0,
-          color: curveData.color,
+          color: look.color,
         },
         legendgroup: label,
         hovertemplate: '(%{x:.3e},%{y:.3e}) <extra></extra>',
@@ -4202,9 +4291,10 @@ const getScatterData = () => {
         mode: 'lines',
         showlegend: false,
         fill: 'tonextx',
+        fillcolor: bandColor(look.color, opacity),
         line: {
           width: 0,
-          color: curveData.color,
+          color: look.color,
         },
         legendgroup: label,
         hovertemplate: '(%{x:.3e},%{y:.3e}) <extra></extra>',
@@ -4230,9 +4320,6 @@ const getScatterData = () => {
 
 const DEFAULT_CONFIG_OPTIONS = [
   "plot_kind",
-  "hidden_curves",
-  "scale",
-  "with_quantiles",
 ];
 
 const setConfig = (config_item) => {
@@ -4259,8 +4346,6 @@ const setConfig = (config_item) => {
     // Get the updated state
     let config = window.metadata.plot_configs[config_name];
     let update = {};
-    // const lims = ['xlim', 'ylim', 'hidden_curves']
-    const lims = ['hidden_curves']
     let kind = state().plot_kind;
     if ("plot_kind" in config) {
       kind = config["plot_kind"];
@@ -4297,8 +4382,11 @@ const setConfig = (config_item) => {
       }
       update[key] = value;
     }
-
+    delete update.style;
     setState(update);
+
+    // The style of a view is relative to the default of its plot.
+    if ('style' in config) setState({style: viewStyle(config.style)});
   }
 };
 
@@ -4318,6 +4406,14 @@ const saveView = () => {
   }
   for (let option of DEFAULT_CONFIG_OPTIONS) {
     config[option] = state()[option];
+  }
+  // Only the style options that differ from the default of the plot.
+  const defaultStyle = plotDefaultStyle();
+  config.style = Object.fromEntries(Object.entries(state().style).filter(
+    ([key, value]) => value !== defaultStyle[key]
+  ));
+  if (isChart('scatter')) {
+    config.groups = getGroups();
   }
 
   // Persist the table order and hidden columns when viewing a table.
@@ -4538,12 +4634,13 @@ const embedDejaVu = (pdf) => loadDejaVu().then(base64 => {
 
 // Shrink the title to fit in the figure width.
 const fitTitle = (layout, width) => {
+  const full = layout.title.font.size;
   const ctx = document.createElement('canvas').getContext('2d');
-  ctx.font = `17px "${EXPORT_FONT}"`;
+  ctx.font = `${full}px ${layout.font.family}`;
   const lines = String((layout.title || {}).text || '')
     .split(/<br\s*\/?>/).map(line => line.replace(/<[^>]*>/g, ''));
   const widest = Math.max(...lines.map(line => ctx.measureText(line).width));
-  const size = Math.min(17, Math.floor(17 * (width - 20) / widest));
+  const size = Math.min(full, Math.floor(full * (width - 20) / widest));
   return {...layout.title, font: {...(layout.title || {}).font, size: size}};
 };
 
@@ -4623,15 +4720,19 @@ const legendSVG = () => {
     const hBar = item.querySelector('div[style*="border-top"]');
     const bar = at(hBar);
     // The stroke straddles y, the border is drawn below it: shift by half.
-    group.appendChild(svgNode('line', {
+    const plotStyle = state().style;
+    const lineWidth = parseFloat(getComputedStyle(hBar).borderTopWidth);
+    if (plotStyle.lines) group.appendChild(svgNode('line', {
       x1: bar.x, x2: bar.x + bar.w,
       y1: bar.y + bar.h / 2, y2: bar.y + bar.h / 2,
-      stroke: getComputedStyle(hBar).borderTopColor, 'stroke-width': 2,
+      stroke: hBar.dataset.color,
+      'stroke-width': lineWidth,
+      'stroke-dasharray': DASHES[hBar.dataset.dash] || 'none',
     }));
 
     // Marker: the path is drawn around (15, 15) of its holder <svg>, so line
     // that point up with the middle of the box the <svg> actually occupies.
-    const symbol = item.querySelector('svg');
+    const symbol = item.querySelector(':scope > svg');
     const marker = at(symbol);
     const holder = svgNode('g', {
       transform: `translate(${marker.x + marker.w / 2 - 15}, `
@@ -4639,7 +4740,7 @@ const legendSVG = () => {
     });
     Array.from(symbol.children).forEach(
       child => holder.appendChild(child.cloneNode(true)));
-    group.appendChild(holder);
+    if (symbol.style.visibility !== 'hidden') group.appendChild(holder);
 
     const label = item.querySelector('.curve');
     const style = getComputedStyle(label);
@@ -4758,9 +4859,11 @@ const exportPDF = (kind) => {
     };
   }
 
-  loadDejaVu().catch(() => null)
+  // The other fonts map to the standard PDF ones, only DejaVu is embedded.
+  const dejaVu = state().style.font_family === STYLE_DEFAULTS.font_family;
+  (dejaVu ? loadDejaVu().catch(() => null) : Promise.resolve())
     .then(() => {
-      layout.font = {...layout.font, family: EXPORT_FONT};
+      if (dejaVu) layout.font = {...layout.font, family: EXPORT_FONT};
       layout.title = fitTitle(layout, width);
       return Plotly.toImage({data: data, layout: layout},
                             {format: 'svg', width: width, height: height});
@@ -4788,10 +4891,10 @@ const exportPDF = (kind) => {
  */
 const renderSidebar = () => {
   renderScaleSelector();
-  renderWithQuantilesToggle();
   mapSelectorsToState();
   renderPlotDropdowns();
   renderExportButtons();
+  renderStylePanel();
 }
 
 // Tables export to LaTeX, everything else to PDF.
@@ -4880,29 +4983,11 @@ document.addEventListener('mousemove', _moveParamsTooltip);
  * Render Scale selector
  */
 const renderScaleSelector = () => {
-  if (isChart(['table', 'image'])) {
-    hide(document.querySelectorAll("#scale-form-group"));
-  } else {
-    show(document.querySelectorAll("#scale-form-group"), 'block');
-  }
-
-  if (isChart(['boxplot', 'bar_chart'])) {
-    hide(document.querySelectorAll(".other_plot_option"));
-    show(document.querySelectorAll(".boxplot_option"));
-  } else {
-    hide(document.querySelectorAll(".boxplot_option"));
-    show(document.querySelectorAll(".other_plot_option"));
-  }
-};
-
-/**
- * Render WithQuantile toggle
- */
-const renderWithQuantilesToggle = () => {
-  if (isChart('scatter') && hasQuantiles()) {
-    show(document.querySelectorAll("#change-shades-form-group"), 'flex');
-  } else {
-    hide(document.querySelectorAll("#change-shades-form-group"));
+  // Boxplots and bar charts only have their values on a log scale.
+  const isBox = isChart(['boxplot', 'bar_chart']);
+  for (const option of document.querySelector('[data-style="scale"]').options) {
+    const shown = option.value === 'linear' || (option.value === 'log') === isBox;
+    (shown ? show : hide)(option);
   }
 };
 
@@ -4930,8 +5015,6 @@ const renderPlotDropdowns = () => {
 const mapSelectorsToState = () => {
   const currentState = state();
   document.getElementById('plot_kind').value = currentState.plot_kind;
-  document.getElementById('change_scale').value = currentState.scale;
-  document.getElementById('change_shades').checked = currentState.with_quantiles;
 };
 
 /*
@@ -4977,7 +5060,79 @@ const isChart = chart => {
   return chart.includes(plot_kind);
 }
 
-const isVisible = curve => !state().hidden_curves.includes(curve);
+// A group has a list of terms, each a tag, a solver name or part of one, and
+// tells if its curves are visible, labelled and dimmed, and their look.
+// Groups are sorted by priority: each value of a curve comes from the first
+// group it is in that sets it. Unset, a curve is visible, and labelled or
+// dimmed as set by the plot's `highlight` metadata, a term or a list of
+// terms: the matching curves are labelled and the others dimmed.
+const getGroups = () => state().groups ?? [];
+const curveGroup = (curve) => getGroups().find(
+  group => inGroup(data(curve), group.terms)
+);
+const groupValue = (curve, key) => getGroups().find(
+  group => group[key] != null && inGroup(data(curve), group.terms)
+)?.[key];
+const isVisible = curve => groupValue(curve, 'visible') ?? true;
+// The look of a curve: what its groups set over its own.
+const LOOK_KEYS = ['color', 'marker', 'dash', 'width'];
+const curveLook = (curve) => Object.fromEntries(
+  LOOK_KEYS.map(k => [k, groupValue(curve, k)]).filter(([, v]) => v != null)
+);
+const curveStyle = (curve) => {
+  const curveData = data(curve);
+  const group = curveLook(curve);
+  return {
+    color: group.color ?? curveData.color,
+    // 'none' hides the markers of the group's curves.
+    symbol: group.marker === 'none' ? null
+      : SYMBOLDEFS[group.marker]?.n ?? curveData.marker % N_SYMBOLS,
+    dash: group.dash ?? 'solid',
+    width: group.width ?? state().style.line_width,
+  };
+};
+// Plotly dashes, drawn in the legend with these SVG dash arrays.
+const DASHES = {
+  solid: '', dash: '9,5', dot: '2,4', dashdot: '9,4,2,4', longdash: '16,6',
+};
+// Curves tagged 'all', e.g. reference lines, are never in a group.
+const groupCurves = () => getCurves().filter(c => !(data(c).tags ?? []).includes('all'));
+const selectedCurves = (terms) => groupCurves().filter(
+  curve => inGroup(data(curve), terms)
+);
+const defaultLabelled = () => selectedCurves(
+  [getPlotData().highlight ?? []].flat()
+);
+// The curves with `key` set, by their groups or else by the `list`.
+const groupedCurves = (key, list) => groupCurves().filter(
+  curve => groupValue(curve, key) ?? list.includes(curve)
+);
+const labelledCurves = () => groupedCurves('labelled', defaultLabelled());
+const dimmedCurves = () => groupedCurves('dimmed', getPlotData().highlight
+  ? groupCurves().filter(c => !defaultLabelled().includes(c)) : []
+);
+
+// A curve is in the group if a term is one of its tags, its label, or part of
+// its label for a term that is neither a tag nor a label, ignoring case. The
+// term 'all' takes every curve. Curves tagged 'all' never are.
+const inGroup = (curveData, terms) => {
+  const allTags = getTags().map(t => t.toLowerCase());
+  const labels = getCurves().map(c => c.toLowerCase());
+  const tags = (curveData.tags ?? []).map(t => t.toLowerCase());
+  const label = curveData.label.toLowerCase();
+  return !tags.includes('all') && terms.some(term => {
+    term = term.toLowerCase();
+    if (term === 'all') return true;
+    if (labels.includes(term)) return label === term;
+    if (allTags.includes(term)) return tags.includes(term);
+    return label.includes(term);
+  });
+};
+
+// The tags of the current plot's curves, in order of appearance.
+const getTags = () => [...new Set(
+  getPlotData().data.flatMap(curveData => curveData.tags ?? [])
+)].filter(tag => tag !== 'all');
 
 const isSolverAvailable = solver => data(solver) !== null;
 
@@ -5026,7 +5181,7 @@ const barDataToArrays = () => {
 }
 
 const getScale = () => {
-  return _getScale(state().scale)
+  return _getScale(state().style.scale)
 }
 
 const _getScale = (scale) => {
@@ -5057,17 +5212,9 @@ const _getScale = (scale) => {
         yaxis: 'linear',
       };
     default:
-      console.error('Unknown scale value : ' + state().scale);
+      console.error('Unknown scale value : ' + state().style.scale);
   }
 }
-
-// Plotly draws 10^n tick labels 25% bigger than the others (formatLog), so a
-// log axis has to ask for less to tick at the same size as a linear one.
-const TICK_SIZE = 12;
-const axisScale = (type) => ({
-  type: type,
-  tickfont: { size: type === 'log' ? TICK_SIZE / 1.25 : TICK_SIZE },
-});
 
 const MPL_AXIS = {
   showline: true,
@@ -5083,31 +5230,69 @@ const MPL_AXIS = {
   automargin: true,
   exponentformat: 'power',
   minexponent: 2,
-  tickfont: { size: TICK_SIZE },
   minor: { ticks: 'outside', ticklen: 4, tickcolor: 'black', showgrid: false },
 };
 const MPL_LAYOUT = {
   plot_bgcolor: 'white',
   paper_bgcolor: 'white',
-  font: { family: 'DejaVu Sans, Arial, sans-serif', color: 'black' },
+  font: { color: 'black' },
 };
 
-const TITLE_LINE_HEIGHT = 22;  // one title line at the default 17px font
-const TITLE_GAP = 7;           // space left under the title
+const TITLE_LINE_HEIGHT = 22 / 17;  // one title line, in font sizes
+const TITLE_GAP = 7;                // space left under the title
 
-const axisTitle = (text) => ({ text, standoff: 10, font: { size: 15 } });
+const axisTitle = (text) => ({ text, standoff: 10 });
 
 // Top margin sized from the title's line count; the title block is centered on
 // half of it, hence the 2x. Left/right/bottom are grown by the axes' automargin.
-const titleLayout = (text) => {
+const titleLayout = (text, size) => {
   const lines = String(text).split(/<br\s*\/?>/).length;
   return {
-    title: { text },
+    title: { text, font: { size } },
     margin: {
       l: 5, r: 5, b: 5,
-      t: 2 * (TITLE_LINE_HEIGHT * lines + TITLE_GAP) - 30,
+      t: 2 * (TITLE_LINE_HEIGHT * size * lines + TITLE_GAP) - 30,
     },
   };
+};
+
+const FONT_FAMILIES = {
+  'DejaVu Sans': 'DejaVu Sans, Arial, sans-serif',
+  'sans-serif': 'Helvetica, Arial, sans-serif',
+  'serif': '"Times New Roman", Times, serif',
+  'monospace': '"Courier New", Courier, monospace',
+};
+
+// Apply the style options to a layout: font, title, axis labels, ticks, grid.
+const styleLayout = (layout) => {
+  const style = state().style;
+  const title = style.title ? style.title_text || layout.title.text : '';
+  const styled = {
+    ...layout,
+    ...titleLayout(title, style.title_size),
+    font: {
+      ...layout.font,
+      family: FONT_FAMILIES[style.font_family] ?? style.font_family,
+    },
+  };
+  ['x', 'y'].forEach(name => {
+    const axis = layout[name + 'axis'];
+    const label = style[name + 'label'] || axis.title?.text;
+    styled[name + 'axis'] = {
+      ...axis,
+      title: label
+        ? {...axisTitle(label), font: { size: style.label_size }} : undefined,
+      // Plotly draws 10^n tick labels 25% bigger than the others (formatLog),
+      // so a log axis asks for less to tick at the same size as a linear one.
+      tickfont: {
+        size: axis.type === 'log' ? style.tick_size / 1.25 : style.tick_size,
+      },
+      showgrid: style.grid && axis.showgrid !== false,
+      griddash: style.grid_style,
+      mirror: style.frame,
+    };
+  });
+  return styled;
 };
 
 const getBarChartLayout = () => {
@@ -5119,7 +5304,7 @@ const getBarChartLayout = () => {
     },
     yaxis: {
       ...MPL_AXIS,
-      ...axisScale(getScale().yaxis),
+      type: getScale().yaxis,
       title: axisTitle(data["ylabel"]),
     },
     xaxis: {
@@ -5130,7 +5315,7 @@ const getBarChartLayout = () => {
       showgrid: false,  // X axis is text: no vertical gridlines
     },
     showlegend: false,
-    ...titleLayout(data["title"]),
+    title: { text: data["title"] },
     ...MPL_LAYOUT,
   };
 
@@ -5166,7 +5351,7 @@ const getBoxplotChartLayout = () => {
     },
     yaxis: {
       ...MPL_AXIS,
-      ...axisScale(getScale().yaxis),
+      type: getScale().yaxis,
       title: axisTitle(plot_info["ylabel"]),
     },
     xaxis: {
@@ -5175,7 +5360,7 @@ const getBoxplotChartLayout = () => {
       showgrid: typeof plot_info.data[0].x[0] !== "string",  // hide vertical gridlines for text X axis
     },
     showlegend: false,
-    ...titleLayout(plot_info["title"]),
+    title: { text: plot_info["title"] },
     ...MPL_LAYOUT,
   };
 
@@ -5208,16 +5393,16 @@ const getScatterChartLayout = () => {
     },
     xaxis: {
       ...MPL_AXIS,
-      ...axisScale(getScale().xaxis),
+      type: getScale().xaxis,
       title: axisTitle(customData.xlabel),
       tickangle: 0,
     },
     yaxis: {
       ...MPL_AXIS,
-      ...axisScale(getScale().yaxis),
+      type: getScale().yaxis,
       title: axisTitle(customData.ylabel),
     },
-    ...titleLayout(`${customData.title}`),
+    title: { text: `${customData.title}` },
     ...MPL_LAYOUT,
   };
 
@@ -5284,13 +5469,47 @@ const getCurveFromEvent = event => {
   return text ? text.dataset.curve : null;
 };
 
-const purgeHiddenCurves = () => setState({hidden_curves: []});
+// The legend hides curves with one group of their labels, kept first, and
+// shows the curves that other groups hide with a second one. They are the
+// groups that only set `visible`.
+const isLegendGroup = group => Object.keys(group).length === 2
+  && 'terms' in group && 'visible' in group;
 
-const hideAllCurvesExcept = curve => {setState({hidden_curves: getCurves().filter(elmt => elmt !== curve)})};
+// Set the visibility of curves, by their label, in the legend groups.
+const setVisibility = visibility => {
+  const legend = getGroups().filter(isLegendGroup);
+  const others = getGroups().filter(group => !isLegendGroup(group));
+  const curves = visible => [
+    ...legend.filter(group => group.visible === visible)
+      .flatMap(group => group.terms).filter(curve => !(curve in visibility)),
+    ...Object.keys(visibility).filter(curve => visibility[curve] === visible),
+  ];
+  // A curve shown from the legend needs a group if another one hides it.
+  const hiddenByOthers = curve => others.find(
+    group => group.visible != null && inGroup(data(curve), group.terms)
+  )?.visible === false;
+  const hidden = curves(false);
+  const shown = curves(true).filter(hiddenByOthers);
+  setState({groups: [
+    ...(hidden.length ? [{terms: hidden, visible: false}] : []),
+    ...(shown.length ? [{terms: shown, visible: true}] : []),
+    ...others,
+  ]});
+};
 
-const hideCurve = curve => isVisible(curve) ? setState({hidden_curves: [...state().hidden_curves, curve]}) : null;
+// Show all the curves: the legend groups are dropped.
+const purgeHiddenCurves = () => setState({groups: getGroups()
+  .filter(group => !isLegendGroup(group))
+  .map(group => ({...group, visible: true}))
+});
 
-const showCurve = curve => setState({hidden_curves: state().hidden_curves.filter(hidden => hidden !== curve)});
+const hideAllCurvesExcept = curve => setVisibility(Object.fromEntries(
+  groupCurves().map(other => [other, other === curve])
+));
+
+const hideCurve = curve => setVisibility({[curve]: false});
+
+const showCurve = curve => setVisibility({[curve]: true});
 
 /**
  * Add or remove curve name from the list of hidden curves.
@@ -5310,7 +5529,7 @@ const handleCurveClick = curve => {
 
 const handleCurveDoubleClick = curve => {
   // If all curves except one are hidden, so double click should show all curves
-  if (state().hidden_curves.length === getCurves().length - 1) {
+  if (groupCurves().filter(c => !isVisible(c)).length === groupCurves().length - 1) {
     purgeHiddenCurves();
 
     return;
@@ -5820,19 +6039,357 @@ const renderLegend = () => {
   show(container);
 
   legend.innerHTML = '';
+  // The legend follows the font of the figure, when one is picked.
+  const font = state().style.font_family;
+  legend.style.fontFamily = font === STYLE_DEFAULTS.font_family
+    ? '' : FONT_FAMILIES[font] ?? font;
 
-  getCurves().forEach(curve => {
-    const curve_data = data(curve);
-    legend.appendChild(
-      createLegendItem(curve, curve_data.color, curve_data.marker % N_SYMBOLS)
-    );
+  // Labelled curves first, then the others, the dimmed and the hidden ones
+  // last. Curves tagged 'all', e.g. reference lines, are not in the legend.
+  const labelled = labelledCurves();
+  const dimmed = dimmedCurves();
+  const rank = curve => !isVisible(curve) ? 3 : dimmed.includes(curve) ? 2
+    : labelled.includes(curve) ? 0 : 1;
+  groupCurves().sort((a, b) => rank(a) - rank(b)).forEach(curve => {
+    const item = createLegendItem(curve, curveStyle(curve));
+    // The labelled curves are marked with a left border.
+    if (labelled.includes(curve)) {
+      item.style.borderLeft = '4px solid #2563eb';
+    }
+    legend.appendChild(item);
   });
+
+  // The labelled curves in the legend header, a link to the groups tab.
+  const summary = document.getElementById('legend_group_summary');
+  summary.innerHTML = '';
+  if (labelled.length) {
+    const edit = document.createElement('a');
+    edit.href = '#';
+    edit.textContent = 'edit';
+    edit.className = 'text-blue-600';
+    edit.addEventListener('click', event => {
+      event.preventDefault();
+      stylePanelTab = 'groups';
+      toggleStylePanel(true);
+      stylePanel.scrollIntoView({block: 'nearest'});
+    });
+    // The same blue edge as the labelled legend items.
+    const swatch = document.createElement('span');
+    Object.assign(swatch.style, {
+      display: 'inline-block', width: '4px', height: '1em', borderRadius: '2px',
+      background: '#2563eb', verticalAlign: '-0.15em', marginRight: '0.4rem',
+    });
+    summary.append(swatch, `${labelled.length} labelled (`, edit, ')');
+  }
 
   // Width drag handle (the height follows from how the items wrap). Appended
   // last since the loop above starts from an empty legend.
-  legend.appendChild(makeResizeHandle(legend, 'x', clampLegendWidth));
+  legend.appendChild(makeResizeHandle(legend, clampLegendWidth));
   legend.style.width = legendWidth;
 }
+
+// The group whose box gets the focus back after a re-render, and the one
+// whose suggestions are open: their index, null for none.
+let groupInputRefocus = null;
+let groupSuggestOpen = null;
+// Closes the open suggestions.
+let closeGroupSuggestions = () => {};
+
+// A tap or click outside a group box closes its suggestions, once it has
+// reached its target.
+document.addEventListener('click', event => {
+  const box = document.querySelectorAll(
+    '#group-form-group .group-box'
+  )[groupSuggestOpen];
+  if (box && !box.contains(event.target)) closeGroupSuggestions();
+});
+
+const styled = (tag, style, text) => {
+  const el = document.createElement(tag);
+  Object.assign(el.style, style);
+  if (text !== undefined) el.textContent = text;
+  return el;
+};
+
+const pill = (text, onClick) => {
+  const el = styled('button', {
+    fontSize: '0.8rem', borderRadius: '9999px', padding: '0.1rem 0.6rem',
+    border: '1px solid #2563eb', background: '#2563eb', color: 'white',
+  }, text);
+  el.type = 'button';
+  el.addEventListener('click', onClick);
+  return el;
+};
+
+// Whether the screen is small, with the style panel above the plot.
+const isMobileLayout = () => !window.matchMedia('(min-width: 1024px)').matches;
+
+// The "Groups" tab of the style panel: a button to add a group, and the
+// groups sorted by priority.
+const renderGroupSelector = () => {
+  const container = document.getElementById('group-form-group');
+  // Actions close the suggestions; only typing keeps them open.
+  if (groupInputRefocus === null) groupSuggestOpen = null;
+  // Only scatter charts apply the groups for now.
+  if (!isChart('scatter')) return;
+  const groups = getGroups();
+  container.innerHTML = '';
+
+  // A new group goes first, for its switches to apply to all its curves.
+  const add = document.createElement('button');
+  add.type = 'button';
+  add.className = 'group-add';
+  add.textContent = '+ Add group';
+  add.addEventListener('click', event => {
+    // Not an outside click: it would take the focus back from the new group.
+    event.stopPropagation();
+    groupInputRefocus = 0;
+    setState({groups: [
+      {terms: [], visible: true, labelled: false, dimmed: false,
+       color: null, marker: null, dash: null, width: null}, ...groups
+    ]});
+  });
+  const hint = document.createElement('p');
+  hint.textContent = groups.length
+    ? 'Each setting of a curve comes from the first group that sets it.'
+    : 'Add a group to show, label or dim several curves at once.';
+  container.append(add, hint, ...groups.map((_, i) => groupCard(groups, i)));
+
+  container.querySelectorAll('.group-box input')[groupInputRefocus]?.focus();
+  groupInputRefocus = null;
+};
+
+// A group: a box to type its terms, with suggestions, and its switches.
+const groupCard = (groups, index) => {
+  const group = groups[index];
+  const terms = group.terms;
+  const setGroups = groups => setState({groups});
+  const setGroup = update => setGroups(
+    groups.map((other, i) => i === index ? {...group, ...update} : other)
+  );
+  const setTerms = terms => setGroup({terms});
+  // From the keyboard or the suggestions, keep typing after the re-render.
+  const typeTerms = terms => { groupInputRefocus = index; setTerms(terms); };
+  const card = document.createElement('div');
+  card.className = 'group-card';
+
+  // Title, with the buttons to move the group up or down, and to remove it.
+  const button = (text, title, onClick) => {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.textContent = text;
+    el.title = title;
+    el.addEventListener('click', onClick);
+    return el;
+  };
+  const move = (step, text, title) => {
+    const el = button(text, title, () => {
+      const moved = [...groups];
+      [moved[index], moved[index + step]] = [moved[index + step], group];
+      setGroups(moved);
+    });
+    el.disabled = !groups[index + step];
+    return el;
+  };
+  const tools = document.createElement('span');
+  tools.className = 'group-tools';
+  tools.append(
+    move(-1, '↑', 'Higher priority'), move(1, '↓', 'Lower priority'),
+    button('×', 'Remove this group', () => setGroups(
+      groups.filter((_, i) => i !== index)
+    ))
+  );
+  const header = styleRow(`Group ${index + 1}`, tools);
+  // The number of curves of the group, and of those left by the groups above.
+  const selected = selectedCurves(terms);
+  const followed = selected.filter(curve => curveGroup(curve) === group);
+  header.firstChild.dataset.hint = (
+    followed.length < selected.length ? `${followed.length} of ` : ''
+  ) + `${selected.length} curve${selected.length === 1 ? '' : 's'}`;
+  if (followed.length < selected.length) {
+    header.firstChild.title = 'The other curves follow a group above';
+  }
+  card.appendChild(header);
+
+  // The terms as chips in the box, followed by the text input.
+  const wrap = styled('div', {position: 'relative', margin: '0.25rem 0'});
+  wrap.className = 'group-box';
+  const box = styled('div', {
+    display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.2rem',
+    background: 'white', borderRadius: '0.25rem', padding: '0.2rem 0.3rem',
+    border: '1px solid #d1d5db',
+  });
+  terms.forEach(term => {
+    box.appendChild(
+      pill(`${term} ×`, () => setTerms(terms.filter(t => t !== term)))
+    );
+  });
+  const input = styled('input', {
+    flex: '1', minWidth: '6rem', border: 'none', outline: 'none',
+    fontSize: '0.85rem', padding: '0.1rem',
+  });
+  input.type = 'text';
+  input.placeholder = terms.length ? '' : "Tag, solver name or 'all'";
+  box.appendChild(input);
+  box.addEventListener('click', () => input.focus());
+  wrap.appendChild(box);
+
+  // Suggestions: 'all', the tags and the solvers matching the typed text.
+  const suggest = styled('div', {
+    position: 'absolute', zIndex: 50, left: 0, right: 0, background: 'white',
+    borderRadius: '0.375rem', boxShadow: '0 4px 12px rgba(0,0,0,.25)',
+    maxHeight: '16rem', overflowY: 'auto', marginTop: '0.2rem',
+  });
+  // On small screens, the list pushes the actions down instead of covering
+  // them.
+  if (isMobileLayout()) {
+    Object.assign(suggest.style, {position: 'static', maxHeight: '12rem'});
+  }
+  // The suggestion picked by Enter, moved with the arrow keys (-1: none).
+  let options = [];
+  let active = -1;
+  const renderSuggestions = () => {
+    const typed = input.value.trim().toLowerCase();
+    const curves = getCurves().filter(c => !(data(c).tags ?? []).includes('all'));
+    options = ['all', ...getTags(), ...curves].filter(
+      o => !terms.includes(o) && o.toLowerCase().includes(typed)
+    );
+    active = Math.min(active, options.length - 1);
+    suggest.innerHTML = '';
+    options.forEach((option, i) => {
+      const item = styled('div', {
+        padding: '0.2rem 0.6rem', fontSize: '0.85rem', cursor: 'pointer',
+        background: i === active ? '#e5e7eb' : '',
+      }, option);
+      if (option === 'all' || getTags().includes(option)) {
+        item.style.fontWeight = '600';
+      }
+      item.addEventListener('mouseenter', () => { item.style.background = '#e5e7eb'; });
+      item.addEventListener('mouseleave', () => {
+        item.style.background = i === active ? '#e5e7eb' : '';
+      });
+      // Keep the focus in the box, so that the suggestions stay open.
+      item.addEventListener('mousedown', event => event.preventDefault());
+      // On small screens, close the list to uncover the actions.
+      item.addEventListener('click', () => {
+        if (isMobileLayout()) {
+          groupSuggestOpen = null;
+          setTerms([...terms, option]);
+        } else {
+          typeTerms([...terms, option]);
+        }
+      });
+      suggest.appendChild(item);
+    });
+    suggest.children[active]?.scrollIntoView({block: 'nearest'});
+    (groupSuggestOpen === index && options.length ? show : hide)(suggest);
+  };
+  wrap.appendChild(suggest);
+  card.appendChild(wrap);
+  // Closing on a click rather than on blur keeps the layout still until the
+  // tap reaches its target.
+  const close = () => {
+    groupSuggestOpen = null;
+    input.blur();
+    renderSuggestions();
+  };
+  const open = () => {
+    // Only one list of suggestions at a time.
+    if (groupSuggestOpen !== index) closeGroupSuggestions();
+    groupSuggestOpen = index;
+    closeGroupSuggestions = close;
+    renderSuggestions();
+  };
+
+  // The legend items matching the typed text get a ring, as a preview.
+  const preview = () => {
+    const typed = input.value.trim();
+    document.querySelectorAll('#plot_legend .curve').forEach(text => {
+      const match = typed && inGroup(data(text.dataset.curve), [typed]);
+      text.parentElement.style.boxShadow = match ? '0 0 0 2px #2563eb' : '';
+    });
+  };
+  input.addEventListener('focus', open);
+  input.addEventListener('input', () => { active = -1; renderSuggestions(); preview(); });
+  input.addEventListener('keydown', event => {
+    // Enter adds the selected suggestion, else the typed text.
+    const term = active >= 0 ? options[active] : input.value.trim();
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const step = event.key === 'ArrowDown' ? 1 : -1;
+      active = Math.max(-1, Math.min(options.length - 1, active + step));
+      open();
+    } else if (event.key === 'Enter' && term && !terms.includes(term)) {
+      typeTerms([...terms, term]);
+    } else if (event.key === 'Backspace' && !input.value && terms.length) {
+      typeTerms(terms.slice(0, -1));
+    } else if (event.key === 'Escape') {
+      active = -1;
+      if (input.value) {
+        input.value = '';
+        preview();
+      } else {
+        groupSuggestOpen = null;
+      }
+      renderSuggestions();
+    }
+  });
+
+  ['visible', 'labelled', 'dimmed'].forEach(key => {
+    const label = key[0].toUpperCase() + key.slice(1);
+    const toggle = document.createElement('input');
+    toggle.type = 'checkbox';
+    toggle.checked = group[key] ?? false;
+    // Unset, e.g. in a group of the legend: left to the next groups.
+    toggle.indeterminate = group[key] == null;
+    toggle.setAttribute('aria-label', label);
+    toggle.addEventListener('change', () => setGroup({[key]: toggle.checked}));
+    card.appendChild(styleRow(label, styleSwitch(toggle)));
+  });
+
+  // The look of the curves; 'default' (null) keeps each curve's own.
+  const select = (key, label, options) => {
+    const input = document.createElement('select');
+    ['default', ...options].forEach(o => input.add(new Option(o)));
+    input.value = group[key] ?? 'default';
+    input.setAttribute('aria-label', label);
+    input.addEventListener('change', () => setGroup({
+      [key]: input.value === 'default' ? null : input.value
+    }));
+    card.appendChild(styleRow(label, input));
+  };
+  select('marker', 'Marker', ['none', ...Object.keys(SYMBOLDEFS)]);
+  select('dash', 'Line style', Object.keys(DASHES));
+
+  const width = document.createElement('input');
+  width.type = 'number';
+  Object.assign(width, {min: 0.5, step: 0.5, placeholder: 'default'});
+  width.value = group.width ?? '';
+  width.setAttribute('aria-label', 'Line width');
+  width.addEventListener('change', () => setGroup({
+    width: width.value === '' ? null : Number(width.value)
+  }));
+  card.appendChild(styleRow('Line width', width));
+
+  const color = document.createElement('input');
+  color.type = 'color';
+  color.value = group.color ?? '#000000';
+  color.setAttribute('aria-label', 'Color');
+  color.addEventListener('change', () => setGroup({color: color.value}));
+  const colorControl = styled('span', {display: 'flex', gap: '0.3rem'});
+  colorControl.appendChild(color);
+  if (group.color) {
+    colorControl.appendChild(button('×', 'Back to the curve colors',
+      () => setGroup({color: null})));
+  } else {
+    color.title = 'The curves keep their colors until one is picked';
+    color.style.opacity = 0.4;
+  }
+  card.appendChild(styleRow('Color', colorControl));
+
+  renderSuggestions();
+  return card;
+};
 
 // Width the user dragged the legend to ('' until they do).
 let legendWidth = '';
@@ -5850,11 +6407,10 @@ const clampLegendWidth = (legend) => {
  * the curve color.
  *
  * @param {String} curve
- * @param {String} color
- * @param {int} symbolNumber
+ * @param {Object} look, the color, symbol, dash and width of curveStyle()
  * @returns {HTMLElement}
  */
-const createLegendItem = (curve, color, symbolNumber) => {
+const createLegendItem = (curve, {color, symbol: symbolNumber, dash, width}) => {
   // Create item container
   const item = document.createElement('div');
   item.style.display = 'flex';
@@ -5899,6 +6455,24 @@ const createLegendItem = (curve, color, symbolNumber) => {
     }
   });
 
+  // Hovering a legend item brings its curve forward and dims the others.
+  item.addEventListener('mouseenter', () => {
+    const div = getPlotDiv();
+    const opacity = trace => trace.legendgroup === curve ? 1 : 0.15;
+    Plotly.restyle(div, {
+      opacity: div.data.map(opacity),
+      fillcolor: div.data.map(trace => trace.fill
+        ? bandColor(trace.line.color, opacity(trace)) : null),
+    });
+  });
+  item.addEventListener('mouseleave', () => {
+    const traces = getScatterData();
+    Plotly.restyle(getPlotDiv(), {
+      opacity: traces.map(trace => trace.opacity ?? 1),
+      fillcolor: traces.map(trace => trace.fillcolor ?? null),
+    });
+  });
+
   // Create the HTML text node for the curve name in the legend
   const textContainer = document.createElement('div');
   textContainer.style.marginLeft = '0.5rem';
@@ -5913,16 +6487,30 @@ const createLegendItem = (curve, color, symbolNumber) => {
   }
 
   // The curve line, drawn as a top border. legendSVG() picks it out by that.
+  // A dashed line is drawn with an SVG, which can render each plotly dash.
   const hBar = document.createElement('div');
   hBar.style.height = '0';
   hBar.style.width = '30px';
-  hBar.style.borderTop = `2px solid ${color}`;
+  hBar.style.borderTop = `${width}px solid ${dash === 'solid' ? color : 'transparent'}`;
+  hBar.dataset.dash = dash;
+  hBar.dataset.color = color;
+  if (dash !== 'solid') {
+    hBar.innerHTML = `<svg width="30" height="${width}" style="position:absolute;`
+      + `top:-${width}px;left:0;overflow:visible"><line x1="0" x2="30" `
+      + `y1="${width / 2}" y2="${width / 2}" stroke="${color}" `
+      + `stroke-width="${width}" stroke-dasharray="${DASHES[dash]}"/></svg>`;
+  }
+  if (!state().style.lines) hBar.style.visibility = 'hidden';
   hBar.style.position = 'absolute';
   hBar.style.left = '1em';
   hBar.style.zIndex = 10;
 
   // Append elements to the legend item
-  item.appendChild(createSymbol(symbolNumber, color));
+  const symbol = createSymbol(symbolNumber ?? 0, color);
+  if (!state().style.markers || symbolNumber === null) {
+    symbol.style.visibility = 'hidden';
+  }
+  item.appendChild(symbol);
   item.appendChild(hBar);
   item.appendChild(textContainer);
 
@@ -5950,6 +6538,247 @@ const createSymbol = (symbolNumber, color) => {
 
   return svg;
 }
+
+/*
+ * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ * STYLE PANEL
+ *
+ * Options to customize the figures, in foldable sections of a panel on the
+ * right of the plot. They are kept in the `style` state and saved in the views.
+ * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ */
+
+// The foldable sections of the "Style" tab, with the `charts` they are shown
+// for, some `collapsed` at first. Below them, a node with `children` is a title with its options indented, and can have a
+// `toggle` option switching them off. The other nodes are options, with a
+// `key` and a `default` whose type gives the input, or a list of `options`.
+// An option with `state` instead of `key` is kept in the state itself.
+const STYLE_TREE = [
+  {label: 'Curves', charts: ['scatter'], children: [
+    {key: 'quantiles', label: 'Quantiles', default: true},
+    {label: 'Lines', toggle: 'lines', children: [
+      {key: 'line_width', label: 'Width', default: 2, min: 0.5, step: 0.5},
+    ]},
+    {label: 'Markers', toggle: 'markers', children: [
+      {key: 'marker_size', label: 'Size', default: 10, min: 1},
+    ]},
+  ]},
+  {label: 'Bars', charts: ['bar_chart'], children: [
+    {key: 'bar_width', label: 'Width', default: 0.8, min: 0.1, step: 0.1},
+    {key: 'points', label: 'Points', default: true},
+  ]},
+  {label: 'Boxes', charts: ['boxplot'], children: [
+    {key: 'box_width', label: 'Width', default: 0.6, min: 0.1, step: 0.1},
+    {key: 'whiskers', label: 'Whiskers', default: true},
+    {key: 'outliers', label: 'Outliers', default: false},
+  ]},
+  {label: 'Axes', children: [
+    {key: 'scale', label: 'Scale', default: 'linear',
+     options: ['linear', 'semilog-y', 'semilog-x', 'loglog', 'log']},
+    {label: 'Grid', toggle: 'grid', children: [
+      {key: 'grid_style', label: 'Style', default: 'dot',
+       options: ['dot', 'dash', 'solid']},
+    ]},
+    {key: 'frame', label: 'Frame', default: true},
+  ]},
+  {label: 'Text', collapsed: true, children: [
+    {key: 'font_family', label: 'Font', default: 'DejaVu Sans',
+     options: Object.keys(FONT_FAMILIES)},
+    {label: 'Title', toggle: 'title', children: [
+      {key: 'title_text', label: 'Text', default: '', placeholder: 'auto'},
+      {key: 'title_size', label: 'Size', default: 17, min: 4},
+    ]},
+    {label: 'Axis labels', children: [
+      {key: 'xlabel', label: 'X text', default: '', placeholder: 'auto'},
+      {key: 'ylabel', label: 'Y text', default: '', placeholder: 'auto'},
+      {key: 'label_size', label: 'Size', default: 15, min: 4},
+    ]},
+    {key: 'tick_size', label: 'Tick size', default: 12, min: 4},
+  ]},
+  {label: 'Figure', collapsed: true, children: [
+    // Width over height. By default, the width of the page for a fixed height.
+    {key: 'ratio', label: 'Ratio (w/h)', default: null, min: 0.2, step: 0.1,
+     placeholder: 'auto'},
+  ]},
+];
+
+const STYLE_DEFAULTS = {};
+const setStyleDefaults = (nodes) => nodes.forEach(node => {
+  if (node.toggle) STYLE_DEFAULTS[node.toggle] = true;
+  if (node.key) STYLE_DEFAULTS[node.key] = node.default;
+  setStyleDefaults(node.children ?? []);
+});
+setStyleDefaults(STYLE_TREE);
+
+// The default style of the current plot: its `style` metadata over the
+// defaults.
+const plotDefaultStyle = () => ({...STYLE_DEFAULTS, ...Object.fromEntries(
+  Object.entries(getPlotData()?.style ?? {}).filter(([key]) => key in STYLE_DEFAULTS)
+)});
+// The style of each plot kind at its last visit.
+const visitedStyles = {};
+
+// The style of a view: the default of the plot, updated with its options.
+const viewStyle = (options) => {
+  const style = plotDefaultStyle();
+  for (const key in options) {
+    if (key in STYLE_DEFAULTS) {
+      style[key] = options[key];
+    } else {
+      console.warn("Unknown style option: '" + key + "'");
+    }
+  }
+  return style;
+};
+
+// The same switch as the sidebar, around a checkbox.
+const styleSwitch = (input) => {
+  const toggle = document.createElement('label');
+  toggle.className = 'switch';
+  toggle.innerHTML = '<span class="slider round"></span>';
+  toggle.prepend(input);
+  return toggle;
+};
+
+// Input of an option.
+const styleInput = ({key, label, ...option}) => {
+  let input = document.createElement(option.options ? 'select' : 'input');
+  if (option.options) {
+    option.options.forEach(value => input.add(new Option(value)));
+  } else {
+    input.type = {boolean: 'checkbox', string: 'text'}[typeof option.default]
+      ?? 'number';
+    ['min', 'step', 'placeholder'].filter(attr => attr in option)
+      .forEach(attr => input.setAttribute(attr, option[attr]));
+  }
+  input.dataset.style = key;
+  input.setAttribute('aria-label', label);
+  return input.type === 'checkbox' ? styleSwitch(input) : input;
+};
+
+// A line of the panel: a label and its control, if any.
+const styleRow = (label, control = '') => {
+  const row = document.createElement('div');
+  row.className = 'style-row';
+  row.append(
+    Object.assign(document.createElement('span'), {textContent: label}),
+    control
+  );
+  return row;
+};
+
+// The children of a node, indented.
+const styleChildren = (node) => {
+  const children = document.createElement('div');
+  children.className = 'style-children';
+  children.append(...node.children.map(styleNode));
+  return children;
+};
+
+const styleNode = (node) => {
+  if (!node.children) return styleRow(node.label, styleInput(node));
+
+  // A title, with the switch of its options if they have one.
+  const element = document.createElement('div');
+  element.className = 'style-branch';
+  const children = styleChildren(node);
+  if (node.toggle) children.dataset.needs = node.toggle;
+  element.append(styleRow(node.label, node.toggle && styleInput(
+    {key: node.toggle, label: node.label, default: true}
+  )), children);
+  return element;
+};
+
+const styleSection = (section) => {
+  const element = document.createElement('details');
+  element.className = 'style-section';
+  element.open = !section.collapsed;
+  element.dataset.charts = (section.charts ?? []).join(' ');
+  element.appendChild(
+    Object.assign(document.createElement('summary'), {textContent: section.label})
+  );
+  element.appendChild(styleChildren(section));
+  return element;
+};
+
+const stylePanel = document.getElementById('style_panel');
+document.getElementById('style_tree').append(...STYLE_TREE.map(styleSection));
+
+stylePanel.addEventListener('change', (event) => {
+  const input = event.target;
+  const key = input.dataset.style;
+  if (!key) return;  // an input of the groups
+
+  let value = input.type === 'checkbox' ? input.checked : input.value;
+  if (input.type === 'number') {
+    // An empty input goes back to the default.
+    value = value === '' ? STYLE_DEFAULTS[key]
+      : Math.max(Number(input.min), Number(value));
+  }
+  setAllViewsToNonActive();
+  setState({style: {...state().style, [key]: value}});
+});
+
+let stylePanelOpen = false;
+let stylePanelTab = 'style';  // or 'groups'
+
+const setStyleTab = (tab) => {
+  stylePanelTab = tab;
+  renderStylePanel();
+};
+
+const toggleStylePanel = (open = !stylePanelOpen) => {
+  stylePanelOpen = open;
+  renderStylePanel();
+  resizeFig(getPlotDiv());  // the panel takes its width from the figure
+  return false;
+};
+
+// Sync the panel and its toggle buttons with the state.
+const renderStylePanel = () => {
+  const style = state().style;
+  // Tables and images have nothing to style.
+  const isPlot = !isChart(['table', 'image']);
+  (isPlot && stylePanelOpen ? show : hide)(stylePanel);
+  document.querySelectorAll('.style-panel-toggle').forEach(button => {
+    (isPlot ? show : hide)(button);
+    button.classList.toggle('active', stylePanelOpen);
+  });
+
+  // Only scatter charts have groups.
+  if (!isChart('scatter')) stylePanelTab = 'style';
+  stylePanel.querySelectorAll('#style_tabs button').forEach(button => {
+    const tab = button.dataset.tab;
+    (tab === 'style' || isChart('scatter') ? show : hide)(button);
+    button.classList.toggle('active', tab === stylePanelTab);
+    (tab === stylePanelTab ? show : hide)(document.getElementById(
+      tab === 'style' ? 'style_tree' : 'group-form-group'
+    ));
+  });
+
+  stylePanel.querySelectorAll('[data-style]').forEach(input => {
+    const key = input.dataset.style;
+    if (input.type === 'checkbox') {
+      input.checked = style[key];
+    } else {
+      input.value = style[key] ?? '';
+    }
+    input.classList.toggle('modified', style[key] !== plotDefaultStyle()[key]);
+  });
+
+  stylePanel.querySelectorAll('.style-section').forEach(section => {
+    const charts = section.dataset.charts;
+    (!charts || isChart(charts.split(' ')) ? show : hide)(section);
+  });
+  // The quantiles switch is only there for curves that have some.
+  (isChart('scatter') && hasQuantiles() ? show : hide)(
+    stylePanel.querySelector('[data-style="quantiles"]').closest('.style-row')
+  );
+  // The options of what is switched off are greyed out.
+  stylePanel.querySelectorAll('[data-needs]').forEach(children => {
+    children.inert = !style[children.dataset.needs];
+  });
+};
 
 /**
  * ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -5986,9 +6815,18 @@ document.getElementById('btn-main-menu').addEventListener('click', () => {
 // Refit the current figure to its container when the window is resized so it
 // keeps the right dimensions. Debounced to avoid refitting on every event.
 let resizeTimer;
+let wasMobileLayout = isMobileLayout();
 window.addEventListener('resize', () => {
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(() => resizeFig(getPlotDiv()), 150);
+  resizeTimer = setTimeout(() => {
+    resizeFig(getPlotDiv());
+    // The group suggestions are laid out differently on small screens. Only
+    // the layout changing rebuilds them: a phone keyboard also resizes.
+    if (isMobileLayout() !== wasMobileLayout) {
+      wasMobileLayout = !wasMobileLayout;
+      renderGroupSelector();
+    }
+  }, 150);
 });
 
         </script>

@@ -536,8 +536,34 @@ plot kinds are explicitly selected with <code class="docutils literal notranslat
 the plot. Each view corresponds to a name, with specified values to select
 one options for the plots. Common options for all plot kinds include:</p>
 <blockquote>
-<div><p><code class="docutils literal notranslate"><span class="pre">plot_kind</span></code>, <code class="docutils literal notranslate"><span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">with_quantiles</span></code>, <code class="docutils literal notranslate"><span class="pre">hidden_curves</span></code>.</p>
+<div><p><code class="docutils literal notranslate"><span class="pre">plot_kind</span></code>, <code class="docutils literal notranslate"><span class="pre">style</span></code>.</p>
 </div></blockquote>
+<p>Views of <code class="docutils literal notranslate"><span class="pre">scatter</span></code> plots also set <code class="docutils literal notranslate"><span class="pre">groups</span></code>, the groups of curves of
+the <code class="docutils literal notranslate"><span class="pre">Customize</span> <span class="pre">plot</span></code> panel, by priority. Each group has <code class="docutils literal notranslate"><span class="pre">terms</span></code>, a list
+of tags, curve labels or parts of labels, or <code class="docutils literal notranslate"><span class="pre">all</span></code>, and can set
+<code class="docutils literal notranslate"><span class="pre">visible</span></code>, <code class="docutils literal notranslate"><span class="pre">labelled</span></code>, <code class="docutils literal notranslate"><span class="pre">dimmed</span></code>, <code class="docutils literal notranslate"><span class="pre">color</span></code>, <code class="docutils literal notranslate"><span class="pre">marker</span></code>, <code class="docutils literal notranslate"><span class="pre">dash</span></code> and
+<code class="docutils literal notranslate"><span class="pre">width</span></code> for its curves. Each value of a curve comes from the first group
+it is in that sets it. The legend hides curves with one group of their
+labels.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">style</span></code> option is a dict with the options of the <code class="docutils literal notranslate"><span class="pre">Customize</span> <span class="pre">plot</span></code>
+panel of the HTML page that differ from the default style of the plot, set
+by its <code class="docutils literal notranslate"><span class="pre">style</span></code> metadata, among:</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">scale</span></code> (<code class="docutils literal notranslate"><span class="pre">linear</span></code>, <code class="docutils literal notranslate"><span class="pre">semilog-y</span></code>, <code class="docutils literal notranslate"><span class="pre">semilog-x</span></code>, <code class="docutils literal notranslate"><span class="pre">loglog</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">log</span></code> for bar charts and boxplots), <code class="docutils literal notranslate"><span class="pre">ratio</span></code> (width over height of the
+figure), <code class="docutils literal notranslate"><span class="pre">font_family</span></code> (<code class="docutils literal notranslate"><span class="pre">DejaVu</span> <span class="pre">Sans</span></code>, <code class="docutils literal notranslate"><span class="pre">sans-serif</span></code>, <code class="docutils literal notranslate"><span class="pre">serif</span></code> or
+<code class="docutils literal notranslate"><span class="pre">monospace</span></code>), <code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">title_text</span></code>, <code class="docutils literal notranslate"><span class="pre">title_size</span></code>, <code class="docutils literal notranslate"><span class="pre">xlabel</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ylabel</span></code>, <code class="docutils literal notranslate"><span class="pre">label_size</span></code>, <code class="docutils literal notranslate"><span class="pre">tick_size</span></code>, <code class="docutils literal notranslate"><span class="pre">grid</span></code>, <code class="docutils literal notranslate"><span class="pre">grid_style</span></code>
+(<code class="docutils literal notranslate"><span class="pre">dot</span></code>, <code class="docutils literal notranslate"><span class="pre">dash</span></code> or <code class="docutils literal notranslate"><span class="pre">solid</span></code>), <code class="docutils literal notranslate"><span class="pre">frame</span></code>, and for scatter plots
+<code class="docutils literal notranslate"><span class="pre">lines</span></code>, <code class="docutils literal notranslate"><span class="pre">line_width</span></code>, <code class="docutils literal notranslate"><span class="pre">markers</span></code>, <code class="docutils literal notranslate"><span class="pre">marker_size</span></code>, <code class="docutils literal notranslate"><span class="pre">quantiles</span></code>,
+for bar charts <code class="docutils literal notranslate"><span class="pre">bar_width</span></code>, <code class="docutils literal notranslate"><span class="pre">points</span></code>, and for boxplots <code class="docutils literal notranslate"><span class="pre">box_width</span></code>,
+<code class="docutils literal notranslate"><span class="pre">whiskers</span></code>, <code class="docutils literal notranslate"><span class="pre">outliers</span></code>.</p>
+</div></blockquote>
+<p>Views of older versions of benchopt, with the <code class="docutils literal notranslate"><span class="pre">scale</span></code>,
+<code class="docutils literal notranslate"><span class="pre">with_quantiles</span></code>, <code class="docutils literal notranslate"><span class="pre">hidden_curves</span></code>, <code class="docutils literal notranslate"><span class="pre">suboptimal_curve</span></code> or
+<code class="docutils literal notranslate"><span class="pre">relative_curve</span></code> options, are accepted when plotting, with a warning giving
+the updated view to put in the config file. The result files store the
+updated views.</p>
 <p>Other options are specific to the plot kind and defined as the options in
 the plot definition, prefixed with the plot kind. Typically, when the plot
 kind <code class="docutils literal notranslate"><span class="pre">my-kind</span></code> includes an option <code class="docutils literal notranslate"><span class="pre">dataset</span></code>, the view should specify it
@@ -547,11 +573,19 @@ view in the interface. An example of views is:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">plot_configs</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">linear_objective</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">plot_kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">objective_curve</span>
-<span class="w">      </span><span class="nt">scale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linear</span>
+<span class="w">      </span><span class="nt">style</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">scale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linear</span>
 <span class="w">  </span><span class="nt">view2</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">plot_kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">boxplot</span>
 <span class="w">      </span><span class="nt">boxplot_objective_column</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">objective_score_train</span>
-<span class="w">      </span><span class="nt">scale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loglog</span>
+<span class="w">      </span><span class="nt">style</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">scale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">log</span>
+<span class="w">  </span><span class="nt">paper</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">plot_kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">objective_curve</span>
+<span class="w">      </span><span class="nt">style</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">font_family</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">serif</span>
+<span class="w">          </span><span class="nt">line_width</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">          </span><span class="nt">markers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </pre></div>
 </div>
 <p>These views can be easily created from the interactive HTML page, by hitting
