@@ -400,6 +400,7 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#image-plot">Image Plot</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-utilities">Plotting Utilities</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shortened-labels-and-hover-descriptions">Shortened labels and hover descriptions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#custom-html-result-page">Custom HTML result page</a></li>
 </ul>
             </nav>
         </div>
@@ -793,6 +794,26 @@ automatically:</p>
 results. Never write them back into persisted results, and use the
 <code class="docutils literal notranslate"><span class="pre">*_full_name</span></code> columns as the canonical identity.</p>
 </section>
+<section id="custom-html-result-page">
+<h2>Custom HTML result page<a class="headerlink" href="#custom-html-result-page" title="Link to this heading">#</a></h2>
+<p>To replace the whole result page, pass a
+<a class="reference external" href="https://www.makotemplates.org">Mako</a> template to <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">plot</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>benchopt<span class="w"> </span>plot<span class="w"> </span>.<span class="w"> </span>--html-template<span class="w"> </span>my_page.mako.html
+</pre></div>
+</div>
+<p>The template is rendered once per result file, with the same variables as the
+default page: <code class="docutils literal notranslate"><span class="pre">benchmark</span></code>, <code class="docutils literal notranslate"><span class="pre">home</span></code> (the URL of the benchmark’s index),
+<code class="docutils literal notranslate"><span class="pre">static</span></code> (benchopt’s CSS and JS assets, by file name) and <code class="docutils literal notranslate"><span class="pre">result</span></code>. The data
+of the page are the benchmark’s plots: <code class="docutils literal notranslate"><span class="pre">result['json_plots']</span></code> is the JSON of
+the data of every plot, with the short labels described above. It is keyed by
+the plot name, then by the plot name followed by its option values, e.g.
+<code class="docutils literal notranslate"><span class="pre">plots[&quot;my_table&quot;][&quot;my_table_dataset1&quot;]</span></code>. To show
+results that no default plot gives, add a custom <code class="docutils literal notranslate"><span class="pre">table</span></code> plot computing them.
+As the template is rendered in the benchmark’s process, it can import from
+<code class="docutils literal notranslate"><span class="pre">benchmark_utils</span></code>.</p>
+<p>The default template, <a class="reference external" href="https://github.com/benchopt/benchopt/blob/main/benchopt/plotting/html/templates/result.mako.html">result.mako.html</a>,
+is a good starting point for your own.</p>
+</section>
 </section>
 
 
@@ -851,6 +872,7 @@ results. Never write them back into persisted results, and use the
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#image-plot">Image Plot</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-utilities">Plotting Utilities</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shortened-labels-and-hover-descriptions">Shortened labels and hover descriptions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#custom-html-result-page">Custom HTML result page</a></li>
 </ul>
   </nav></div>
 
