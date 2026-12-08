@@ -1,0 +1,766 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Testing a benchmark &#8212; benchopt 1.11.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ae991a55" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="../_static/documentation_options.js?v=5333b4c1"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=30646c52"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'benchmark_workflow/test_benchmark';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/benchopt.js?v=5e0a59ab"></script>
+    <link rel="icon" href="../_static/logo_benchopt.png"/>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="User guide" href="../user_guide/index.html" />
+    <link rel="prev" title="Manage and Visualize benchmark results" href="manage_benchmark_results.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.11.0" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo_benchopt.svg" class="logo__image only-light" alt="benchopt logo"/>
+    <img src="../_static/logo_benchopt_dark.svg" class="logo__image only-dark pst-js-only" alt="benchopt logo"/>
+  
+  
+    <p class="title logo__title">1.11.0</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="../index.html">
+                    Benchopt
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="../get_started.html">Get started</a></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">Benchmark workflow</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="write_benchmark.html">Write a benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="run_benchmark.html">Install and run a benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="manage_benchmark_results.html">Manage and Visualize benchmark results</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">Testing a benchmark</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../user_guide/index.html">User guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../user_guide/authoring.html">Creating benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/class_customization.html">Benchmark class configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/add_custom_plot.html">Add a custom plot to a benchmark</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/controlling_randomness.html">Reproducibility helpers: seeding and run artifacts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/ml_benchmark.html">Cross-validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/iterative_solvers.html">Evaluating an iterative method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/solver_languages.html">Using different programming languages with benchopt</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../user_guide/running.html">Running &amp; scaling</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/config_benchopt.html">Configure Benchopt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/distributed_run.html">Distributed run with Benchopt</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../user_guide/testing.html">Testing &amp; advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/tests_definition.html">Benchopt Test definition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/advanced.html">Advanced usage</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../user_guide/agent_skills.html">AI agent skills</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../user_guide/reference.html">Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="../user_guide/API_ref.html">API references</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="../user_guide/generated/benchopt.BaseObjective.html">benchopt.BaseObjective</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../user_guide/generated/benchopt.BaseDataset.html">benchopt.BaseDataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../user_guide/generated/benchopt.BaseSolver.html">benchopt.BaseSolver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../user_guide/generated/benchopt.run_benchmark.html">benchopt.run_benchmark</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../user_guide/generated/benchopt.safe_import_context.html">benchopt.safe_import_context</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../user_guide/generated/benchopt.plotting.plot_benchmark.html">benchopt.plotting.plot_benchmark</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../user_guide/generated/benchopt.datasets.simulated.make_correlated_data.html">benchopt.datasets.simulated.make_correlated_data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../user_guide/generated/benchopt.utils.profile.html">benchopt.utils.profile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../user_guide/generated/benchopt.helpers.requires_gpu.gpu_available.html">benchopt.helpers.requires_gpu.gpu_available</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../user_guide/generated/benchopt.results.result_processing.merge.html">benchopt.results.result_processing.merge</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../user_guide/generated/benchopt.results.result_processing.describe_results.html">benchopt.results.result_processing.describe_results</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="../user_guide/CLI_ref.html">Command line interface (CLI)</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../auto_examples/index.html">Examples Gallery</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../auto_examples/run_minimal_benchmark.html">Running an existing benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../auto_examples/run_r_solver.html">Create and run an R solver benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../auto_examples/run_julia_solver.html">Create and run a Julia solver benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../auto_examples/run_plot_config.html">Configure views in a benchmark’s visuzalization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../auto_examples/run_benchopt_prepare.html">Preparing datasets with <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">prepare</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../auto_examples/run_image_benchmark.html">Generating and displaying images in a benchmark</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../available_benchmarks.html">Available benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contrib.html">How to contribute</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../whats_new.html">What’s new</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/benchopt/benchopt" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>Testing a benchmark</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-philosophy">Basic philosophy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-reference">Tests reference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parameters-configuration-for-tests">Parameters’ configuration for tests</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fallback-with-dataset-test-parameters">Fallback with <code class="docutils literal notranslate"><span class="pre">Dataset.test_parameters</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#specifying-options-with-cli-flags">Specifying options with CLI flags</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#skipping-or-xfailing-some-tests">Skipping or xfailing some tests</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="testing-a-benchmark">
+<span id="test-benchmark"></span><h1>Testing a benchmark<a class="headerlink" href="#testing-a-benchmark" title="Link to this heading">#</a></h1>
+<p>To ensure that the benchmark is reproducible and can be run by others,
+<code class="docutils literal notranslate"><span class="pre">benchopt</span></code> provides a set of tools to test that the benchmark is properly
+formatted and that it can be installed and run easily.
+This page describes the various tweaks that can be made to the benchmark tests.</p>
+<p>The tests are based on <code class="docutils literal notranslate"><span class="pre">pytest</span></code>, and can be run with the command:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><style type="text/css">
+span.prompt1:before {
+  content: "$ ";
+}
+</style><span class="prompt1">benchopt<span class="w"> </span><span class="nb">test</span><span class="w"> </span>.</span>
+</pre></div></div><p>This command will run a series of tests to check that the benchmark’s components
+are compatible with <code class="docutils literal notranslate"><span class="pre">benchopt</span></code> and working as expected.</p>
+<section id="basic-philosophy">
+<h2>Basic philosophy<a class="headerlink" href="#basic-philosophy" title="Link to this heading">#</a></h2>
+<p>The test run by <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">test</span></code> will make sure that:</p>
+<ul class="simple">
+<li><p>all datasets have a valid API and can be loaded.</p></li>
+<li><p>the objective has a valid API and can be computed
+with a simple dataset and the result returned by <code class="docutils literal notranslate"><span class="pre">get_one_result</span></code>.</p></li>
+<li><p>all solvers have a valid API and can be run on a simple
+configuration.</p></li>
+<li><p>all solvers can be installed in a fresh environment.</p></li>
+<li><p>the benchmark’s <code class="docutils literal notranslate"><span class="pre">config.yml</span></code> is valid.</p></li>
+</ul>
+<p>By default, if the benchmark has been created using one of our templates, the
+repo contains some github actions that will try to run these tests on each
+push/pull request, and once a week, to ensure long term maintainability.</p>
+<div class="admonition hint">
+<p class="admonition-title">Hint</p>
+<p>The scheduling of the github action run can be changed in
+<code class="docutils literal notranslate"><span class="pre">.github/workflows/main.yml</span></code>.</p>
+</div>
+</section>
+<section id="tests-reference">
+<h2>Tests reference<a class="headerlink" href="#tests-reference" title="Link to this heading">#</a></h2>
+<p>The full set of pytest checks run by <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">test</span></code> (parametrized over
+the benchmark’s datasets and solvers where applicable) is:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">test_dataset_class[&lt;dataset&gt;]</span></code> — the dataset class exposes the
+expected public API (<code class="docutils literal notranslate"><span class="pre">name</span></code>, callable <code class="docutils literal notranslate"><span class="pre">get_data</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">test_dataset_install[&lt;dataset&gt;]</span></code> — the dataset installs cleanly in a
+fresh conda environment (skipped under <code class="docutils literal notranslate"><span class="pre">--skip-install</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">test_dataset_get_data[&lt;dataset&gt;]</span></code> — each installed dataset’s
+<code class="docutils literal notranslate"><span class="pre">get_data</span></code> returns a dictionary, as expected by the objective.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">test_benchmark_objective[&lt;test_dataset&gt;]</span></code> — the objective instantiates
+on the resolved test dataset and the output of <code class="docutils literal notranslate"><span class="pre">Objective.__call__</span></code>
+on <code class="docutils literal notranslate"><span class="pre">get_one_result</span></code> has the expected schema.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">test_benchmark_config_validity</span></code> — the benchmark’s <code class="docutils literal notranslate"><span class="pre">config.yml</span></code>
+only uses valid options.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">test_solver_class[&lt;solver&gt;]</span></code> — the solver class exposes the
+expected public API (<code class="docutils literal notranslate"><span class="pre">name</span></code>, optional <code class="docutils literal notranslate"><span class="pre">sampling_strategy</span></code>,
+<code class="docutils literal notranslate"><span class="pre">stopping_criterion</span></code>, or <code class="docutils literal notranslate"><span class="pre">get_next</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">test_solver_install_api[&lt;solver&gt;]</span></code> — the solver declares a known
+install command (<code class="docutils literal notranslate"><span class="pre">None</span></code>, <code class="docutils literal notranslate"><span class="pre">'conda'</span></code> or <code class="docutils literal notranslate"><span class="pre">'shell'</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">test_solver_install[&lt;solver&gt;]</span></code> — the solver installs cleanly in a
+fresh conda environment (skipped under <code class="docutils literal notranslate"><span class="pre">--skip-install</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">test_solver_stopping_criterion[&lt;solver&gt;-&lt;test_dataset&gt;]</span></code> — the solver’s
+<code class="docutils literal notranslate"><span class="pre">stopping_criterion</span></code> is compatible with the objective (only useful for
+iterative evaluation benchmark).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">test_solver_run[&lt;solver&gt;-&lt;test_dataset&gt;]</span></code> — the solver runs on at least
+one configuration of the resolved test datasets.</p></li>
+</ul>
+<p>The full definition of the tests that are run can be found in the
+<a class="reference internal" href="../user_guide/tests_definition.html#tests-definition"><span class="std std-ref">Benchopt Test definition</span></a>.</p>
+<p>Note that several of these tests are parametrized over the benchmark’s datasets
+and solvers, and that the test parameters used for all components, as well as
+the <code class="docutils literal notranslate"><span class="pre">test_dataset(s)</span></code> used for testing the objective and solver runs can be
+configured (see below).</p>
+</section>
+<section id="parameters-configuration-for-tests">
+<h2>Parameters’ configuration for tests<a class="headerlink" href="#parameters-configuration-for-tests" title="Link to this heading">#</a></h2>
+<p>The test bed used for <code class="docutils literal notranslate"><span class="pre">test_solver_run</span></code> and <code class="docutils literal notranslate"><span class="pre">test_benchmark_objective</span></code>
+is controlled by a <code class="docutils literal notranslate"><span class="pre">test_config</span></code> class attribute that can be defined on
+the <code class="docutils literal notranslate"><span class="pre">Dataset</span></code>, <code class="docutils literal notranslate"><span class="pre">Objective</span></code>, and <code class="docutils literal notranslate"><span class="pre">Solver</span></code> classes. Each class can
+override the parameters used to instantiate any of the component classes
+during testing, and the <code class="docutils literal notranslate"><span class="pre">dataset</span></code> entry of <code class="docutils literal notranslate"><span class="pre">test_config</span></code> can select
+which dataset class is used:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Dataset.test_config</span></code> directly contains the parameters passed to the
+<code class="docutils literal notranslate"><span class="pre">Dataset</span></code> class.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Objective.test_config</span></code> directly contains the parameters passed to the
+<code class="docutils literal notranslate"><span class="pre">Objective</span></code> class, with an optional <code class="docutils literal notranslate"><span class="pre">dataset</span></code> key whose value is a
+dictionary of parameters that override those of the dataset. A special
+<code class="docutils literal notranslate"><span class="pre">name</span></code> entry inside that <code class="docutils literal notranslate"><span class="pre">dataset</span></code> dictionary selects which dataset
+class is used for testing — and it may be a list of names, in which case
+<code class="docutils literal notranslate"><span class="pre">test_benchmark_objective</span></code> is run once per name (useful for objectives
+whose code path differs across datasets, e.g. forecasting vs.
+classification).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Solver.test_config</span></code> directly contains the parameters passed to the
+<code class="docutils literal notranslate"><span class="pre">Solver</span></code> class, with optional <code class="docutils literal notranslate"><span class="pre">dataset</span></code> and <code class="docutils literal notranslate"><span class="pre">objective</span></code> keys whose
+values are dictionaries of parameters that override those of the dataset
+and objective respectively. A <code class="docutils literal notranslate"><span class="pre">name</span></code> parameter in <code class="docutils literal notranslate"><span class="pre">dataset</span></code> behaves
+similarly to the one in  <code class="docutils literal notranslate"><span class="pre">Objective.test_config</span></code>.</p></li>
+</ul>
+<p>If none of these is set, the benchmark falls back to <code class="docutils literal notranslate"><span class="pre">Objective.test_dataset_name</span></code>,
+which in turn default to <code class="docutils literal notranslate"><span class="pre">Simulated</span></code>. Configuring such <code class="docutils literal notranslate"><span class="pre">test_dataset</span></code> is
+necessary to allow testing the benchmark automatically.</p>
+<p>The configurations from the three classes are merged with the following
+priority order, from lowest to highest: <code class="docutils literal notranslate"><span class="pre">Dataset.test_config</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Objective.test_config</span></code>, <code class="docutils literal notranslate"><span class="pre">Solver.test_config</span></code>.</p>
+<p>For instance, to require a specific dataset parameter, a specific objective
+parameter, and a low number of iteration, one can define:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Solver</span><span class="p">(</span><span class="n">BaseSolver</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"solver1"</span>
+
+    <span class="n">test_config</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">'max_iter'</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span>
+        <span class="s1">'objective'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'fit_intercept'</span><span class="p">:</span> <span class="kc">False</span><span class="p">},</span>
+        <span class="s1">'dataset'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'n_samples'</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s1">'n_features'</span><span class="p">:</span> <span class="mi">10</span><span class="p">},</span>
+    <span class="p">}</span>
+</pre></div>
+</div>
+<p>Or to set a dataset <code class="docutils literal notranslate"><span class="pre">my_data</span></code> as the test dataset, with particular
+parameters for the whole benchmark:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Objective</span><span class="p">(</span><span class="n">BaseObjective</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"my objective"</span>
+    <span class="n">test_config</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">'reg'</span><span class="p">:</span> <span class="mf">0.9</span><span class="p">,</span>
+        <span class="s1">'dataset'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'my_data'</span><span class="p">,</span> <span class="s1">'debug'</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+    <span class="p">}</span>
+</pre></div>
+</div>
+<p>For a multi-task benchmark, a solver that only supports a subset of the
+datasets can declare which one(s) to test against:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Solver</span><span class="p">(</span><span class="n">BaseSolver</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="s2">"classifier1"</span>
+
+    <span class="n">test_config</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="s1">'dataset'</span><span class="p">:</span> <span class="p">{</span><span class="s1">'name'</span><span class="p">:</span> <span class="s1">'data1'</span><span class="p">},</span>  <span class="c1"># or ['data_a', 'data_b']</span>
+    <span class="p">}</span>
+</pre></div>
+</div>
+<p>Note that configuring an empty list of test datasets raises a
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> at collection time.</p>
+<section id="fallback-with-dataset-test-parameters">
+<h3>Fallback with <code class="docutils literal notranslate"><span class="pre">Dataset.test_parameters</span></code><a class="headerlink" href="#fallback-with-dataset-test-parameters" title="Link to this heading">#</a></h3>
+<p>In addition to <code class="docutils literal notranslate"><span class="pre">test_config</span></code>, the <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> class can expose a
+<code class="docutils literal notranslate"><span class="pre">test_parameters</span></code> class attribute, which is a dictionary of parameters in
+the same format as <code class="docutils literal notranslate"><span class="pre">parameters</span></code> (see <a class="reference internal" href="../user_guide/class_customization.html#parametrized"><span class="std std-ref">Parametrization</span></a>). Unlike
+<code class="docutils literal notranslate"><span class="pre">test_config</span></code>, this is a fallback mechanism only for <code class="docutils literal notranslate"><span class="pre">test_solver_run</span></code>:
+if a solver skips the default test configuration, the parameter combinations
+from <code class="docutils literal notranslate"><span class="pre">test_parameters</span></code> will be tried in turn, and the test will pass as long
+as at least one is compatible with the solver.</p>
+<section id="specifying-options-with-cli-flags">
+<span id="pytest-option"></span><h4>Specifying options with CLI flags<a class="headerlink" href="#specifying-options-with-cli-flags" title="Link to this heading">#</a></h4>
+<p>It is possible to pass various options to the <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">test</span></code> command,
+to customize how the tests are run, in particular in which environment
+the tests are executed and in which environment the installation tests are run.</p>
+<p>For this command, there are two layers of options that can be specified: the <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">test</span></code> command is a wrapper around the <code class="docutils literal notranslate"><span class="pre">pytest</span></code> command,
+and some options can be passed to <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">test</span></code>, while others are passed to
+the underlying <code class="docutils literal notranslate"><span class="pre">pytest</span></code>. When an option from <code class="docutils literal notranslate"><span class="pre">pytest</span></code> is not recognized,
+and needs to be passed explicitely to the underlying command, it must be
+separated from the <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">test</span></code> options by a <code class="docutils literal notranslate"><span class="pre">--</span></code>.</p>
+<p>First, the <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">test</span></code> command accepts a <code class="docutils literal notranslate"><span class="pre">--env-name</span></code> flag to specify
+in which conda environment the tests should be run. If it is not provided, the
+test are run in the current environment. If provided, the environment is created
+if it does not exist yet and is also used for the installation tests.</p>
+<p>Second, extra arguments can be passed to the underlying <code class="docutils literal notranslate"><span class="pre">pytest</span></code> command.
+Classical <code class="docutils literal notranslate"><span class="pre">pytest</span></code> options such as <code class="docutils literal notranslate"><span class="pre">-k</span></code> to only run tests that match a
+given expression, or <code class="docutils literal notranslate"><span class="pre">-vs</span></code> for  a more verbose output, can be used.
+We also provide extra options for the tests that are run in <code class="docutils literal notranslate"><span class="pre">benchopt</span></code>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--test-env=TEST_ENV</span></code>: This option is used to specify an environment in
+which the installation tests are run. By default, a fresh environment is
+created for these tests with each run of the <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">test</span></code> command.
+Specifying an environment name here will reuse this environment for next runs.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--skip-install</span></code>: Skip test that tries to install solvers. These tests are
+typically slow even when the solvers are installed, which might make it
+complicated to debug some particular issues.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--recreate</span></code>: This option forces the recreation of the environment used for
+installation tests even if it already exists.</p></li>
+</ul>
+</section>
+<section id="skipping-or-xfailing-some-tests">
+<span id="test-config"></span><h4>Skipping or xfailing some tests<a class="headerlink" href="#skipping-or-xfailing-some-tests" title="Link to this heading">#</a></h4>
+<p>In some cases, certain solvers or datasets may not be easily testable on a
+continuous integration (CI) service. This is typically the case for very large
+datasets, or solvers that require a GPU.
+In this case, the tests can be configured to be skipped or marked as expected
+to fail (xfailed) for the <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">test</span></code> command.
+This can be done by modifying the <code class="docutils literal notranslate"><span class="pre">test_config.py</span></code> file, located in the root
+folder of the benchmark, and adding a function that skip specific
+configurations.</p>
+<p>Implementing a function named <code class="docutils literal notranslate"><span class="pre">check_TESTNAME</span></code> with the same argument as the
+original test, you can then call <code class="docutils literal notranslate"><span class="pre">pytest.xfail</span></code> or <code class="docutils literal notranslate"><span class="pre">pytest.skip</span></code> to mark
+the test appropriately.
+For instance, in order to skip the test <code class="docutils literal notranslate"><span class="pre">test_solver_install</span></code> for the solver
+<code class="docutils literal notranslate"><span class="pre">solver1</span></code> which is defined in the benchmark, one can add the following
+function to the <code class="docutils literal notranslate"><span class="pre">test_config.py</span></code> file:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">check_test_solver_install</span><span class="p">(</span><span class="n">benchmark</span><span class="p">,</span> <span class="n">solver</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">solver</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"solver1"</span><span class="p">:</span>
+        <span class="n">pytest</span><span class="o">.</span><span class="n">skip</span><span class="p">(</span><span class="s2">"Skipping test_solver_install for solver1"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">solver</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="s2">"solver2"</span><span class="p">:</span>
+        <span class="n">pytest</span><span class="o">.</span><span class="n">xfail</span><span class="p">(</span><span class="s2">"Known installation error for solver2"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="manage_benchmark_results.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Manage and Visualize benchmark results</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../user_guide/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">User guide</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#basic-philosophy">Basic philosophy</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#tests-reference">Tests reference</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#parameters-configuration-for-tests">Parameters’ configuration for tests</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fallback-with-dataset-test-parameters">Fallback with <code class="docutils literal notranslate"><span class="pre">Dataset.test_parameters</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#specifying-options-with-cli-flags">Specifying options with CLI flags</a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#skipping-or-xfailing-some-tests">Skipping or xfailing some tests</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Benchopt contributors
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2020-2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+
+<script>
+fetch("../../versions.json")
+  .then(response => response.json())
+  .then(data => {
+    const select = document.createElement("select");
+    select.id = "version-select";
+    const header_buttons = document.getElementsByClassName("article-header-buttons")[0];
+    header_buttons.insertBefore(select, header_buttons.firstChild);
+    const current = window.location.pathname.split('/')[1];  // e.g. "dev" or "v1.2"
+
+    // Stable and dev first
+    ["stable", "dev"].forEach(name => {
+      const opt = document.createElement("option");
+      opt.value = name;
+      opt.text = name;
+      if (current === name) opt.selected = true;
+      select.appendChild(opt);
+    });
+
+    // Then all versions
+    data.versions.forEach(v => {
+      const opt = document.createElement("option");
+      opt.value = v;
+      opt.text = v;
+      if (current === v) opt.selected = true;
+      select.appendChild(opt);
+    });
+
+    select.onchange = function() {
+      window.location.href = window.location.href.replace(current, select.value);
+    };
+  });
+</script>
+
+
+  <footer class="bd-footer">
+  </footer>
+
+  </body>
+</html>

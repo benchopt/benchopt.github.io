@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Benchmark class configuration &#8212; benchopt 1.10.0 documentation</title>
+    <title>Benchmark class configuration &#8212; benchopt 1.11.0 documentation</title>
   
   
   
@@ -37,8 +37,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../_static/style.css?v=b70fdc00" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ae991a55" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -46,17 +46,17 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../_static/documentation_options.js?v=afe9812d"></script>
+    <script src="../_static/documentation_options.js?v=5333b4c1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=30646c52"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/class_customization';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../_static/benchopt.js?v=2bf30a8d"></script>
+    <script src="../_static/benchopt.js?v=5e0a59ab"></script>
     <link rel="icon" href="../_static/logo_benchopt.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -64,7 +64,7 @@
     <link rel="prev" title="Creating benchmarks" href="authoring.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.0" />
+  <meta name="docsearch:version" content="1.11.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -193,11 +193,11 @@
       
     
     
-    <img src="../_static/logo_benchopt.png" class="logo__image only-light" alt="benchopt logo"/>
-    <img src="../_static/logo_benchopt.png" class="logo__image only-dark pst-js-only" alt="benchopt logo"/>
+    <img src="../_static/logo_benchopt.svg" class="logo__image only-light" alt="benchopt logo"/>
+    <img src="../_static/logo_benchopt_dark.svg" class="logo__image only-dark pst-js-only" alt="benchopt logo"/>
   
   
-    <p class="title logo__title">1.10.0</p>
+    <p class="title logo__title">1.11.0</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -266,6 +266,7 @@
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.plotting.plot_benchmark.html">benchopt.plotting.plot_benchmark</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.datasets.simulated.make_correlated_data.html">benchopt.datasets.simulated.make_correlated_data</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.utils.profile.html">benchopt.utils.profile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/benchopt.helpers.requires_gpu.gpu_available.html">benchopt.helpers.requires_gpu.gpu_available</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.results.result_processing.merge.html">benchopt.results.result_processing.merge</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.results.result_processing.describe_results.html">benchopt.results.result_processing.describe_results</a></li>
 </ul>
@@ -454,6 +455,20 @@ the same arity:</p>
 </div>
 <p>This keeps <code class="docutils literal notranslate"><span class="pre">n_samples</span></code> and <code class="docutils literal notranslate"><span class="pre">n_features</span></code> paired together, while still
 forming the cartesian product with <code class="docutils literal notranslate"><span class="pre">reg</span></code>.</p>
+<p>A class inherits the <code class="docutils literal notranslate"><span class="pre">parameters</span></code> of its base classes, for instance a base
+class shared by several solvers in <code class="docutils literal notranslate"><span class="pre">benchmark_utils</span></code>. Its own <code class="docutils literal notranslate"><span class="pre">parameters</span></code>
+update the inherited ones, so it only lists the new or changed ones. To drop
+the inherited parameters, set <code class="docutils literal notranslate"><span class="pre">&quot;__inherit__&quot;:</span> <span class="pre">False</span></code> in its <code class="docutils literal notranslate"><span class="pre">parameters</span></code>.
+The classes deriving from it inherit its parameters as usual:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Solver</span><span class="p">(</span><span class="n">StochasticSolver</span><span class="p">):</span>
+    <span class="c1"># Also runs the parameters of `StochasticSolver`, e.g. `batch_size`.</span>
+    <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"step_size"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]}</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">TabularSolver</span><span class="p">(</span><span class="n">BaseFMSolver</span><span class="p">):</span>
+    <span class="c1"># Does not run the parameters of `BaseFMSolver`.</span>
+    <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"__inherit__"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"n_estimators"</span><span class="p">:</span> <span class="p">[</span><span class="mi">8</span><span class="p">]}</span>
+</pre></div>
+</div>
 <p>Parameters can be overridden directly from the command line when selecting an
 objective, dataset, or solver:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><style type="text/css">
@@ -549,6 +564,15 @@ channel <cite>pip</cite> and the <cite>conda</cite> installer. The syntax is the
 <span class="n">requirements</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'pip::pkg'</span><span class="p">]</span>  <span class="c1"># pip package `pkg`</span>
 </pre></div>
 </div>
+<p>To install a package from source, e.g. a branch, a tag or a commit of its git
+repository, give pip a direct reference after the package name:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">requirements</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'pip::pkg @ git+https://github.com/org/pkg@branch'</span><span class="p">]</span>
+</pre></div>
+</div>
+<p>A class also installs the <code class="docutils literal notranslate"><span class="pre">requirements</span></code> of its base classes, so a base
+class in <code class="docutils literal notranslate"><span class="pre">benchmark_utils</span></code> can declare the dependencies shared by the
+components deriving from it. A list of requirements is added to both lists
+of a <code class="docutils literal notranslate"><span class="pre">{'cpu':</span> <span class="pre">[...],</span> <span class="pre">'gpu':</span> <span class="pre">[...]}</span></code> requirement dict.</p>
 </section>
 <section id="specifying-a-python-version">
 <span id="specify-python-version"></span><h3>Specifying a Python version<a class="headerlink" href="#specifying-a-python-version" title="Link to this heading">#</a></h3>
@@ -581,6 +605,9 @@ env with <code class="docutils literal notranslate"><span class="pre">--recreate
 <p>All benchmark classes expose optional methods to customise the workflow.</p>
 <p><strong>BaseDataset</strong></p>
 <ul class="simple">
+<li><p><a class="reference internal" href="generated/benchopt.BaseDataset.html#benchopt.BaseDataset.skip" title="benchopt.BaseDataset.skip"><code class="xref py py-func docutils literal notranslate"><span class="pre">benchopt.BaseDataset.skip()</span></code></a>: called before launching the runs to skip
+incompatible dataset parameters. Refer to
+<a class="reference internal" href="advanced.html#skipping-config"><span class="std std-ref">Advanced usage</span></a> for an example.</p></li>
 <li><p><a class="reference internal" href="generated/benchopt.BaseDataset.html#benchopt.BaseDataset.prepare" title="benchopt.BaseDataset.prepare"><code class="xref py py-func docutils literal notranslate"><span class="pre">benchopt.BaseDataset.prepare()</span></code></a>: expensive one-time preparation
 (downloads, extraction, preprocessing) cached by joblib. List parameter
 names that do not affect preparation in <code class="docutils literal notranslate"><span class="pre">prepare_cache_ignore</span></code> to avoid
@@ -588,9 +615,10 @@ redundant runs. Triggered via <a class="reference internal" href="../benchmark_w
 </ul>
 <p><strong>BaseObjective</strong></p>
 <ul class="simple">
-<li><p><a class="reference internal" href="generated/benchopt.BaseObjective.html#benchopt.BaseObjective.skip" title="benchopt.BaseObjective.skip"><code class="xref py py-func docutils literal notranslate"><span class="pre">benchopt.BaseObjective.skip()</span></code></a>: called before <code class="docutils literal notranslate"><span class="pre">set_data</span></code> to skip
-dataset/objective combinations that are incompatible. Takes the same
-arguments as <code class="docutils literal notranslate"><span class="pre">set_data</span></code>.</p></li>
+<li><p><a class="reference internal" href="generated/benchopt.BaseObjective.html#benchopt.BaseObjective.skip" title="benchopt.BaseObjective.skip"><code class="xref py py-func docutils literal notranslate"><span class="pre">benchopt.BaseObjective.skip()</span></code></a>: called before launching the runs to
+skip dataset/objective combinations that are incompatible. Takes the
+dataset of the run. Refer to <a class="reference internal" href="advanced.html#skipping-config"><span class="std std-ref">Advanced usage</span></a> for an
+example.</p></li>
 <li><p><a class="reference internal" href="generated/benchopt.BaseObjective.html#benchopt.BaseObjective.get_one_result" title="benchopt.BaseObjective.get_one_result"><code class="xref py py-func docutils literal notranslate"><span class="pre">benchopt.BaseObjective.get_one_result()</span></code></a>: returns a dummy result dict
 used by <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">test</span></code> to validate metric computation. Optional — if not
 implemented, the test-time metric validation step is silently skipped.</p></li>
@@ -600,9 +628,9 @@ file alongside the parquet results.</p></li>
 </ul>
 <p><strong>BaseSolver</strong></p>
 <ul class="simple">
-<li><p><a class="reference internal" href="generated/benchopt.BaseSolver.html#benchopt.BaseSolver.skip" title="benchopt.BaseSolver.skip"><code class="xref py py-func docutils literal notranslate"><span class="pre">benchopt.BaseSolver.skip()</span></code></a>: called before <code class="docutils literal notranslate"><span class="pre">set_objective</span></code> to skip
-solver/objective combinations that are incompatible. Takes the same arguments
-as <code class="docutils literal notranslate"><span class="pre">set_objective</span></code>. Refer to <a class="reference internal" href="advanced.html#skipping-solver"><span class="std std-ref">Advanced usage</span></a> for an
+<li><p><a class="reference internal" href="generated/benchopt.BaseSolver.html#benchopt.BaseSolver.skip" title="benchopt.BaseSolver.skip"><code class="xref py py-func docutils literal notranslate"><span class="pre">benchopt.BaseSolver.skip()</span></code></a>: called before launching the runs to skip
+solver/objective combinations that are incompatible. Takes the objective and
+the dataset of the run. Refer to <a class="reference internal" href="advanced.html#skipping-config"><span class="std std-ref">Advanced usage</span></a> for an
 example.</p></li>
 <li><p><a class="reference internal" href="generated/benchopt.BaseSolver.html#benchopt.BaseSolver.warm_up" title="benchopt.BaseSolver.warm_up"><code class="xref py py-func docutils literal notranslate"><span class="pre">benchopt.BaseSolver.warm_up()</span></code></a>: called once before timed runs. Use
 <code class="docutils literal notranslate"><span class="pre">Solver.run_once()</span></code> here to absorb JIT compilation costs without

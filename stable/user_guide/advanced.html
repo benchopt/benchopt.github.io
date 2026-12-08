@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Advanced usage &#8212; benchopt 1.10.0 documentation</title>
+    <title>Advanced usage &#8212; benchopt 1.11.0 documentation</title>
   
   
   
@@ -37,8 +37,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../_static/style.css?v=b70fdc00" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ae991a55" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -46,17 +46,17 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../_static/documentation_options.js?v=afe9812d"></script>
+    <script src="../_static/documentation_options.js?v=5333b4c1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=30646c52"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/advanced';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../_static/benchopt.js?v=2bf30a8d"></script>
+    <script src="../_static/benchopt.js?v=5e0a59ab"></script>
     <link rel="icon" href="../_static/logo_benchopt.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -64,7 +64,7 @@
     <link rel="prev" title="Benchopt Test definition" href="tests_definition.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.0" />
+  <meta name="docsearch:version" content="1.11.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -193,11 +193,11 @@
       
     
     
-    <img src="../_static/logo_benchopt.png" class="logo__image only-light" alt="benchopt logo"/>
-    <img src="../_static/logo_benchopt.png" class="logo__image only-dark pst-js-only" alt="benchopt logo"/>
+    <img src="../_static/logo_benchopt.svg" class="logo__image only-light" alt="benchopt logo"/>
+    <img src="../_static/logo_benchopt_dark.svg" class="logo__image only-dark pst-js-only" alt="benchopt logo"/>
   
   
-    <p class="title logo__title">1.10.0</p>
+    <p class="title logo__title">1.11.0</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -266,6 +266,7 @@
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.plotting.plot_benchmark.html">benchopt.plotting.plot_benchmark</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.datasets.simulated.make_correlated_data.html">benchopt.datasets.simulated.make_correlated_data</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.utils.profile.html">benchopt.utils.profile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/benchopt.helpers.requires_gpu.gpu_available.html">benchopt.helpers.requires_gpu.gpu_available</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.results.result_processing.merge.html">benchopt.results.result_processing.merge</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.results.result_processing.describe_results.html">benchopt.results.result_processing.describe_results</a></li>
 </ul>
@@ -390,7 +391,8 @@
             </div>
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#skipping-a-solver-for-a-given-problem">Skipping a solver for a given problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#skipping-a-configuration">Skipping a configuration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-the-components-of-the-current-run">Accessing the components of the current run</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-usage-of-objective-class">Advanced usage of <code class="docutils literal notranslate"><span class="pre">Objective</span></code> class</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#producing-multiple-evaluations-at-once">Producing multiple evaluations at once</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-final-results-of-a-solver">Saving Final Results of a Solver</a></li>
@@ -398,6 +400,7 @@
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reusing-some-code-in-a-benchmark">Reusing some code in a benchmark</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#caching-pre-compilation-and-warmup-effects">Caching pre-compilation and warmup effects</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-loading-and-memory">Data loading and memory</a></li>
 </ul>
             </nav>
         </div>
@@ -413,33 +416,111 @@
 <span id="id1"></span><h1>Advanced usage<a class="headerlink" href="#advanced-usage" title="Link to this heading">#</a></h1>
 <p>This page intends to list some advanced functionality
 to make it easier to use the benchmark.</p>
-<section id="skipping-a-solver-for-a-given-problem">
-<span id="skipping-solver"></span><h2>Skipping a solver for a given problem<a class="headerlink" href="#skipping-a-solver-for-a-given-problem" title="Link to this heading">#</a></h2>
-<p>Some solvers might not be able to run with all the datasets present
-in a benchmark. This is typically the case when some datasets are
-represented using sparse data or for datasets that are too large.</p>
-<p>In these cases, a solver can be skipped at runtime, depending on the
-characteristic of the objective. In order to define for which cases
-a solver should be skip, the user needs to implement a method
-<a class="reference internal" href="generated/benchopt.BaseSolver.html#benchopt.BaseSolver.skip" title="benchopt.BaseSolver.skip"><code class="xref py py-func docutils literal notranslate"><span class="pre">skip()</span></code></a> in the solver class that will take
-the input as the <a class="reference internal" href="generated/benchopt.BaseSolver.html#benchopt.BaseSolver.set_objective" title="benchopt.BaseSolver.set_objective"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_objective()</span></code></a> method.
-This method should return a boolean value that evaluates to <code class="docutils literal notranslate"><span class="pre">True</span></code>
-if the solver should be skipped, and a string giving the reason of
-why the solver is skipped, for display purposes. For instance,
-for a solver where the objective is set with keys <cite>X, y, reg</cite>,
-we get</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Solver</span><span class="p">(</span><span class="n">BaseSolver</span><span class="p">):</span>
+<section id="skipping-a-configuration">
+<span id="skipping-config"></span><h2>Skipping a configuration<a class="headerlink" href="#skipping-a-configuration" title="Link to this heading">#</a></h2>
+<p>Some configurations of a benchmark cannot run. A dataset can have incompatible
+parameters, an objective might not apply to some datasets, and a solver might
+not support sparse data or scale to large datasets. Each component can skip
+them by implementing a <code class="docutils literal notranslate"><span class="pre">skip(self)</span></code> method, which can use the components
+chosen before it, e.g. <code class="docutils literal notranslate"><span class="pre">self.dataset_</span></code> (see <a class="reference internal" href="#current-run"><span class="std std-ref">Accessing the components of the current run</span></a>):</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="generated/benchopt.BaseDataset.html#benchopt.BaseDataset.skip" title="benchopt.BaseDataset.skip"><code class="xref py py-func docutils literal notranslate"><span class="pre">skip()</span></code></a> skips all the runs of the dataset.</p></li>
+<li><p><a class="reference internal" href="generated/benchopt.BaseObjective.html#benchopt.BaseObjective.skip" title="benchopt.BaseObjective.skip"><code class="xref py py-func docutils literal notranslate"><span class="pre">skip()</span></code></a> can use the dataset, and skips the runs
+of all solvers.</p></li>
+<li><p><a class="reference internal" href="generated/benchopt.BaseSolver.html#benchopt.BaseSolver.skip" title="benchopt.BaseSolver.skip"><code class="xref py py-func docutils literal notranslate"><span class="pre">skip()</span></code></a> can use the objective and the dataset.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">skip</span></code> returns the reason to skip, displayed in the output, or <code class="docutils literal notranslate"><span class="pre">None</span></code> to
+run. Any other value or a failing <code class="docutils literal notranslate"><span class="pre">skip</span></code> is reported as an error, and its
+runs are not created.</p>
+<p>The skips are checked once per configuration, before launching the runs.
+Checks on the parameters are free. Calling <code class="docutils literal notranslate"><span class="pre">dataset.get_data()</span></code> or
+<code class="docutils literal notranslate"><span class="pre">objective.get_objective()</span></code> loads the data of the first repetition on the
+machine running <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">run</span></code>, once per dataset. <code class="docutils literal notranslate"><span class="pre">get_seed</span></code> and the
+attributes of the current run can use the component itself and the ones
+chosen before it. Other components are only set when <a class="reference internal" href="distributed_run.html#run-grouping"><span class="std std-ref">group_by</span></a> chooses
+them first, and asking for a component that is not set raises an error.</p>
+<p>For instance, with an objective parameter <code class="docutils literal notranslate"><span class="pre">reg</span></code> and a dataset giving <code class="docutils literal notranslate"><span class="pre">X</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Dataset</span><span class="p">(</span><span class="n">BaseDataset</span><span class="p">):</span>
     <span class="o">...</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">skip</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">reg</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">skip</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_features</span> <span class="o">&gt;</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_samples</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"more features than samples"</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Solver</span><span class="p">(</span><span class="n">BaseSolver</span><span class="p">):</span>
+    <span class="o">...</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">skip</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">scipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">sparse</span>
 
-        <span class="k">if</span> <span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="n">X</span><span class="p">):</span>
-            <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"solver does not support sparse data X."</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">objective_</span><span class="o">.</span><span class="n">reg</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="s2">"solver does not work with reg=0"</span>
 
-        <span class="k">if</span> <span class="n">reg</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">return</span> <span class="kc">True</span><span class="p">,</span> <span class="s2">"solver does not work with reg=0"</span>
+        <span class="c1"># Loads the data on the node running `benchopt run`.</span>
+        <span class="k">if</span> <span class="n">sparse</span><span class="o">.</span><span class="n">issparse</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dataset_</span><span class="o">.</span><span class="n">get_data</span><span class="p">()[</span><span class="s2">"X"</span><span class="p">]):</span>
+            <span class="k">return</span> <span class="s2">"solver does not support sparse data X."</span>
+</pre></div>
+</div>
+<p>As <code class="docutils literal notranslate"><span class="pre">skip</span></code> runs on the machine running <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">run</span></code>, a check on the
+hardware should look at the machine that will run the solver. For a GPU,
+<a class="reference internal" href="generated/benchopt.helpers.requires_gpu.gpu_available.html#benchopt.helpers.requires_gpu.gpu_available" title="benchopt.helpers.requires_gpu.gpu_available"><code class="xref py py-func docutils literal notranslate"><span class="pre">gpu_available()</span></code></a> checks the local
+machine, or with the <a class="reference internal" href="distributed_run.html#slurm-backend"><span class="std std-ref">submitit backend</span></a>, that the
+solver’s jobs request a GPU. For other checks,
+<code class="docutils literal notranslate"><span class="pre">self.run_parallel_config_</span></code> gives the config of the workers
+that run the solver.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt.helpers.requires_gpu</span><span class="w"> </span><span class="kn">import</span> <span class="n">gpu_available</span>
 
-        <span class="k">return</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">None</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Solver</span><span class="p">(</span><span class="n">BaseSolver</span><span class="p">):</span>
+    <span class="o">...</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">skip</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">gpu_available</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+            <span class="k">return</span> <span class="s2">"solver needs a GPU"</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>In older versions, <code class="docutils literal notranslate"><span class="pre">skip</span></code> received the data as keyword arguments,
+e.g. <code class="docutils literal notranslate"><span class="pre">Solver.skip(self,</span> <span class="pre">X,</span> <span class="pre">y,</span> <span class="pre">reg)</span></code> with the output of
+<code class="docutils literal notranslate"><span class="pre">Objective.get_objective</span></code>, and <code class="docutils literal notranslate"><span class="pre">Objective.skip(self,</span> <span class="pre">X,</span> <span class="pre">y)</span></code> with the
+output of <code class="docutils literal notranslate"><span class="pre">Dataset.get_data</span></code>. It returned a <code class="docutils literal notranslate"><span class="pre">(skip,</span> <span class="pre">reason)</span></code> tuple.
+Both still work, with a <code class="docutils literal notranslate"><span class="pre">FutureWarning</span></code>, and are checked before
+launching the runs, but the old signature always loads the data. They will
+be removed in benchopt 1.12.</p>
+</div>
+</section>
+<section id="accessing-the-components-of-the-current-run">
+<span id="current-run"></span><h2>Accessing the components of the current run<a class="headerlink" href="#accessing-the-components-of-the-current-run" title="Link to this heading">#</a></h2>
+<p>Each run combines a dataset, an objective, a solver and a repetition. In the
+methods that benchopt calls on a component, e.g. <code class="docutils literal notranslate"><span class="pre">skip</span></code>, <code class="docutils literal notranslate"><span class="pre">get_data</span></code>,
+<code class="docutils literal notranslate"><span class="pre">set_objective</span></code> or a <code class="docutils literal notranslate"><span class="pre">slurm_params</span></code> property, the attributes ending with
+<code class="docutils literal notranslate"><span class="pre">_</span></code> describe the current run:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">self.dataset_</span></code>, <code class="docutils literal notranslate"><span class="pre">self.objective_</span></code>, <code class="docutils literal notranslate"><span class="pre">self.solver_</span></code>: the components of
+the run.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">self.repetition_</span></code>: the index of the repetition. <code class="docutils literal notranslate"><span class="pre">skip</span></code> is checked for
+the first repetition.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">self.run_id_</span></code>: a short hash of the seed of the benchmark, the names of
+the components and the repetition, which identifies the run. It is the
+<code class="docutils literal notranslate"><span class="pre">run_id</span></code> column of the results, to select the rows of one run, and can
+name the files of the run, e.g. checkpoints.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">self.parallel_config_</span></code>: the parallel config given to <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">run</span></code>,
+with <code class="docutils literal notranslate"><span class="pre">--parallel-config</span></code>. It can be used in <code class="docutils literal notranslate"><span class="pre">slurm_params</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">self.run_parallel_config_</span></code>: the parallel config of the workers that run it,
+or <code class="docutils literal notranslate"><span class="pre">None</span></code> when the runs are on the local machine. With the
+<a class="reference internal" href="distributed_run.html#slurm-backend"><span class="std std-ref">submitit backend</span></a>, it is the SLURM config of the jobs,
+merged with the <code class="docutils literal notranslate"><span class="pre">slurm_params</span></code> of the solver. It cannot be used in
+<code class="docutils literal notranslate"><span class="pre">slurm_params</span></code>, which it depends on.</p></li>
+</ul>
+<p>A component is only available once it is chosen. The dataset is chosen
+first, then the objective and the solver, unless
+<a class="reference internal" href="distributed_run.html#run-grouping"><span class="std std-ref">group_by</span></a> changes this order. Asking for a component that
+is not chosen yet, e.g. the solver in <code class="docutils literal notranslate"><span class="pre">Dataset.skip</span></code> or during
+<code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">prepare</span></code>, raises an error. Outside of the methods that benchopt
+calls, these attributes raise an error too. They are set by benchopt, and
+setting them in a component raises a warning.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Solver</span><span class="p">(</span><span class="n">BaseSolver</span><span class="p">):</span>
+    <span class="o">...</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_objective</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="c1"># Adapt the solver to the dataset of the run.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">dataset_</span><span class="o">.</span><span class="n">n_samples</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -523,6 +604,46 @@ callback (default to 1).</p>
 </pre></div>
 </div>
 </section>
+<section id="data-loading-and-memory">
+<span id="data-memory"></span><h2>Data loading and memory<a class="headerlink" href="#data-loading-and-memory" title="Link to this heading">#</a></h2>
+<p>Consecutive runs in a process reuse the same component instances. Benchopt
+skips the calls whose result is already there: <code class="docutils literal notranslate"><span class="pre">Dataset.get_data</span></code> is not
+called again for the same dataset, and <code class="docutils literal notranslate"><span class="pre">Objective.set_data</span></code> is not called
+again for the same dataset and objective, unless their seed changes with the
+repetition. <code class="docutils literal notranslate"><span class="pre">Solver.set_objective</span></code> and <code class="docutils literal notranslate"><span class="pre">Solver.run</span></code> are called for every
+run. The solver instance keeps its attributes between consecutive runs, so a
+solver can skip costly steps it already did, such as loading model weights.
+Benchopt does not do this for the solver. Its code must check whether the
+attribute is already set, for instance in <code class="docutils literal notranslate"><span class="pre">set_objective</span></code>.</p>
+<p>Once a run uses another component, the previous instance is released: it goes
+back to its state after creation, so its data can be freed. The state of an
+objective depends on its dataset, and the state of a solver on its objective
+and dataset. Each process thus keeps at most one state per component, and
+loads each dataset once per block of consecutive runs using it.</p>
+<p>The order of the runs therefore decides what is reused. By default, the runs
+are ordered by dataset, then objective, then solver, so each dataset is loaded
+once and <code class="docutils literal notranslate"><span class="pre">set_data</span></code> is called once per objective. With <code class="docutils literal notranslate"><span class="pre">--group-by</span></code> (see
+<a class="reference internal" href="distributed_run.html#run-grouping"><span class="std std-ref">Grouping runs to reduce overhead</span></a>), the listed axes come first. For instance,
+<code class="docutils literal notranslate"><span class="pre">--group-by</span> <span class="pre">solver</span></code> runs each solver on all datasets in a row, keeping the
+same solver instance, but reloads each dataset for every solver.</p>
+<p>Attributes stored on an instance during a run do not survive a release. The
+warmup described above is kept, so it runs once per solver and process.</p>
+<p>A solver can list in <code class="docutils literal notranslate"><span class="pre">keep_state</span></code> the attributes that do not depend on the
+data, such as model weights. They are kept when the same solver instance runs
+with another dataset or objective, and released with the rest once the runs
+move to another solver:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Solver</span><span class="p">(</span><span class="n">BaseSolver</span><span class="p">):</span>
+    <span class="n">keep_state</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"model"</span><span class="p">,)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">set_objective</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">hasattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">):</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">model</span> <span class="o">=</span> <span class="n">load_weights</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>With the default order, each dataset runs all the solvers in turn, so the
+solver changes between runs and the weights are loaded again. Use
+<code class="docutils literal notranslate"><span class="pre">--group-by</span> <span class="pre">solver</span></code> to load them once per solver.</p>
+</section>
 </section>
 
 
@@ -572,7 +693,8 @@ callback (default to 1).</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#skipping-a-solver-for-a-given-problem">Skipping a solver for a given problem</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#skipping-a-configuration">Skipping a configuration</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#accessing-the-components-of-the-current-run">Accessing the components of the current run</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#advanced-usage-of-objective-class">Advanced usage of <code class="docutils literal notranslate"><span class="pre">Objective</span></code> class</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#producing-multiple-evaluations-at-once">Producing multiple evaluations at once</a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#saving-final-results-of-a-solver">Saving Final Results of a Solver</a></li>
@@ -580,6 +702,7 @@ callback (default to 1).</p>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reusing-some-code-in-a-benchmark">Reusing some code in a benchmark</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#caching-pre-compilation-and-warmup-effects">Caching pre-compilation and warmup effects</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#data-loading-and-memory">Data loading and memory</a></li>
 </ul>
   </nav></div>
 

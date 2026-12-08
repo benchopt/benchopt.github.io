@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Add a custom plot to a benchmark &#8212; benchopt 1.10.0 documentation</title>
+    <title>Add a custom plot to a benchmark &#8212; benchopt 1.11.0 documentation</title>
   
   
   
@@ -37,8 +37,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../_static/style.css?v=b70fdc00" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ae991a55" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -46,17 +46,17 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../_static/documentation_options.js?v=afe9812d"></script>
+    <script src="../_static/documentation_options.js?v=5333b4c1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=30646c52"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/add_custom_plot';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../_static/benchopt.js?v=2bf30a8d"></script>
+    <script src="../_static/benchopt.js?v=5e0a59ab"></script>
     <link rel="icon" href="../_static/logo_benchopt.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -64,7 +64,7 @@
     <link rel="prev" title="Benchmark class configuration" href="class_customization.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.0" />
+  <meta name="docsearch:version" content="1.11.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -193,11 +193,11 @@
       
     
     
-    <img src="../_static/logo_benchopt.png" class="logo__image only-light" alt="benchopt logo"/>
-    <img src="../_static/logo_benchopt.png" class="logo__image only-dark pst-js-only" alt="benchopt logo"/>
+    <img src="../_static/logo_benchopt.svg" class="logo__image only-light" alt="benchopt logo"/>
+    <img src="../_static/logo_benchopt_dark.svg" class="logo__image only-dark pst-js-only" alt="benchopt logo"/>
   
   
-    <p class="title logo__title">1.10.0</p>
+    <p class="title logo__title">1.11.0</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -266,6 +266,7 @@
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.plotting.plot_benchmark.html">benchopt.plotting.plot_benchmark</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.datasets.simulated.make_correlated_data.html">benchopt.datasets.simulated.make_correlated_data</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.utils.profile.html">benchopt.utils.profile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/benchopt.helpers.requires_gpu.gpu_available.html">benchopt.helpers.requires_gpu.gpu_available</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.results.result_processing.merge.html">benchopt.results.result_processing.merge</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.results.result_processing.describe_results.html">benchopt.results.result_processing.describe_results</a></li>
 </ul>
@@ -398,6 +399,8 @@
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#table-plot">Table Plot</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#image-plot">Image Plot</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-utilities">Plotting Utilities</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shortened-labels-and-hover-descriptions">Shortened labels and hover descriptions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#custom-html-result-page">Custom HTML result page</a></li>
 </ul>
             </nav>
         </div>
@@ -449,6 +452,15 @@ plot type.</p></li>
 the resulting visualization, and the <code class="code docutils literal notranslate"><span class="pre">plot</span></code> method outputs the data
 necessary to render it.
 The visualization is rendered using either the <code class="docutils literal notranslate"><span class="pre">plotly</span></code> or <code class="docutils literal notranslate"><span class="pre">matplotly</span></code> backend.</p>
+<p>For <code class="docutils literal notranslate"><span class="pre">scatter</span></code>, <code class="docutils literal notranslate"><span class="pre">bar_chart</span></code> and <code class="docutils literal notranslate"><span class="pre">boxplot</span></code> plots, the metadata can also
+contain <code class="code docutils literal notranslate"><span class="pre">style</span></code>, the default style of the plot: a dict of the options of
+the <code class="docutils literal notranslate"><span class="pre">Customize</span> <span class="pre">plot</span></code> panel of the HTML report, as in the <code class="code docutils literal notranslate"><span class="pre">style</span></code> of a
+view (see <span class="xref std std-ref">plot_configs</span>), e.g. the axes <code class="code docutils literal notranslate"><span class="pre">scale</span></code> (“linear”,
+“semilog-x”, “semilog-y” or “loglog”). For instance,
+<code class="code docutils literal notranslate"><span class="pre">{&quot;scale&quot;:</span> <span class="pre">&quot;semilog-y&quot;,</span> <span class="pre">&quot;markers&quot;:</span> <span class="pre">False,</span> <span class="pre">&quot;font_family&quot;:</span> <span class="pre">&quot;serif&quot;}</span></code>.
+The HTML report uses it on the first visit of the plot, and the style of a
+view is relative to it. The matplotlib backend applies it too, and keeps its
+own look for the options it does not set.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BasePlot</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">Plot</span><span class="p">(</span><span class="n">BasePlot</span><span class="p">):</span>
@@ -484,7 +496,10 @@ The visualization is rendered using either the <code class="docutils literal not
 <code class="code docutils literal notranslate"><span class="pre">dataset</span></code>, <code class="code docutils literal notranslate"><span class="pre">objective</span></code>, <code class="code docutils literal notranslate"><span class="pre">solver</span></code> will automatically
 try to match columns in the dataframe. Using <code class="code docutils literal notranslate"><span class="pre">...</span></code> as a value
 will populate the options with all unique values from the dataframe
-column <code class="code docutils literal notranslate"><span class="pre">{key}_name</span></code> (e.g. <code class="code docutils literal notranslate"><span class="pre">dataset_name</span></code>).</p>
+column <code class="code docutils literal notranslate"><span class="pre">{key}_name</span></code> (e.g. <code class="code docutils literal notranslate"><span class="pre">dataset_name</span></code>). An option value can
+also be a <code class="code docutils literal notranslate"><span class="pre">{&quot;value&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;description&quot;:</span> <span class="pre">...}</span></code> dict, to show a hover
+icon with the <code class="code docutils literal notranslate"><span class="pre">description</span></code> HTML next to the selector. <code class="code docutils literal notranslate"><span class="pre">plot</span></code>
+and <code class="code docutils literal notranslate"><span class="pre">get_metadata</span></code> receive the plain value.</p>
 </section>
 <section id="scatter-plot">
 <h2>Scatter Plot<a class="headerlink" href="#scatter-plot" title="Link to this heading">#</a></h2>
@@ -493,9 +508,22 @@ each dictionary represents a trace in the plot. Each dictionary must contain:</p
 <ul class="simple">
 <li><p><code class="code docutils literal notranslate"><span class="pre">x</span></code>: A list of x values.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">y</span></code>: A list of y values.</p></li>
-<li><p><code class="code docutils literal notranslate"><span class="pre">label</span></code>: The label of the trace</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">label</span></code>: The label of the trace.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">description</span></code> (optional): HTML shown by a hover icon next to the
+label in the legend. A trace labeled with a solver, dataset or objective
+name shows its description and fixed parameters by default. Set it to
+override this, or to <code class="code docutils literal notranslate"><span class="pre">None</span></code> to hide the icon.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">color</span></code> (optional): The color of the trace.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">marker</span></code> (optional): The marker style of the trace.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">tags</span></code> (optional): A list of strings, e.g. <code class="code docutils literal notranslate"><span class="pre">[&quot;GPU&quot;,</span> <span class="pre">&quot;pareto&quot;]</span></code>.
+The <code class="docutils literal notranslate"><span class="pre">Groups</span></code> tab of the <code class="docutils literal notranslate"><span class="pre">Customize</span> <span class="pre">plot</span></code> panel of the HTML report lists
+groups of traces. A group selects traces from terms, each a tag, a solver
+name or part of one, or <code class="code docutils literal notranslate"><span class="pre">all</span></code>, and shows or hides them, labels them
+next to their last point or not, and dims them or not. Groups are sorted by
+priority: a trace follows the first group it is in. A trace labeled
+with a solver name is also tagged with its base name when several solvers
+share it. A trace tagged <code class="code docutils literal notranslate"><span class="pre">all</span></code>, e.g. a reference line, is never
+selected, and not in the legend.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">y_low</span></code>, <code class="code docutils literal notranslate"><span class="pre">y_high</span></code> (optional): Lists of values to display uncertainty in the plot.
 They will be used to display shaded area around the plot.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">x_low</span></code>, <code class="code docutils literal notranslate"><span class="pre">x_high</span></code> (optional): Lists of values to display uncertainty in the plot.
@@ -507,10 +535,10 @@ x_low/x_high, but not both.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">title</span></code>: The title of the plot.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">xlabel</span></code>: The label of the x-axis.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">ylabel</span></code>: The label of the y-axis.</p></li>
-<li><p><code class="code docutils literal notranslate"><span class="pre">grid</span></code> (optional, default=True): Whether to show grid lines in the plot.
-This only affects the matplotlib backend, not the html page.</p></li>
-<li><p><code class="code docutils literal notranslate"><span class="pre">scale</span></code> (optional, default=”loglog”): The scale of the axes in the matplotlib backend,
-can be either “linear”, “semilog-x”, “semilog-y” or “loglog”.</p></li>
+<li><p><code class="code docutils literal notranslate"><span class="pre">highlight</span></code> (optional): A term or list of terms, see <code class="code docutils literal notranslate"><span class="pre">tags</span></code>
+above, e.g. to point at the best solvers. The matching traces are labelled
+by default, and the others dimmed. The groups of the <code class="docutils literal notranslate"><span class="pre">Customize</span> <span class="pre">plot</span></code>
+panel, and views, take precedence.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">dataset</span><span class="p">,</span> <span class="n">objective</span><span class="p">,</span> <span class="n">my_parameter</span><span class="p">,</span> <span class="n">solver</span><span class="p">):</span>
     <span class="c1"># Filter the dataframe</span>
@@ -563,8 +591,6 @@ scatter points. The dictionary should contain:</p>
 <ul class="simple">
 <li><p><code class="code docutils literal notranslate"><span class="pre">title</span></code>: The title of the plot.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">ylabel</span></code>: The label of the y-axis.</p></li>
-<li><p><code class="code docutils literal notranslate"><span class="pre">grid</span></code> (optional, default=True): Whether to show grid lines on the y-axis in the plot.
-This only affects the matplotlib backend, not the html page.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">dataset</span><span class="p">,</span> <span class="n">objective</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
     <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
@@ -605,13 +631,6 @@ where each dictionary represents a box. Each dictionary should contain:</p>
 <li><p><code class="code docutils literal notranslate"><span class="pre">title</span></code>: The title of the plot.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">xlabel</span></code>: The label of the x-axis.</p></li>
 <li><p><code class="code docutils literal notranslate"><span class="pre">ylabel</span></code>: The label of the y-axis.</p></li>
-<li><p><code class="code docutils literal notranslate"><span class="pre">grid</span></code> (optional, default=True): Whether to show grid lines on the y-axis in the plot.
-This only affects the matplotlib backend, not the html page.</p></li>
-<li><p><code class="code docutils literal notranslate"><span class="pre">box_width</span></code> (optional, default=0.6): The width of the boxes, only affects
-the matplotlib backend, not the html page.</p></li>
-<li><p><code class="code docutils literal notranslate"><span class="pre">showfliers</span></code> (optional, default=False): Whether to show fliers in the boxplot.
-Fliers are points that are outside the whiskers of the boxplot, which represent
-outliers in the data. This only affects the matplotlib backend, not the html page.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">dataset</span><span class="p">,</span> <span class="n">objective</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
     <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
@@ -656,11 +675,17 @@ ordering is in increasing order.</p></li>
 </ul>
 <p>String cells can carry simple formatting with <code class="code docutils literal notranslate"><span class="pre">**bold**</span></code>,
 <code class="code docutils literal notranslate"><span class="pre">*italic*</span></code> and <code class="code docutils literal notranslate"><span class="pre">__underlined__</span></code> markers. A literal marker is
-escaped with a backslash, as in <code class="code docutils literal notranslate"><span class="pre">r&quot;a</span> <span class="pre">*</span> <span class="pre">b&quot;</span></code>.</p>
+escaped with a backslash, as in <code class="code docutils literal notranslate"><span class="pre">r&quot;a</span> <span class="pre">*</span> <span class="pre">b&quot;</span></code>. A cell holding a solver,
+dataset or objective name, with or without markers, gets a hover icon with
+its description. A cell can also be a
+<code class="code docutils literal notranslate"><span class="pre">{&quot;value&quot;:</span> <span class="pre">...,</span> <span class="pre">&quot;description&quot;:</span> <span class="pre">...}</span></code> dict, to set its hover HTML
+explicitly, or hide it with <code class="code docutils literal notranslate"><span class="pre">None</span></code>.</p>
 <p>In the html report, each column header can be clicked to sort on that column,
 and the arrow next to it can be toggled to switch between increasing and
 decreasing order. A search bar allows filtering the rows, and each column can
 be shown or hidden with the checkboxes below the table.</p>
+<p>Solver, dataset and objective names are already shortened (see
+<a class="reference internal" href="#short-labels"><span class="std std-ref">Shortened labels and hover descriptions</span></a>):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">dataset</span><span class="p">,</span> <span class="n">objective</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
     <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="o">.</span><span class="n">query</span><span class="p">(</span>
         <span class="s2">"dataset_name == @dataset and objective_name == @objective"</span>
@@ -736,6 +761,66 @@ of the label, ensuring that the same solver always gets the same color.</p>
 </pre></div>
 </div>
 </section>
+<section id="shortened-labels-and-hover-descriptions">
+<span id="short-labels"></span><h2>Shortened labels and hover descriptions<a class="headerlink" href="#shortened-labels-and-hover-descriptions" title="Link to this heading">#</a></h2>
+<p>Parametrized class names (e.g. <code class="docutils literal notranslate"><span class="pre">Solver[alpha=0.1,n_iter=100]</span></code>) can be
+verbose. The HTML report automatically shortens them, keeping only the
+parameters that <em>vary</em> across the results, and a hover icon next to each entry
+reveals its description: the class docstring and the full parameter list.
+Traces, table cells and option values that are a solver, dataset or objective
+name get it implicitly, unless they set an explicit <code class="code docutils literal notranslate"><span class="pre">description</span></code>. If
+names of different kinds share a short label, the description is taken from
+the solver, then the dataset, then the objective.</p>
+<p>This happens <strong>before</strong> <code class="code docutils literal notranslate"><span class="pre">plot</span></code> and <code class="code docutils literal notranslate"><span class="pre">get_metadata</span></code> are called: the
+<code class="docutils literal notranslate"><span class="pre">solver_name</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset_name</span></code> and <code class="docutils literal notranslate"><span class="pre">objective_name</span></code> columns of the <code class="docutils literal notranslate"><span class="pre">df</span></code>
+you receive already hold the short labels, so a custom plot that groups on
+those columns gets short labels for free. The full name of each row is kept in
+the <code class="docutils literal notranslate"><span class="pre">*_full_name</span></code> columns (<code class="docutils literal notranslate"><span class="pre">solver_full_name</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset_full_name</span></code>,
+<code class="docutils literal notranslate"><span class="pre">objective_full_name</span></code>), and the <code class="docutils literal notranslate"><span class="pre">*_description</span></code> columns
+(<code class="docutils literal notranslate"><span class="pre">solver_description</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset_description</span></code>, <code class="docutils literal notranslate"><span class="pre">obj_description</span></code>) hold
+the hover HTML. A trace labeled with a short name gets its hover icon
+automatically:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">df</span><span class="p">,</span> <span class="n">dataset</span><span class="p">,</span> <span class="n">objective</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="n">traces</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">solver</span><span class="p">,</span> <span class="n">df_solver</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="s1">'solver_name'</span><span class="p">):</span>
+        <span class="c1"># `solver` is already the short label here.</span>
+        <span class="n">traces</span><span class="o">.</span><span class="n">append</span><span class="p">({</span>
+            <span class="s2">"x"</span><span class="p">:</span> <span class="o">...</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">:</span> <span class="o">...</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="n">solver</span><span class="p">,</span>
+            <span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">get_style</span><span class="p">(</span><span class="n">solver</span><span class="p">),</span>
+        <span class="p">})</span>
+    <span class="k">return</span> <span class="n">traces</span>
+</pre></div>
+</div>
+<p>With another label, pass the matching <code class="docutils literal notranslate"><span class="pre">*_description</span></code> as the trace’s
+<code class="docutils literal notranslate"><span class="pre">description</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="s2">"label"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">solver</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">dataset</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span>
+<span class="s2">"description"</span><span class="p">:</span> <span class="n">df_solver</span><span class="p">[</span><span class="s2">"solver_description"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+</pre></div>
+</div>
+<p>The short labels are <strong>display-only</strong> and computed relative to the current
+results. Never write them back into persisted results, and use the
+<code class="docutils literal notranslate"><span class="pre">*_full_name</span></code> columns as the canonical identity.</p>
+</section>
+<section id="custom-html-result-page">
+<h2>Custom HTML result page<a class="headerlink" href="#custom-html-result-page" title="Link to this heading">#</a></h2>
+<p>To replace the whole result page, pass a
+<a class="reference external" href="https://www.makotemplates.org">Mako</a> template to <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">plot</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>benchopt<span class="w"> </span>plot<span class="w"> </span>.<span class="w"> </span>--html-template<span class="w"> </span>my_page.mako.html
+</pre></div>
+</div>
+<p>The template is rendered once per result file, with the same variables as the
+default page: <code class="docutils literal notranslate"><span class="pre">benchmark</span></code>, <code class="docutils literal notranslate"><span class="pre">home</span></code> (the URL of the benchmark’s index),
+<code class="docutils literal notranslate"><span class="pre">static</span></code> (benchopt’s CSS and JS assets, by file name) and <code class="docutils literal notranslate"><span class="pre">result</span></code>. The data
+of the page are the benchmark’s plots: <code class="docutils literal notranslate"><span class="pre">result['json_plots']</span></code> is the JSON of
+the data of every plot, with the short labels described above. It is keyed by
+the plot name, then by the plot name followed by its option values, e.g.
+<code class="docutils literal notranslate"><span class="pre">plots[&quot;my_table&quot;][&quot;my_table_dataset1&quot;]</span></code>. To show
+results that no default plot gives, add a custom <code class="docutils literal notranslate"><span class="pre">table</span></code> plot computing them.
+As the template is rendered in the benchmark’s process, it can import from
+<code class="docutils literal notranslate"><span class="pre">benchmark_utils</span></code>.</p>
+<p>The default template, <a class="reference external" href="https://github.com/benchopt/benchopt/blob/main/benchopt/plotting/html/templates/result.mako.html">result.mako.html</a>,
+is a good starting point for your own.</p>
+</section>
 </section>
 
 
@@ -793,6 +878,8 @@ of the label, ensuring that the same solver always gets the same color.</p>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#table-plot">Table Plot</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#image-plot">Image Plot</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#plotting-utilities">Plotting Utilities</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#shortened-labels-and-hover-descriptions">Shortened labels and hover descriptions</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#custom-html-result-page">Custom HTML result page</a></li>
 </ul>
   </nav></div>
 

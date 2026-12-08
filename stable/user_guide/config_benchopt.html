@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Configure Benchopt &#8212; benchopt 1.10.0 documentation</title>
+    <title>Configure Benchopt &#8212; benchopt 1.11.0 documentation</title>
   
   
   
@@ -37,8 +37,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../_static/style.css?v=b70fdc00" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ae991a55" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -46,17 +46,17 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../_static/documentation_options.js?v=afe9812d"></script>
+    <script src="../_static/documentation_options.js?v=5333b4c1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=30646c52"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/config_benchopt';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../_static/benchopt.js?v=2bf30a8d"></script>
+    <script src="../_static/benchopt.js?v=5e0a59ab"></script>
     <link rel="icon" href="../_static/logo_benchopt.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -64,7 +64,7 @@
     <link rel="prev" title="Running &amp; scaling" href="running.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.0" />
+  <meta name="docsearch:version" content="1.11.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -193,11 +193,11 @@
       
     
     
-    <img src="../_static/logo_benchopt.png" class="logo__image only-light" alt="benchopt logo"/>
-    <img src="../_static/logo_benchopt.png" class="logo__image only-dark pst-js-only" alt="benchopt logo"/>
+    <img src="../_static/logo_benchopt.svg" class="logo__image only-light" alt="benchopt logo"/>
+    <img src="../_static/logo_benchopt_dark.svg" class="logo__image only-dark pst-js-only" alt="benchopt logo"/>
   
   
-    <p class="title logo__title">1.10.0</p>
+    <p class="title logo__title">1.11.0</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -266,6 +266,7 @@
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.plotting.plot_benchmark.html">benchopt.plotting.plot_benchmark</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.datasets.simulated.make_correlated_data.html">benchopt.datasets.simulated.make_correlated_data</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.utils.profile.html">benchopt.utils.profile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/benchopt.helpers.requires_gpu.gpu_available.html">benchopt.helpers.requires_gpu.gpu_available</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.results.result_processing.merge.html">benchopt.results.result_processing.merge</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.results.result_processing.describe_results.html">benchopt.results.result_processing.describe_results</a></li>
 </ul>
@@ -504,7 +505,7 @@ already exists. Mostly useful to deactivate this warning in tests.</p></li>
 <p>This section lists the available settings for a benchmark configuration.</p>
 <dl class="py data">
 <dt class="sig sig-object py" id="benchopt.config.DEFAULT_BENCHMARK_CONFIG">
-<span class="sig-prename descclassname"><span class="pre">benchopt.config.</span></span><span class="sig-name descname"><span class="pre">DEFAULT_BENCHMARK_CONFIG</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'data_home':</span> <span class="pre">None,</span> <span class="pre">'data_paths':</span> <span class="pre">{},</span> <span class="pre">'hf_repo':</span> <span class="pre">None,</span> <span class="pre">'plot_configs':</span> <span class="pre">{},</span> <span class="pre">'plots':</span> <span class="pre">None}</span></span><a class="headerlink" href="#benchopt.config.DEFAULT_BENCHMARK_CONFIG" title="Link to this definition">#</a></dt>
+<span class="sig-prename descclassname"><span class="pre">benchopt.config.</span></span><span class="sig-name descname"><span class="pre">DEFAULT_BENCHMARK_CONFIG</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'data_home':</span> <span class="pre">None,</span> <span class="pre">'data_paths':</span> <span class="pre">{},</span> <span class="pre">'hf_repo':</span> <span class="pre">None,</span> <span class="pre">'hidden_plots':</span> <span class="pre">None,</span> <span class="pre">'plot_configs':</span> <span class="pre">{},</span> <span class="pre">'plots':</span> <span class="pre">None}</span></span><a class="headerlink" href="#benchopt.config.DEFAULT_BENCHMARK_CONFIG" title="Link to this definition">#</a></dt>
 <dd><p>These are the config options available for each benchmark, that can be set in
 the benchmark’s <code class="docutils literal notranslate"><span class="pre">config.yml</span></code> file or in the global config file under the
 benchmark’s name. These options change the behavior of benchopt for one
@@ -516,9 +517,16 @@ valid plot kinds. The list can simply be one item by line, with each item
 indented, as:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">plots</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">objective_curve</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">suboptimality_curve</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">relative_suboptimality_curve</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bar_chart</span>
+</pre></div>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hidden_plots</span></code>, <em>list</em>: Plot kinds to hide from the results, e.g. to drop
+some of the default plots while keeping all the others. It is ignored when
+plot kinds are explicitly selected with <code class="docutils literal notranslate"><span class="pre">--kind</span></code> in <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">plot</span></code>.</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">hidden_plots</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">boxplot</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">table</span>
 </pre></div>
 </div>
 </li>
@@ -528,9 +536,34 @@ indented, as:</p>
 the plot. Each view corresponds to a name, with specified values to select
 one options for the plots. Common options for all plot kinds include:</p>
 <blockquote>
-<div><p><code class="docutils literal notranslate"><span class="pre">plot_kind</span></code>, <code class="docutils literal notranslate"><span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">with_quantiles</span></code>, <code class="docutils literal notranslate"><span class="pre">suboptimal_curve</span></code>,
-<code class="docutils literal notranslate"><span class="pre">relative_curve</span></code>, <code class="docutils literal notranslate"><span class="pre">hidden_curves</span></code>.</p>
+<div><p><code class="docutils literal notranslate"><span class="pre">plot_kind</span></code>, <code class="docutils literal notranslate"><span class="pre">style</span></code>.</p>
 </div></blockquote>
+<p>Views of <code class="docutils literal notranslate"><span class="pre">scatter</span></code> plots also set <code class="docutils literal notranslate"><span class="pre">groups</span></code>, the groups of curves of
+the <code class="docutils literal notranslate"><span class="pre">Customize</span> <span class="pre">plot</span></code> panel, by priority. Each group has <code class="docutils literal notranslate"><span class="pre">terms</span></code>, a list
+of tags, curve labels or parts of labels, or <code class="docutils literal notranslate"><span class="pre">all</span></code>, and can set
+<code class="docutils literal notranslate"><span class="pre">visible</span></code>, <code class="docutils literal notranslate"><span class="pre">labelled</span></code>, <code class="docutils literal notranslate"><span class="pre">dimmed</span></code>, <code class="docutils literal notranslate"><span class="pre">color</span></code>, <code class="docutils literal notranslate"><span class="pre">marker</span></code>, <code class="docutils literal notranslate"><span class="pre">dash</span></code> and
+<code class="docutils literal notranslate"><span class="pre">width</span></code> for its curves. Each value of a curve comes from the first group
+it is in that sets it. The legend hides curves with one group of their
+labels.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">style</span></code> option is a dict with the options of the <code class="docutils literal notranslate"><span class="pre">Customize</span> <span class="pre">plot</span></code>
+panel of the HTML page that differ from the default style of the plot, set
+by its <code class="docutils literal notranslate"><span class="pre">style</span></code> metadata, among:</p>
+<blockquote>
+<div><p><code class="docutils literal notranslate"><span class="pre">scale</span></code> (<code class="docutils literal notranslate"><span class="pre">linear</span></code>, <code class="docutils literal notranslate"><span class="pre">semilog-y</span></code>, <code class="docutils literal notranslate"><span class="pre">semilog-x</span></code>, <code class="docutils literal notranslate"><span class="pre">loglog</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">log</span></code> for bar charts and boxplots), <code class="docutils literal notranslate"><span class="pre">ratio</span></code> (width over height of the
+figure), <code class="docutils literal notranslate"><span class="pre">font_family</span></code> (<code class="docutils literal notranslate"><span class="pre">DejaVu</span> <span class="pre">Sans</span></code>, <code class="docutils literal notranslate"><span class="pre">sans-serif</span></code>, <code class="docutils literal notranslate"><span class="pre">serif</span></code> or
+<code class="docutils literal notranslate"><span class="pre">monospace</span></code>), <code class="docutils literal notranslate"><span class="pre">title</span></code>, <code class="docutils literal notranslate"><span class="pre">title_text</span></code>, <code class="docutils literal notranslate"><span class="pre">title_size</span></code>, <code class="docutils literal notranslate"><span class="pre">xlabel</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ylabel</span></code>, <code class="docutils literal notranslate"><span class="pre">label_size</span></code>, <code class="docutils literal notranslate"><span class="pre">tick_size</span></code>, <code class="docutils literal notranslate"><span class="pre">grid</span></code>, <code class="docutils literal notranslate"><span class="pre">grid_style</span></code>
+(<code class="docutils literal notranslate"><span class="pre">dot</span></code>, <code class="docutils literal notranslate"><span class="pre">dash</span></code> or <code class="docutils literal notranslate"><span class="pre">solid</span></code>), <code class="docutils literal notranslate"><span class="pre">frame</span></code>, and for scatter plots
+<code class="docutils literal notranslate"><span class="pre">lines</span></code>, <code class="docutils literal notranslate"><span class="pre">line_width</span></code>, <code class="docutils literal notranslate"><span class="pre">markers</span></code>, <code class="docutils literal notranslate"><span class="pre">marker_size</span></code>, <code class="docutils literal notranslate"><span class="pre">quantiles</span></code>,
+for bar charts <code class="docutils literal notranslate"><span class="pre">bar_width</span></code>, <code class="docutils literal notranslate"><span class="pre">points</span></code>, and for boxplots <code class="docutils literal notranslate"><span class="pre">box_width</span></code>,
+<code class="docutils literal notranslate"><span class="pre">whiskers</span></code>, <code class="docutils literal notranslate"><span class="pre">outliers</span></code>.</p>
+</div></blockquote>
+<p>Views of older versions of benchopt, with the <code class="docutils literal notranslate"><span class="pre">scale</span></code>,
+<code class="docutils literal notranslate"><span class="pre">with_quantiles</span></code>, <code class="docutils literal notranslate"><span class="pre">hidden_curves</span></code>, <code class="docutils literal notranslate"><span class="pre">suboptimal_curve</span></code> or
+<code class="docutils literal notranslate"><span class="pre">relative_curve</span></code> options, are accepted when plotting, with a warning giving
+the updated view to put in the config file. The result files store the
+updated views.</p>
 <p>Other options are specific to the plot kind and defined as the options in
 the plot definition, prefixed with the plot kind. Typically, when the plot
 kind <code class="docutils literal notranslate"><span class="pre">my-kind</span></code> includes an option <code class="docutils literal notranslate"><span class="pre">dataset</span></code>, the view should specify it
@@ -540,11 +573,19 @@ view in the interface. An example of views is:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">plot_configs</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">linear_objective</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">plot_kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">objective_curve</span>
-<span class="w">      </span><span class="nt">scale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linear</span>
+<span class="w">      </span><span class="nt">style</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">scale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">linear</span>
 <span class="w">  </span><span class="nt">view2</span><span class="p">:</span>
 <span class="w">      </span><span class="nt">plot_kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">boxplot</span>
 <span class="w">      </span><span class="nt">boxplot_objective_column</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">objective_score_train</span>
-<span class="w">      </span><span class="nt">scale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">loglog</span>
+<span class="w">      </span><span class="nt">style</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">scale</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">log</span>
+<span class="w">  </span><span class="nt">paper</span><span class="p">:</span>
+<span class="w">      </span><span class="nt">plot_kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">objective_curve</span>
+<span class="w">      </span><span class="nt">style</span><span class="p">:</span>
+<span class="w">          </span><span class="nt">font_family</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">serif</span>
+<span class="w">          </span><span class="nt">line_width</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
+<span class="w">          </span><span class="nt">markers</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
 </pre></div>
 </div>
 <p>These views can be easily created from the interactive HTML page, by hitting

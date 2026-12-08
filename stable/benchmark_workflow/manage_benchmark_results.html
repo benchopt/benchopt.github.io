@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Manage and Visualize benchmark results &#8212; benchopt 1.10.0 documentation</title>
+    <title>Manage and Visualize benchmark results &#8212; benchopt 1.11.0 documentation</title>
   
   
   
@@ -37,8 +37,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../_static/style.css?v=b70fdc00" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ae991a55" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -46,17 +46,17 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../_static/documentation_options.js?v=afe9812d"></script>
+    <script src="../_static/documentation_options.js?v=5333b4c1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=30646c52"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'benchmark_workflow/manage_benchmark_results';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../_static/benchopt.js?v=2bf30a8d"></script>
+    <script src="../_static/benchopt.js?v=5e0a59ab"></script>
     <link rel="icon" href="../_static/logo_benchopt.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -64,7 +64,7 @@
     <link rel="prev" title="Install and run a benchmark" href="run_benchmark.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.0" />
+  <meta name="docsearch:version" content="1.11.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -193,11 +193,11 @@
       
     
     
-    <img src="../_static/logo_benchopt.png" class="logo__image only-light" alt="benchopt logo"/>
-    <img src="../_static/logo_benchopt.png" class="logo__image only-dark pst-js-only" alt="benchopt logo"/>
+    <img src="../_static/logo_benchopt.svg" class="logo__image only-light" alt="benchopt logo"/>
+    <img src="../_static/logo_benchopt_dark.svg" class="logo__image only-dark pst-js-only" alt="benchopt logo"/>
   
   
-    <p class="title logo__title">1.10.0</p>
+    <p class="title logo__title">1.11.0</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -266,6 +266,7 @@
 <li class="toctree-l4"><a class="reference internal" href="../user_guide/generated/benchopt.plotting.plot_benchmark.html">benchopt.plotting.plot_benchmark</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../user_guide/generated/benchopt.datasets.simulated.make_correlated_data.html">benchopt.datasets.simulated.make_correlated_data</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../user_guide/generated/benchopt.utils.profile.html">benchopt.utils.profile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../user_guide/generated/benchopt.helpers.requires_gpu.gpu_available.html">benchopt.helpers.requires_gpu.gpu_available</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../user_guide/generated/benchopt.results.result_processing.merge.html">benchopt.results.result_processing.merge</a></li>
 <li class="toctree-l4"><a class="reference internal" href="../user_guide/generated/benchopt.results.result_processing.describe_results.html">benchopt.results.result_processing.describe_results</a></li>
 </ul>
@@ -598,6 +599,16 @@ can be passed directly:</p>
 </pre></div>
 </div>
 <p>Custom plot classes (see <a class="reference internal" href="../user_guide/add_custom_plot.html#add-custom-plot"><span class="std std-ref">Add a custom plot to a benchmark</span></a>) are also applied.</p>
+<p>By default, all available plot kinds are displayed. The benchmark config file
+(see <a class="reference internal" href="../user_guide/config_benchopt.html#config-benchopt"><span class="std std-ref">Configure Benchopt</span></a>) can restrict them with <code class="docutils literal notranslate"><span class="pre">plots</span></code>, or hide some of
+them with <code class="docutils literal notranslate"><span class="pre">hidden_plots</span></code> while keeping all the others:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">hidden_plots</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">boxplot</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">table</span>
+</pre></div>
+</div>
+<p>Both settings are ignored when plot kinds are explicitly selected with
+<code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">plot</span> <span class="pre">--kind</span></code>.</p>
 </section>
 <section id="dashboard-walkthrough">
 <span id="visualize-benchmark"></span><h2>Dashboard walkthrough<a class="headerlink" href="#dashboard-walkthrough" title="Link to this heading">#</a></h2>
@@ -646,10 +657,10 @@ run. These metrics correspond to the quantities returned by
 <code class="docutils literal notranslate"><span class="pre">Objective.evaluate_result</span></code>.</p>
 <p>Hovering over the question mark shows a tooltip with details about the
 objective — the content of the <code class="docutils literal notranslate"><span class="pre">Objective</span></code> docstring.</p>
-<p>The <strong>Chart type</strong> dropdown allows applying transformations to the plotted
-metric, such as suboptimality <code class="docutils literal notranslate"><span class="pre">metric</span> <span class="pre">-</span> <span class="pre">min(metric)</span></code> or relative
-suboptimality <code class="docutils literal notranslate"><span class="pre">(metric</span> <span class="pre">-</span> <span class="pre">min(metric))</span> <span class="pre">/</span> <span class="pre">(metric[0]</span> <span class="pre">-</span> <span class="pre">min(metric))</span></code>. It
-also allows to show bar charts or boxplots.</p>
+<p>The <strong>Chart type</strong> dropdown allows to show bar charts or boxplots. For the
+<code class="docutils literal notranslate"><span class="pre">objective_curve</span></code>, the <strong>Y_axis</strong> option applies transformations to the
+plotted metric, such as suboptimality <code class="docutils literal notranslate"><span class="pre">metric</span> <span class="pre">-</span> <span class="pre">min(metric)</span></code> or relative
+suboptimality <code class="docutils literal notranslate"><span class="pre">(metric</span> <span class="pre">-</span> <span class="pre">min(metric))</span> <span class="pre">/</span> <span class="pre">(metric[0]</span> <span class="pre">-</span> <span class="pre">min(metric))</span></code>.</p>
 <div class="pst-scrollable-table-container"><table class="table table-center">
 <tbody>
 <tr class="row-odd"><td><a class="reference internal image-reference" href="../_images/barchart.png"><img alt="Bar Chart" src="../_images/barchart.png" style="width: 49%;" />

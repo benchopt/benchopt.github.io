@@ -57,6 +57,22 @@ the same arity:
 This keeps ``n_samples`` and ``n_features`` paired together, while still
 forming the cartesian product with ``reg``.
 
+A class inherits the ``parameters`` of its base classes, for instance a base
+class shared by several solvers in ``benchmark_utils``. Its own ``parameters``
+update the inherited ones, so it only lists the new or changed ones. To drop
+the inherited parameters, set ``"__inherit__": False`` in its ``parameters``.
+The classes deriving from it inherit its parameters as usual:
+
+.. code-block:: python
+
+   class Solver(StochasticSolver):
+       # Also runs the parameters of `StochasticSolver`, e.g. `batch_size`.
+       parameters = {"step_size": [0.1, 1.0]}
+
+   class TabularSolver(BaseFMSolver):
+       # Does not run the parameters of `BaseFMSolver`.
+       parameters = {"__inherit__": False, "n_estimators": [8]}
+
 Parameters can be overridden directly from the command line when selecting an
 objective, dataset, or solver:
 
@@ -177,6 +193,18 @@ channel `pip` and the `conda` installer. The syntax is the following:
   install_cmd = 'conda'  # optional
   requirements = ['pip::pkg']  # pip package `pkg`
 
+To install a package from source, e.g. a branch, a tag or a commit of its git
+repository, give pip a direct reference after the package name:
+
+.. code-block:: python
+
+  requirements = ['pip::pkg @ git+https://github.com/org/pkg@branch']
+
+A class also installs the ``requirements`` of its base classes, so a base
+class in ``benchmark_utils`` can declare the dependencies shared by the
+components deriving from it. A list of requirements is added to both lists
+of a ``{'cpu': [...], 'gpu': [...]}`` requirement dict.
+
 
 .. _specify_python_version:
 
@@ -218,6 +246,10 @@ All benchmark classes expose optional methods to customise the workflow.
 
 **BaseDataset**
 
+- :func:`benchopt.BaseDataset.skip`: called before launching the runs to skip
+  incompatible dataset parameters. Refer to
+  :ref:`Advanced usage <skipping_config>` for an example.
+
 - :func:`benchopt.BaseDataset.prepare`: expensive one-time preparation
   (downloads, extraction, preprocessing) cached by joblib. List parameter
   names that do not affect preparation in ``prepare_cache_ignore`` to avoid
@@ -225,9 +257,10 @@ All benchmark classes expose optional methods to customise the workflow.
 
 **BaseObjective**
 
-- :func:`benchopt.BaseObjective.skip`: called before ``set_data`` to skip
-  dataset/objective combinations that are incompatible. Takes the same
-  arguments as ``set_data``.
+- :func:`benchopt.BaseObjective.skip`: called before launching the runs to
+  skip dataset/objective combinations that are incompatible. Takes the
+  dataset of the run. Refer to :ref:`Advanced usage <skipping_config>` for an
+  example.
 
 - :func:`benchopt.BaseObjective.get_one_result`: returns a dummy result dict
   used by ``benchopt test`` to validate metric computation. Optional — if not
@@ -239,9 +272,9 @@ All benchmark classes expose optional methods to customise the workflow.
 
 **BaseSolver**
 
-- :func:`benchopt.BaseSolver.skip`: called before ``set_objective`` to skip
-  solver/objective combinations that are incompatible. Takes the same arguments
-  as ``set_objective``. Refer to :ref:`Advanced usage <skipping_solver>` for an
+- :func:`benchopt.BaseSolver.skip`: called before launching the runs to skip
+  solver/objective combinations that are incompatible. Takes the objective and
+  the dataset of the run. Refer to :ref:`Advanced usage <skipping_config>` for an
   example.
 
 - :func:`benchopt.BaseSolver.warm_up`: called once before timed runs. Use

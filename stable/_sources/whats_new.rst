@@ -5,10 +5,203 @@ What's new
 
 .. currentmodule:: benchopt
 
+.. _changes_1_11:
+
+Version 1.11.0 -- 08/12/2026
+----------------------------
+
+CLI
+~~~
+
+- Group runs into fewer execution units with ``group_by`` (and optional
+  intra-group parallelism via ``batch_n_jobs``) to reduce per-run overhead when
+  running in parallel, by sharing setup across the runs of a batch. ``group_by``
+  is settable from the CLI (``--group-by dataset,objective``) and accepts
+  ``repetition`` to share a cross-validation fold across solvers. See
+  :ref:`run_grouping`. By `Bruno Aristimunha`_ and `Thomas Moreau`_ (:gh:`903`)
+
+
+DOC
+~~~
+
+- The ``using-benchopt`` skill routes each task to its guide, including
+  launching runs on a cluster with ``--parallel-config`` and reading results,
+  and asks to consult it again when the task changes.
+  By `Thomas Moreau`_ (:gh:`1067`)
+
+- Update the landing page and the README to give a higher-level overview of
+  what benchopt is for, with a prompt for coding agents to start a benchmark.
+  By `Thomas Moreau`_ (:gh:`1056`)
+
+- Show how to install a requirement from source, e.g. a git branch, with a
+  ``pip::`` requirement. See :ref:`specify_requirements`. Also fix a dead link
+  to the CLI documentation. By `Mark Santos`_ (:gh:`1027`)
+
+- Add a contribution policy to the contributing guide, linked from the PR
+  template. By `Thomas Moreau`_ (:gh:`1044`)
+
+
+FIX
+~~~
+
+- Short labels in the report no longer merge names formatted with a
+  ``parameter_template``, which are kept as is, and never give the same
+  label to two names. The results store the names without template, in
+  ``solver_default_name``, ``dataset_default_name`` and ``obj_default_name``.
+  By `Thomas Moreau`_ (:gh:`1053`)
+
+- The sampling strategy, stopping criterion and ``get_next`` of a solver are
+  resolved for each run, from the solver then the ``Objective``, instead of
+  being copied on the solver class. A ``"run_once"`` solver now always runs
+  once, and an inconsistent strategy only fails its solver. See
+  :ref:`global_strategy`. By `Thomas Moreau`_ (:gh:`1045`, :gh:`1047`)
+
+- A parameter set in ``__init__`` to a value that differs from the one passed
+  to the component now raises an error, instead of silently ignoring the
+  parameter. By `Thomas Moreau`_ (:gh:`840`)
+
+- Datasets, objectives and solvers whose ``__init__`` does not call
+  ``super().__init__()`` no longer fail with an ``AttributeError`` on
+  ``_used_seed``. By `Thomas Moreau`_ (:gh:`1029`, :gh:`1039`)
+
+- The front node no longer calls ``Dataset.get_data`` before dispatching runs
+  when ``-r`` is set, and the ``submitit`` backend no longer keeps every
+  dataset in memory while submitting jobs. By `Hippolyte Verninas`_
+  (:gh:`1020`)
+
+- Consecutive runs in a process share the state of their dataset, objective
+  and solver, and release it once a run uses another component. Memory no
+  longer grows with the number of solvers, and ``Objective.set_data`` is
+  called once per dataset and objective instead of once per run. The front
+  node applies the same rule to the runs it sends to other processes. See
+  :ref:`data_memory`. A solver lists in ``keep_state`` the attributes that do
+  not depend on the data, such as model weights, to keep them across datasets.
+  By `Hippolyte Verninas`_ and `Thomas Moreau`_ (:gh:`1030`, :gh:`1055`,
+  :gh:`1057`)
+
+- The "Export LaTeX" button of the HTML report shows the table in a text box
+  when the clipboard is unavailable, and no longer adds an extra column. By
+  `Thomas Moreau`_ (:gh:`1023`)
+
+- ``benchopt install`` installs the ``requirements`` that a component inherits
+  from a base class defined in ``benchmark_utils`` or in its own module, also
+  when the component cannot be imported yet. By `Thomas Moreau`_ (:gh:`1046`)
+
+- The HTML report now opens correctly in the browser on Windows, where the
+  ``file://`` URL was malformed and gave a blank page.
+  By `Sagnik Pal`_ (:gh:`1063`)
+
+- ``benchopt plot`` no longer fails when a metric is missing for all the runs
+  of a dataset, e.g. a test loss on a dataset without a test set: the
+  objective curve skips the runs where the metric is missing.
+  By `Thomas Moreau`_ (:gh:`1048`)
+
+- A ``callback`` solver that returns before its first call to the callback no
+  longer fails with an ``AttributeError``. By `Chen-Yang Su`_ (:gh:`1062`)
+
+- Parameter values starting with a digit and containing a letter, e.g.
+  ``version=3-base``, are parsed as strings in the selection of components.
+  By `Hippolyte Verninas`_ (:gh:`1066`)
+
+API
+~~~
+
+- ``requirements`` and ``parameters`` are merged with those of the base
+  classes: a component installs the ``requirements`` of its bases and runs
+  their ``parameters``, updated by its own. Set ``"__inherit__": False`` in
+  ``parameters`` to drop the inherited ones. See :ref:`parametrized`.
+  By `Thomas Moreau`_ (:gh:`1054`)
+
+- Component classes are represented as ``Solver<name>``, e.g. in error
+  messages, instead of the default class representation.
+  By `Thomas Moreau`_ (:gh:`1032`)
+
+- ``Dataset.skip(self)``, ``Objective.skip(self, dataset)`` and
+  ``Solver.skip(self, objective, dataset)`` are checked before launching the
+  runs, and return the reason to skip or ``None``. The old signature and the
+  ``(skip, reason)`` tuple are deprecated. See :ref:`skipping_config`.
+  By `Thomas Moreau`_ (:gh:`1031`, :gh:`1038`)
+
+- ``skip`` takes no argument for all components. The new attributes
+  ``dataset_``, ``objective_``, ``solver_``, ``repetition_``,
+  ``parallel_config_`` and ``run_parallel_config_`` give the current run in any method benchopt
+  calls, including ``skip`` and a ``slurm_params`` property, and raise if
+  the component is not chosen yet. See :ref:`current_run`.
+  The run context is only attached to the components during these calls.
+  By `Thomas Moreau`_ (:gh:`1042`)
+
+- The ``run_id_`` attribute of the components and the ``run_id`` column of
+  the results identify each run, with a hash of the seed, the names of its
+  components and its repetition. See :ref:`current_run`.
+  By `Thomas Moreau`_ (:gh:`1049`)
+
+- :func:`~benchopt.helpers.requires_gpu.gpu_available` tells in
+  ``Solver.skip`` if the runs of a solver will have a GPU, using the SLURM
+  config of its jobs with the ``submitit`` backend.
+  By `Thomas Moreau`_ (:gh:`1040`)
+
+- Add a ``hidden_plots`` benchmark config option to hide some plot kinds,
+  e.g. some of the default plots. By `Hippolyte Verninas`_ (:gh:`1019`)
+
+PLOT
+~~~~
+
+- A ``Customize plot`` panel in the HTML report sets the style of the
+  figure. The scale, quantiles toggle and figure size options moved there.
+  Each plot keeps its style, and views save it. The ``style`` can be set
+  using ``get_metadata`` or in a view, with old styling options ``grid``,
+  ``scale``, ``with_quantiles``, ``box_width`` and ``showfliers`` read with a
+  warning.
+  By `Hippolyte Verninas`_ & `Thomas Moreau`_ (:gh:`1061`)
+
+- Traces of custom ``scatter`` plots can have ``tags``, that allow selection
+  in ``Customize plot`` panel and in views. Extra tags are automatically
+  created for traces from the same base components. The plot metadata sets
+  the traces labelled by default with ``highlight``.
+  By `Thomas Moreau`_ & `Hippolyte Verninas`_ (:gh:`1061`)
+
+- ``benchopt plot --html-template`` renders the HTML result page with a
+  custom Mako template. The template gets the data of the plots in
+  ``result['json_plots']``.
+  By `Hippolyte Verninas`_ (:gh:`1058`)
+
+- The "Suboptimal Curve" and "Relative Curve" toggles are replaced by a
+  ``Y_axis`` option of the ``objective_curve`` plot, so they no longer apply
+  to custom scatter plots. Views using the deprecated ``suboptimal_curve``
+  or ``relative_curve`` keys are converted to ``objective_curve_Y_axis``.
+  By `Hippolyte Verninas`_ (:gh:`1018`)
+
+- Improve ``'image'`` plots in the HTML report: borderless grid that keeps
+  each image's aspect ratio, a maximal image size, and click-to-enlarge.
+  By `Hippolyte Verninas`_ (:gh:`1017`, :gh:`1034`)
+
+- Table plots wrap their column titles instead of truncating them, and
+  scroll horizontally when wider than the page.
+  By `Hippolyte Verninas`_ (:gh:`1026`)
+
+- The HTML report shortens solver, dataset and objective names to the
+  parameters that vary, with a hover icon showing the docstring and full
+  parameters. Custom plots receive the short names, with ``*_full_name`` and
+  ``*_description`` columns, and can set a ``description`` on traces, table
+  cells and option values.
+  By `Hippolyte Verninas`_ and `Thomas Moreau`_ (:gh:`935`)
+
+- Add ``Download PDF`` button in the HTML interface to download the current
+  plot as a PDF file.
+  By `Jad Yehya`_ & `Hippolyte Verninas`_ (:gh:`989`)
+
+TST
+~~~
+
+- Tests needing a conda env are skipped when no conda env is active, e.g. the
+  install tests of ``benchopt test``, instead of failing.
+  By `Thomas Moreau`_ (:gh:`1033`)
+
+
 .. _changes_1_10:
 
 Version 1.10.0 -- 21/09/2026
---------------------------------
+----------------------------
 
 .. warning::
     This release changes the run cache key, so upgrading will recompute
@@ -696,9 +889,9 @@ CLI
 ~~~
 
 - Add support for custom parameters in CLI for objectives, datasets, and
-  solvers, through the syntax ``-s solver_name[parameter=value]``. See the `CLI
-  documentation <https://benchopt.github.io/stable/cli.html>`_ for more details on the
-  syntax. By `Tom Dupré la Tour`_ (:gh:`362`).
+  solvers, through the syntax ``-s solver_name[parameter=value]``. See the
+  :ref:`CLI documentation <cli_ref>` for more details on the syntax.
+  By `Tom Dupré la Tour`_ (:gh:`362`).
 
 - Add ``--slurm`` option in ``benchopt run`` to allow running the benchmark on
   a SLURM cluster. See the :ref:`slurm_backend` for more details on the config.

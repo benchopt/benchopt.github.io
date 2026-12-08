@@ -1,0 +1,1709 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>What’s new &#8212; benchopt 1.11.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/style.css?v=ae991a55" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="_static/documentation_options.js?v=5333b4c1"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=30646c52"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'whats_new';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/benchopt.js?v=5e0a59ab"></script>
+    <link rel="icon" href="_static/logo_benchopt.png"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="How to contribute" href="contrib.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.11.0" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo_benchopt.svg" class="logo__image only-light" alt="benchopt logo"/>
+    <img src="_static/logo_benchopt_dark.svg" class="logo__image only-dark pst-js-only" alt="benchopt logo"/>
+  
+  
+    <p class="title logo__title">1.11.0</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="index.html">
+                    Benchopt
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="get_started.html">Get started</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="benchmark_workflow/index.html">Benchmark workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmark_workflow/write_benchmark.html">Write a benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark_workflow/run_benchmark.html">Install and run a benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark_workflow/manage_benchmark_results.html">Manage and Visualize benchmark results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark_workflow/test_benchmark.html">Testing a benchmark</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="user_guide/index.html">User guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="user_guide/authoring.html">Creating benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/class_customization.html">Benchmark class configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/add_custom_plot.html">Add a custom plot to a benchmark</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/controlling_randomness.html">Reproducibility helpers: seeding and run artifacts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/ml_benchmark.html">Cross-validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/iterative_solvers.html">Evaluating an iterative method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/solver_languages.html">Using different programming languages with benchopt</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="user_guide/running.html">Running &amp; scaling</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/config_benchopt.html">Configure Benchopt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/distributed_run.html">Distributed run with Benchopt</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="user_guide/testing.html">Testing &amp; advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/tests_definition.html">Benchopt Test definition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/advanced.html">Advanced usage</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/agent_skills.html">AI agent skills</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="user_guide/reference.html">Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="user_guide/API_ref.html">API references</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.BaseObjective.html">benchopt.BaseObjective</a></li>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.BaseDataset.html">benchopt.BaseDataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.BaseSolver.html">benchopt.BaseSolver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.run_benchmark.html">benchopt.run_benchmark</a></li>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.safe_import_context.html">benchopt.safe_import_context</a></li>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.plotting.plot_benchmark.html">benchopt.plotting.plot_benchmark</a></li>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.datasets.simulated.make_correlated_data.html">benchopt.datasets.simulated.make_correlated_data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.utils.profile.html">benchopt.utils.profile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.helpers.requires_gpu.gpu_available.html">benchopt.helpers.requires_gpu.gpu_available</a></li>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.results.result_processing.merge.html">benchopt.results.result_processing.merge</a></li>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.results.result_processing.describe_results.html">benchopt.results.result_processing.describe_results</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/CLI_ref.html">Command line interface (CLI)</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="auto_examples/index.html">Examples Gallery</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/run_minimal_benchmark.html">Running an existing benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/run_r_solver.html">Create and run an R solver benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/run_julia_solver.html">Create and run a Julia solver benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/run_plot_config.html">Configure views in a benchmark’s visuzalization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/run_benchopt_prepare.html">Preparing datasets with <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">prepare</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/run_image_benchmark.html">Generating and displaying images in a benchmark</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="available_benchmarks.html">Available benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contrib.html">How to contribute</a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#">What’s new</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/benchopt/benchopt" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>What’s new</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-11-0-08-12-2026">Version 1.11.0 – 08/12/2026</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cli">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#doc">DOC</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fix">FIX</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#api">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plot">PLOT</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tst">TST</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-10-0-21-09-2026">Version 1.10.0 – 21/09/2026</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">PLOT</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">TST</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">FIX</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-9-1-28-05-2026">Version 1.9.1 – 28/05/2026</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">DOC</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">FIX</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-9-15-03-2026">Version 1.9 - 15/03/2026</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">DOC</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">FIX</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-8-1-16-02-2026">Version 1.8.1 - 16/02/2026</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">FIX</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-8-19-01-2026">Version 1.8 - 19/01/2026</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">DOC</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">FIX</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-7-18-09-2025">Version 1.7 - 18/09/2025</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#major-change">Major change</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">FIX</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-6-15-07-2024">Version 1.6 - 15/07/2024</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">FIX</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">DOC</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-5-1-22-09-2023">Version 1.5.1 - 22/09/2023</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">FIX</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-5-18-09-2023">Version 1.5 - 18/09/2023</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">PLOT</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">DOC</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#internals">Internals</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-4-03-07-2023">Version 1.4 - 03/07/2023</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id33">PLOT</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id34">FIX</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-3-1-01-12-2022">Version 1.3.1 - 01/12/2022</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id35">FIX</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-3-21-11-2022">Version 1.3 - 21/11/2022</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id36">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id37">API</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-2-06-05-2022">Version 1.2 - 06/05/2022</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changelog">Changelog</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id38">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id39">CLI</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-1-22-04-2021">Version 1.1 - 22-04-2021</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id40">Changelog</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id41">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id42">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bug">BUG</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id43">DOC</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-0-2020-09-25">Version 1.0 - 2020-09-25</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#release-highlights">Release highlights</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="what-s-new">
+<span id="whats-new"></span><h1>What’s new<a class="headerlink" href="#what-s-new" title="Link to this heading">#</a></h1>
+<section id="version-1-11-0-08-12-2026">
+<span id="changes-1-11"></span><h2>Version 1.11.0 – 08/12/2026<a class="headerlink" href="#version-1-11-0-08-12-2026" title="Link to this heading">#</a></h2>
+<section id="cli">
+<h3>CLI<a class="headerlink" href="#cli" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Group runs into fewer execution units with <code class="docutils literal notranslate"><span class="pre">group_by</span></code> (and optional
+intra-group parallelism via <code class="docutils literal notranslate"><span class="pre">batch_n_jobs</span></code>) to reduce per-run overhead when
+running in parallel, by sharing setup across the runs of a batch. <code class="docutils literal notranslate"><span class="pre">group_by</span></code>
+is settable from the CLI (<code class="docutils literal notranslate"><span class="pre">--group-by</span> <span class="pre">dataset,objective</span></code>) and accepts
+<code class="docutils literal notranslate"><span class="pre">repetition</span></code> to share a cross-validation fold across solvers. See
+<a class="reference internal" href="user_guide/distributed_run.html#run-grouping"><span class="std std-ref">Grouping runs to reduce overhead</span></a>. By <a class="reference external" href="https://bruaristimunha.github.io/">Bruno Aristimunha</a> and <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/903">#903</a>)</p></li>
+</ul>
+</section>
+<section id="doc">
+<h3>DOC<a class="headerlink" href="#doc" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">using-benchopt</span></code> skill routes each task to its guide, including
+launching runs on a cluster with <code class="docutils literal notranslate"><span class="pre">--parallel-config</span></code> and reading results,
+and asks to consult it again when the task changes.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1067">#1067</a>)</p></li>
+<li><p>Update the landing page and the README to give a higher-level overview of
+what benchopt is for, with a prompt for coding agents to start a benchmark.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1056">#1056</a>)</p></li>
+<li><p>Show how to install a requirement from source, e.g. a git branch, with a
+<code class="docutils literal notranslate"><span class="pre">pip::</span></code> requirement. See <a class="reference internal" href="user_guide/class_customization.html#specify-requirements"><span class="std std-ref">Specifying requirements</span></a>. Also fix a dead link
+to the CLI documentation. By <a class="reference external" href="https://www.markstudios.com">Mark Santos</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1027">#1027</a>)</p></li>
+<li><p>Add a contribution policy to the contributing guide, linked from the PR
+template. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1044">#1044</a>)</p></li>
+</ul>
+</section>
+<section id="fix">
+<h3>FIX<a class="headerlink" href="#fix" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Short labels in the report no longer merge names formatted with a
+<code class="docutils literal notranslate"><span class="pre">parameter_template</span></code>, which are kept as is, and never give the same
+label to two names. The results store the names without template, in
+<code class="docutils literal notranslate"><span class="pre">solver_default_name</span></code>, <code class="docutils literal notranslate"><span class="pre">dataset_default_name</span></code> and <code class="docutils literal notranslate"><span class="pre">obj_default_name</span></code>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1053">#1053</a>)</p></li>
+<li><p>The sampling strategy, stopping criterion and <code class="docutils literal notranslate"><span class="pre">get_next</span></code> of a solver are
+resolved for each run, from the solver then the <code class="docutils literal notranslate"><span class="pre">Objective</span></code>, instead of
+being copied on the solver class. A <code class="docutils literal notranslate"><span class="pre">&quot;run_once&quot;</span></code> solver now always runs
+once, and an inconsistent strategy only fails its solver. See
+<a class="reference internal" href="user_guide/iterative_solvers.html#global-strategy"><span class="std std-ref">Setting the sampling strategy and stopping criterion globally</span></a>. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1045">#1045</a>, <a class="reference external" href="https://github.com/benchopt/benchopt/pull/1047">#1047</a>)</p></li>
+<li><p>A parameter set in <code class="docutils literal notranslate"><span class="pre">__init__</span></code> to a value that differs from the one passed
+to the component now raises an error, instead of silently ignoring the
+parameter. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/840">#840</a>)</p></li>
+<li><p>Datasets, objectives and solvers whose <code class="docutils literal notranslate"><span class="pre">__init__</span></code> does not call
+<code class="docutils literal notranslate"><span class="pre">super().__init__()</span></code> no longer fail with an <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code> on
+<code class="docutils literal notranslate"><span class="pre">_used_seed</span></code>. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1029">#1029</a>, <a class="reference external" href="https://github.com/benchopt/benchopt/pull/1039">#1039</a>)</p></li>
+<li><p>The front node no longer calls <code class="docutils literal notranslate"><span class="pre">Dataset.get_data</span></code> before dispatching runs
+when <code class="docutils literal notranslate"><span class="pre">-r</span></code> is set, and the <code class="docutils literal notranslate"><span class="pre">submitit</span></code> backend no longer keeps every
+dataset in memory while submitting jobs. By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a>
+(<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1020">#1020</a>)</p></li>
+<li><p>Consecutive runs in a process share the state of their dataset, objective
+and solver, and release it once a run uses another component. Memory no
+longer grows with the number of solvers, and <code class="docutils literal notranslate"><span class="pre">Objective.set_data</span></code> is
+called once per dataset and objective instead of once per run. The front
+node applies the same rule to the runs it sends to other processes. See
+<a class="reference internal" href="user_guide/advanced.html#data-memory"><span class="std std-ref">Data loading and memory</span></a>. A solver lists in <code class="docutils literal notranslate"><span class="pre">keep_state</span></code> the attributes that do
+not depend on the data, such as model weights, to keep them across datasets.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> and <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1030">#1030</a>, <a class="reference external" href="https://github.com/benchopt/benchopt/pull/1055">#1055</a>,
+<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1057">#1057</a>)</p></li>
+<li><p>The “Export LaTeX” button of the HTML report shows the table in a text box
+when the clipboard is unavailable, and no longer adds an extra column. By
+<a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1023">#1023</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">install</span></code> installs the <code class="docutils literal notranslate"><span class="pre">requirements</span></code> that a component inherits
+from a base class defined in <code class="docutils literal notranslate"><span class="pre">benchmark_utils</span></code> or in its own module, also
+when the component cannot be imported yet. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1046">#1046</a>)</p></li>
+<li><p>The HTML report now opens correctly in the browser on Windows, where the
+<code class="docutils literal notranslate"><span class="pre">file://</span></code> URL was malformed and gave a blank page.
+By <a class="reference external" href="https://github.com/sagnikpal2004">Sagnik Pal</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1063">#1063</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">plot</span></code> no longer fails when a metric is missing for all the runs
+of a dataset, e.g. a test loss on a dataset without a test set: the
+objective curve skips the runs where the metric is missing.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1048">#1048</a>)</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">callback</span></code> solver that returns before its first call to the callback no
+longer fails with an <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>. By <a class="reference external" href="https://github.com/chenyangsu">Chen-Yang Su</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1062">#1062</a>)</p></li>
+<li><p>Parameter values starting with a digit and containing a letter, e.g.
+<code class="docutils literal notranslate"><span class="pre">version=3-base</span></code>, are parsed as strings in the selection of components.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1066">#1066</a>)</p></li>
+</ul>
+</section>
+<section id="api">
+<h3>API<a class="headerlink" href="#api" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">requirements</span></code> and <code class="docutils literal notranslate"><span class="pre">parameters</span></code> are merged with those of the base
+classes: a component installs the <code class="docutils literal notranslate"><span class="pre">requirements</span></code> of its bases and runs
+their <code class="docutils literal notranslate"><span class="pre">parameters</span></code>, updated by its own. Set <code class="docutils literal notranslate"><span class="pre">&quot;__inherit__&quot;:</span> <span class="pre">False</span></code> in
+<code class="docutils literal notranslate"><span class="pre">parameters</span></code> to drop the inherited ones. See <a class="reference internal" href="user_guide/class_customization.html#parametrized"><span class="std std-ref">Parametrization</span></a>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1054">#1054</a>)</p></li>
+<li><p>Component classes are represented as <code class="docutils literal notranslate"><span class="pre">Solver&lt;name&gt;</span></code>, e.g. in error
+messages, instead of the default class representation.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1032">#1032</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Dataset.skip(self)</span></code>, <code class="docutils literal notranslate"><span class="pre">Objective.skip(self,</span> <span class="pre">dataset)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">Solver.skip(self,</span> <span class="pre">objective,</span> <span class="pre">dataset)</span></code> are checked before launching the
+runs, and return the reason to skip or <code class="docutils literal notranslate"><span class="pre">None</span></code>. The old signature and the
+<code class="docutils literal notranslate"><span class="pre">(skip,</span> <span class="pre">reason)</span></code> tuple are deprecated. See <a class="reference internal" href="user_guide/advanced.html#skipping-config"><span class="std std-ref">Skipping a configuration</span></a>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1031">#1031</a>, <a class="reference external" href="https://github.com/benchopt/benchopt/pull/1038">#1038</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">skip</span></code> takes no argument for all components. The new attributes
+<code class="docutils literal notranslate"><span class="pre">dataset_</span></code>, <code class="docutils literal notranslate"><span class="pre">objective_</span></code>, <code class="docutils literal notranslate"><span class="pre">solver_</span></code>, <code class="docutils literal notranslate"><span class="pre">repetition_</span></code>,
+<code class="docutils literal notranslate"><span class="pre">parallel_config_</span></code> and <code class="docutils literal notranslate"><span class="pre">run_parallel_config_</span></code> give the current run in any method benchopt
+calls, including <code class="docutils literal notranslate"><span class="pre">skip</span></code> and a <code class="docutils literal notranslate"><span class="pre">slurm_params</span></code> property, and raise if
+the component is not chosen yet. See <a class="reference internal" href="user_guide/advanced.html#current-run"><span class="std std-ref">Accessing the components of the current run</span></a>.
+The run context is only attached to the components during these calls.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1042">#1042</a>)</p></li>
+<li><p>The <code class="docutils literal notranslate"><span class="pre">run_id_</span></code> attribute of the components and the <code class="docutils literal notranslate"><span class="pre">run_id</span></code> column of
+the results identify each run, with a hash of the seed, the names of its
+components and its repetition. See <a class="reference internal" href="user_guide/advanced.html#current-run"><span class="std std-ref">Accessing the components of the current run</span></a>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1049">#1049</a>)</p></li>
+<li><p><a class="reference internal" href="user_guide/generated/benchopt.helpers.requires_gpu.gpu_available.html#benchopt.helpers.requires_gpu.gpu_available" title="benchopt.helpers.requires_gpu.gpu_available"><code class="xref py py-func docutils literal notranslate"><span class="pre">gpu_available()</span></code></a> tells in
+<code class="docutils literal notranslate"><span class="pre">Solver.skip</span></code> if the runs of a solver will have a GPU, using the SLURM
+config of its jobs with the <code class="docutils literal notranslate"><span class="pre">submitit</span></code> backend.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1040">#1040</a>)</p></li>
+<li><p>Add a <code class="docutils literal notranslate"><span class="pre">hidden_plots</span></code> benchmark config option to hide some plot kinds,
+e.g. some of the default plots. By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1019">#1019</a>)</p></li>
+</ul>
+</section>
+<section id="plot">
+<h3>PLOT<a class="headerlink" href="#plot" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>A <code class="docutils literal notranslate"><span class="pre">Customize</span> <span class="pre">plot</span></code> panel in the HTML report sets the style of the
+figure. The scale, quantiles toggle and figure size options moved there.
+Each plot keeps its style, and views save it. The <code class="docutils literal notranslate"><span class="pre">style</span></code> can be set
+using <code class="docutils literal notranslate"><span class="pre">get_metadata</span></code> or in a view, with old styling options <code class="docutils literal notranslate"><span class="pre">grid</span></code>,
+<code class="docutils literal notranslate"><span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">with_quantiles</span></code>, <code class="docutils literal notranslate"><span class="pre">box_width</span></code> and <code class="docutils literal notranslate"><span class="pre">showfliers</span></code> read with a
+warning.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> &amp; <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1061">#1061</a>)</p></li>
+<li><p>Traces of custom <code class="docutils literal notranslate"><span class="pre">scatter</span></code> plots can have <code class="docutils literal notranslate"><span class="pre">tags</span></code>, that allow selection
+in <code class="docutils literal notranslate"><span class="pre">Customize</span> <span class="pre">plot</span></code> panel and in views. Extra tags are automatically
+created for traces from the same base components. The plot metadata sets
+the traces labelled by default with <code class="docutils literal notranslate"><span class="pre">highlight</span></code>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> &amp; <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1061">#1061</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">plot</span> <span class="pre">--html-template</span></code> renders the HTML result page with a
+custom Mako template. The template gets the data of the plots in
+<code class="docutils literal notranslate"><span class="pre">result['json_plots']</span></code>.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1058">#1058</a>)</p></li>
+<li><p>The “Suboptimal Curve” and “Relative Curve” toggles are replaced by a
+<code class="docutils literal notranslate"><span class="pre">Y_axis</span></code> option of the <code class="docutils literal notranslate"><span class="pre">objective_curve</span></code> plot, so they no longer apply
+to custom scatter plots. Views using the deprecated <code class="docutils literal notranslate"><span class="pre">suboptimal_curve</span></code>
+or <code class="docutils literal notranslate"><span class="pre">relative_curve</span></code> keys are converted to <code class="docutils literal notranslate"><span class="pre">objective_curve_Y_axis</span></code>.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1018">#1018</a>)</p></li>
+<li><p>Improve <code class="docutils literal notranslate"><span class="pre">'image'</span></code> plots in the HTML report: borderless grid that keeps
+each image’s aspect ratio, a maximal image size, and click-to-enlarge.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1017">#1017</a>, <a class="reference external" href="https://github.com/benchopt/benchopt/pull/1034">#1034</a>)</p></li>
+<li><p>Table plots wrap their column titles instead of truncating them, and
+scroll horizontally when wider than the page.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1026">#1026</a>)</p></li>
+<li><p>The HTML report shortens solver, dataset and objective names to the
+parameters that vary, with a hover icon showing the docstring and full
+parameters. Custom plots receive the short names, with <code class="docutils literal notranslate"><span class="pre">*_full_name</span></code> and
+<code class="docutils literal notranslate"><span class="pre">*_description</span></code> columns, and can set a <code class="docutils literal notranslate"><span class="pre">description</span></code> on traces, table
+cells and option values.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> and <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/935">#935</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">Download</span> <span class="pre">PDF</span></code> button in the HTML interface to download the current
+plot as a PDF file.
+By <a class="reference external" href="https://github.com/Jad-yehya">Jad Yehya</a> &amp; <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/989">#989</a>)</p></li>
+</ul>
+</section>
+<section id="tst">
+<h3>TST<a class="headerlink" href="#tst" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Tests needing a conda env are skipped when no conda env is active, e.g. the
+install tests of <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">test</span></code>, instead of failing.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1033">#1033</a>)</p></li>
+</ul>
+</section>
+</section>
+<section id="version-1-10-0-21-09-2026">
+<span id="changes-1-10"></span><h2>Version 1.10.0 – 21/09/2026<a class="headerlink" href="#version-1-10-0-21-09-2026" title="Link to this heading">#</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>This release changes the run cache key, so upgrading will recompute
+every cached run once.</p>
+</div>
+<section id="id1">
+<h3>CLI<a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">-s</span></code> / <code class="docutils literal notranslate"><span class="pre">-d</span></code> now accept a path to a <code class="docutils literal notranslate"><span class="pre">.py</span></code> file, loading the
+<code class="docutils literal notranslate"><span class="pre">Solver</span></code> / <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> directly from that file (even outside the
+benchmark’s <code class="docutils literal notranslate"><span class="pre">solvers/</span></code> / <code class="docutils literal notranslate"><span class="pre">datasets/</span></code> folders), with optional
+<code class="docutils literal notranslate"><span class="pre">file.py[param=value]</span></code> sub-selection. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1003">#1003</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--output</span></code> now accepts a path: a value containing a path separator is
+written verbatim instead of under <code class="docutils literal notranslate"><span class="pre">&lt;BENCHMARK&gt;/outputs/</span></code>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1003">#1003</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">info</span> <span class="pre">-f</span> <span class="pre">&lt;result_file&gt;</span></code> (repeatable, or <code class="docutils literal notranslate"><span class="pre">-f</span> <span class="pre">all</span></code>) to
+summarize result file(s) instead of listing benchmark solvers/datasets;
+plain <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">info</span></code> now also lists available result files.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/990">#990</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">info</span> <span class="pre">&lt;benchmark&gt;</span> <span class="pre">--version</span></code> to check that the installed
+benchopt satisfies the benchmark’s <code class="docutils literal notranslate"><span class="pre">min_benchopt_version</span></code>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1009">#1009</a>)</p></li>
+<li><p>Add a <code class="docutils literal notranslate"><span class="pre">raise_on_error</span></code> config setting (<code class="docutils literal notranslate"><span class="pre">BENCHOPT_RAISE_ON_ERROR</span></code>) that
+re-raises the first solver/dataset/objective error to make a run fail fast,
+without turning on the extra logging of <code class="docutils literal notranslate"><span class="pre">BENCHOPT_DEBUG</span></code>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1005">#1005</a>)</p></li>
+<li><p>Ship agent skills (<code class="docutils literal notranslate"><span class="pre">SKILL.md</span></code>, <a class="reference external" href="https://agentskills.io">Agent Skills</a>
+standard) as package data and add <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">sync-skills</span></code> to install them
+into a project’s <code class="docutils literal notranslate"><span class="pre">.agents/skills/</span></code> (or globally with <code class="docutils literal notranslate"><span class="pre">--global</span></code>), with a
+<code class="docutils literal notranslate"><span class="pre">.claude/skills/</span></code> mirror for Claude Code. The skills are consolidated into a
+single <code class="docutils literal notranslate"><span class="pre">using-benchopt</span></code> skill (router <code class="docutils literal notranslate"><span class="pre">SKILL.md</span></code> plus task sub-files and
+asset templates) and <code class="docutils literal notranslate"><span class="pre">sync-skills</span></code> stamps the installed version and
+retargets doc links.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/959">#959</a>, <a class="reference external" href="https://github.com/benchopt/benchopt/pull/980">#980</a>, <a class="reference external" href="https://github.com/benchopt/benchopt/pull/982">#982</a>, <a class="reference external" href="https://github.com/benchopt/benchopt/pull/1008">#1008</a>)</p></li>
+</ul>
+</section>
+<section id="id2">
+<h3>PLOT<a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Table cells can be formatted with <code class="docutils literal notranslate"><span class="pre">**bold**</span></code>, <code class="docutils literal notranslate"><span class="pre">*italic*</span></code> and
+<code class="docutils literal notranslate"><span class="pre">__underlined__</span></code> markers.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/993">#993</a>)</p></li>
+<li><p>Change the plotly style to make it more like matplotlib.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/966">#966</a>)</p></li>
+<li><p>Figures in the html interface are now resizable.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/965">#965</a>)</p></li>
+<li><p>Quantile toggle is now hidden if no quantiles are available
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/964">#964</a>)</p></li>
+<li><p>Improve the html report table, now rendered with <a class="reference external" href="https://gridjs.io/">Grid.js</a>: sortable by any column, filter by solver name,
+hide/show any columns. By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/953">#953</a>)</p></li>
+</ul>
+</section>
+<section id="id3">
+<h3>API<a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Cache hits are now detected on the main process before dispatching, so no
+parallel job (loky, dask or SLURM/submitit) is launched for a
+<code class="docutils literal notranslate"><span class="pre">(dataset,</span> <span class="pre">objective,</span> <span class="pre">solver)</span></code> run whose result is already cached. Such
+runs are reported as <code class="docutils literal notranslate"><span class="pre">done</span> <span class="pre">(cached)</span></code>. The same skip and <code class="docutils literal notranslate"><span class="pre">done</span> <span class="pre">(cached)</span></code>
+reporting also apply to dataset preparation.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/976">#976</a>)</p></li>
+<li><p>Custom plot <code class="docutils literal notranslate"><span class="pre">options</span></code> values can now be a callable taking the results
+DataFrame as input and returning the list of possible values for the option.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/952">#952</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">param=all</span></code> shorthand to sweep every valid value of a parameter,
+e.g. <code class="docutils literal notranslate"><span class="pre">-d</span> <span class="pre">&quot;Foo[x=all]&quot;</span></code>. The valid values are declared per class through
+the <code class="docutils literal notranslate"><span class="pre">get_all_parameter_values</span></code> classmethod, and are also listed
+by <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">info</span> <span class="pre">-v</span></code>. By <a class="reference external" href="https://eddardd.github.io/">Eduardo Montesuma</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/941">#941</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">get_run_output_path</span></code> method to all benchmark components (<code class="docutils literal notranslate"><span class="pre">Dataset</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Objective</span></code>, <code class="docutils literal notranslate"><span class="pre">Solver</span></code>). It returns a directory unique to the current
+(dataset/objective/solver/repetition) run, to save per-run artifacts such as
+model checkpoints or diagnostic logs. See <a class="reference internal" href="user_guide/controlling_randomness.html#run-artifacts"><span class="std std-ref">Saving run artifacts</span></a> for usage
+details. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/961">#961</a>)</p></li>
+</ul>
+</section>
+<section id="id4">
+<h3>TST<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Improve test configuration for multi-task benchmarks:
+<code class="docutils literal notranslate"><span class="pre">test_config['dataset']['name']</span></code> now accepts a list of dataset names.
+Also flag solvers whose every <code class="docutils literal notranslate"><span class="pre">test_solver_run</span></code> variant was skipped, and
+raise a clear error when no test dataset is configured.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/942">#942</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">test_dataset_install</span></code> test to check install of datasets and
+make sure to install test_datasets when creating a test env.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/944">#944</a>)</p></li>
+</ul>
+</section>
+<section id="id5">
+<h3>FIX<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Config warnings cleanup: setting a benchmark option (e.g. <code class="docutils literal notranslate"><span class="pre">data_home</span></code>)
+through its <code class="docutils literal notranslate"><span class="pre">BENCHOPT_*</span></code> environment variable no longer warns, since these
+are honored for every benchmark. The unused <code class="docutils literal notranslate"><span class="pre">data_dir</span></code> global option is
+removed, and the internal <code class="docutils literal notranslate"><span class="pre">_g_config_check</span></code>/<code class="docutils literal notranslate"><span class="pre">_bench_config_check</span></code> flags
+no longer leak into the warning’s option list or the documented settings.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1005">#1005</a>)</p></li>
+<li><p>Fix warning onvalid a benchmark option (e.g. <code class="docutils literal notranslate"><span class="pre">data_home</span></code>) passed
+through its <code class="docutils literal notranslate"><span class="pre">BENCHOPT_*</span></code> env var. Also clean up trailing unused or
+private keys from user facing information.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1005">#1005</a>)</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">get_seed</span></code> raising in a <code class="docutils literal notranslate"><span class="pre">Dataset</span></code>’s <code class="docutils literal notranslate"><span class="pre">get_data</span></code> when running with
+<code class="docutils literal notranslate"><span class="pre">-j</span></code> greater than 1. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/984">#984</a>)</p></li>
+<li><p>Fix shell handling on Windows so <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">install</span></code>/<code class="docutils literal notranslate"><span class="pre">test</span></code> work with a
+bash-like shell (e.g. GitHub <code class="docutils literal notranslate"><span class="pre">shell:</span> <span class="pre">bash</span></code> runners).
+On Windows the <code class="docutils literal notranslate"><span class="pre">SHELL</span></code> env var is now ignored, use <code class="docutils literal notranslate"><span class="pre">BENCHOPT_SHELL</span></code>
+to override it. Underlying shell errors are also better reported,
+instead of being swallowed. By <a class="reference external" href="https://jolars.co">Johan Larsson</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/974">#974</a>)</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">sampling_strategy</span></code> inherited from the objective being resolved too
+late, causing the reported strategy – and the cache key it feeds into –
+to depend on which solver had already run in the process.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/981">#981</a>)</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">sync-skills</span></code> symlink with global install for Claude.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/969">#969</a>)</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">get_seed</span></code> failing during <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">prepare</span></code> when a dataset’s
+<code class="docutils literal notranslate"><span class="pre">get_data</span></code> uses it. <code class="docutils literal notranslate"><span class="pre">prepare</span></code> now sets up a seeding context and accepts a
+<code class="docutils literal notranslate"><span class="pre">--seed</span></code> option that is part of the preparation cache. Datasets whose
+preparation does not depend on the seed can drop it from the cache key with
+<code class="docutils literal notranslate"><span class="pre">prepare_cache_ignore</span> <span class="pre">=</span> <span class="pre">('base_seed',)</span></code>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/962">#962</a>)</p></li>
+<li><p>Fix single dataset benchmark test_dataset_names detection for test env
+creation. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/951">#951</a>)</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">archive</span></code> not including <code class="docutils literal notranslate"><span class="pre">benchmark_utils/</span></code> in the generated
+archive. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/970">#970</a>)</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">--profile</span></code> parsing that was resulting in always activated profile.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/950">#950</a>)</p></li>
+<li><p>Fix error reporting when <code class="docutils literal notranslate"><span class="pre">Solver.set_objective</span></code> fails, which was
+preventing the run to finish normally.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/949">#949</a>)</p></li>
+<li><p>Detect the requirements installed by <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">install</span></code> in the current
+environment, by reloading the classes instead of relying on the import
+outcome cached when collecting the benchmark.
+By <a class="reference external" href="https://felix.divo.link">Felix Divo</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/978">#978</a>)</p></li>
+</ul>
+</section>
+</section>
+<section id="version-1-9-1-28-05-2026">
+<span id="changes-1-9-1"></span><h2>Version 1.9.1 – 28/05/2026<a class="headerlink" href="#version-1-9-1-28-05-2026" title="Link to this heading">#</a></h2>
+<section id="id6">
+<h3>CLI<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">prepare</span></code> command to prepare the benchmark’s dataset
+before launching them. Also deprecate the <code class="docutils literal notranslate"><span class="pre">--download</span></code> option in
+<code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">install</span></code>, replaced by <code class="docutils literal notranslate"><span class="pre">--prepare</span></code>. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/912">#912</a>)</p></li>
+</ul>
+</section>
+<section id="id7">
+<h3>API<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Add validation step on config options, to avoid silent failure when
+setting the wrong option. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/910">#910</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">prepare</span></code> method to <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> to allow specifying preparation steps
+for a dataset. This method is cached, and some parameters of the class can
+be ignored for caching by specifying them in <code class="docutils literal notranslate"><span class="pre">prepare_cache_ignore</span></code>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/912">#912</a>)</p></li>
+<li><p>Add an API function for merging benchmark result files, similar to
+the <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">merge</span></code> command. By <a class="reference external" href="https://damienlesens.github.io/">Damien Lesens</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/916">#916</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">'image'</span></code> plot type to display images and per-iteration frame
+animations (as animated GIFs) in the HTML result page. Return a list of
+dicts with <code class="docutils literal notranslate"><span class="pre">&quot;image&quot;</span></code> (a NumPy array or a list of arrays) and an optional
+<code class="docutils literal notranslate"><span class="pre">&quot;label&quot;</span></code> key from <code class="xref py py-meth docutils literal notranslate"><span class="pre">BasePlot.plot()</span></code>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/923">#923</a>)</p></li>
+<li><p>Non-primitive objective values (NumPy arrays, etc.) can now be serialized
+into the parquet result file using <code class="docutils literal notranslate"><span class="pre">safetensors</span></code> and safe pickler.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/923">#923</a>, <a class="reference external" href="https://github.com/benchopt/benchopt/pull/934">#934</a>)</p></li>
+<li><p>New metadata plot options.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/920">#920</a>, <a class="reference external" href="https://github.com/benchopt/benchopt/pull/928">#928</a> &amp; <a class="reference external" href="https://github.com/benchopt/benchopt/pull/932">#932</a>)</p></li>
+<li><p>Repetitions are now parallelised by default when submitting runs with a parallel backend.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> and <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/860">#860</a>)</p></li>
+<li><p>Make <cite>get_one_result</cite> optional, to make it easier to have a first working
+benchmark without having to implement it.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/933">#933</a>)</p></li>
+</ul>
+</section>
+<section id="id8">
+<h3>DOC<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Improve documentation on extenging a benchmark and on using benchopt
+with various programming languages. see <a class="reference internal" href="user_guide/solver_languages.html#solver-languages"><span class="std std-ref">Using different programming languages with benchopt</span></a>
+and <a class="reference internal" href="benchmark_workflow/write_benchmark.html#write-benchmark"><span class="std std-ref">Write a benchmark</span></a> for more details.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/905">#905</a>, <a class="reference external" href="https://github.com/benchopt/benchopt/pull/933">#933</a>)</p></li>
+<li><p>Add a gallery of examples for <code class="docutils literal notranslate"><span class="pre">benchopt</span></code>, with easy to explore
+benchmark definition. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/905">#905</a>)</p></li>
+<li><p>Make it possible to download the benchmark examples as a zip file from
+the example gallery. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/927">#927</a>)</p></li>
+</ul>
+</section>
+<section id="id9">
+<h3>FIX<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Fix quantile display with suboptimality and relative plots.
+Also fix median computation for objective curve, to ensure the same
+number of points for all solvers even when one stops earlier.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/904">#904</a>)</p></li>
+<li><p>Fix boxplot displays when encountering NaN values, and improved the matplotlib
+backend to display the boxplots. By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/921">#921</a> &amp; <a class="reference external" href="https://github.com/benchopt/benchopt/pull/913">#913</a>)</p></li>
+<li><p>When passing un-supported extension to <code class="docutils literal notranslate"><span class="pre">--output</span></code>, benchopt now fallback
+to parquet and raise a warning instead of an error. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/926">#926</a>)</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">save_last_result</span></code> behavior when using cache results.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/931">#931</a>)</p></li>
+</ul>
+</section>
+</section>
+<section id="version-1-9-15-03-2026">
+<span id="changes-1-9"></span><h2>Version 1.9 - 15/03/2026<a class="headerlink" href="#version-1-9-15-03-2026" title="Link to this heading">#</a></h2>
+<section id="id10">
+<h3>CLI<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">merge</span></code> to merge results from multiple benchopt runs.
+See <a class="reference internal" href="benchmark_workflow/manage_benchmark_results.html#merge-results"><span class="std std-ref">Merge results from multiple runs</span></a> for more details.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/892">#892</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">--hub</span></code> option to <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">publish</span></code> to allow publishing results
+to <a class="reference external" href="https://huggingface.co/">Hugging Face</a> in addition to GitHub.
+Results are merged with any existing ones in the HF dataset repo.
+See <a class="reference internal" href="benchmark_workflow/manage_benchmark_results.html#publish-benchmark"><span class="std std-ref">Publish benchmark results</span></a> for more details.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a></p></li>
+<li><p>Remove deprecated <code class="docutils literal notranslate"><span class="pre">--slurm</span></code> option in <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">run</span></code>. SLURM runs should
+now be setup with the parallel backend system. See <a class="reference internal" href="user_guide/distributed_run.html#parallel-run"><span class="std std-ref">Distributed run with Benchopt</span></a> for
+more details.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/902">#902</a>, <a class="reference external" href="https://github.com/benchopt/benchopt/pull/673">#673</a>)</p></li>
+</ul>
+</section>
+<section id="id11">
+<h3>API<a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">python_version</span></code> attribute to <a class="reference internal" href="user_guide/generated/benchopt.BaseObjective.html#benchopt.BaseObjective" title="benchopt.BaseObjective"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseObjective</span></code></a> to specify the
+Python version to use when creating a dedicated conda environment with
+<code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">install</span> <span class="pre">--env-name</span></code>. Both an exact minor version (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;3.11&quot;</span></code>)
+and a PEP-440 specifier (e.g. <code class="docutils literal notranslate"><span class="pre">&quot;&gt;=3.11&quot;</span></code>) are accepted.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> and <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/885">#885</a>)</p></li>
+<li><p>Allow to specify <code class="docutils literal notranslate"><span class="pre">test_config</span></code> in all classes, and <code class="docutils literal notranslate"><span class="pre">Objective.test_dataset</span></code>
+to tweak the behavior of <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">test</span></code>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/889">#889</a>)</p></li>
+</ul>
+</section>
+<section id="id12">
+<h3>DOC<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Improve documentation on how to get started with benchopt.
+See <a class="reference internal" href="get_started.html#get-started"><span class="std std-ref">Get started</span></a>. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/899">#899</a>)</p></li>
+</ul>
+</section>
+<section id="id13">
+<h3>FIX<a class="headerlink" href="#id13" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Fix failure in <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">test</span></code> when using <code class="docutils literal notranslate"><span class="pre">get_seed</span></code> in a class.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/889">#889</a>)</p></li>
+<li><p>Fix conda env creation and <code class="docutils literal notranslate"><span class="pre">--recreate</span></code> option, to include minimal reqs.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/891">#891</a>)</p></li>
+<li><p>Fix display in boxplot to show variance correctly.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/898">#898</a>)</p></li>
+<li><p>Fix display for <cite>n_repetitions=None</cite> correctly render.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/901">#901</a>)</p></li>
+</ul>
+</section>
+</section>
+<section id="version-1-8-1-16-02-2026">
+<span id="changes-1-8-1"></span><h2>Version 1.8.1 - 16/02/2026<a class="headerlink" href="#version-1-8-1-16-02-2026" title="Link to this heading">#</a></h2>
+<section id="id14">
+<h3>API<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">minimize</span></code> param to the stopping criterions to specify if the criterion
+should be minimized or maximized.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/878">#878</a>)</p></li>
+<li><p>Add API to control randomness in benchmarks via <code class="docutils literal notranslate"><span class="pre">get_seed</span></code> method in
+base classes. See <a class="reference internal" href="user_guide/controlling_randomness.html#controlling-randomness"><span class="std std-ref">Reproducibility helpers: seeding and run artifacts</span></a> for more details.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> and <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/837">#837</a>)</p></li>
+</ul>
+</section>
+<section id="id15">
+<h3>FIX<a class="headerlink" href="#id15" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">minimize</span></code> option for the default bar-chart, to allow visualising solvers
+which are minimizing or maximizing the objective.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/881">#881</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">install</span></code> now uses the <code class="docutils literal notranslate"><span class="pre">conda-forge</span></code> channel by default
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/879">#879</a>)</p></li>
+</ul>
+</section>
+</section>
+<section id="version-1-8-19-01-2026">
+<span id="changes-1-8"></span><h2>Version 1.8 - 19/01/2026<a class="headerlink" href="#version-1-8-19-01-2026" title="Link to this heading">#</a></h2>
+<section id="id16">
+<h3>CLI<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Allow skipping any tests in <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">test</span></code> with configuration in
+<code class="docutils literal notranslate"><span class="pre">test_conf.py</span></code>, by defining a function <code class="docutils literal notranslate"><span class="pre">check_TEST_NAME</span></code>, which
+is called before the test with the same arguments.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/801">#801</a>)</p></li>
+<li><p>Add a parallel backend system for <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">run</span></code> to setup distributed
+run with <code class="docutils literal notranslate"><span class="pre">dask</span></code> and <code class="docutils literal notranslate"><span class="pre">submitit</span></code>. See <a class="reference internal" href="user_guide/distributed_run.html#parallel-run"><span class="std std-ref">Distributed run with Benchopt</span></a> for details.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/673">#673</a>).</p></li>
+<li><p>Deprecate the <code class="docutils literal notranslate"><span class="pre">--slurm</span></code> parameter which will be removed in benchopt 1.9.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/673">#673</a>).</p></li>
+<li><p>Improved output formatting for benchmark <code class="docutils literal notranslate"><span class="pre">run/install/test</span></code>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/847">#847</a>).</p></li>
+</ul>
+</section>
+<section id="id17">
+<h3>API<a class="headerlink" href="#id17" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Allow to set the default <code class="docutils literal notranslate"><span class="pre">sampling_strategy</span></code> and <code class="docutils literal notranslate"><span class="pre">stopping_criterion</span></code>
+globally for a benchmark in the <code class="docutils literal notranslate"><span class="pre">Objective</span></code>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/874">#874</a>)</p></li>
+<li><p>Add the possibility of creating custom plots for each benchmark.
+See <a class="reference internal" href="user_guide/add_custom_plot.html#add-custom-plot"><span class="std std-ref">Add a custom plot to a benchmark</span></a> for the documentation.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/842">#842</a>)</p></li>
+<li><p>Implement <code class="docutils literal notranslate"><span class="pre">bar_chart</span></code> and <code class="docutils literal notranslate"><span class="pre">boxplot</span></code> using the new plotting backend.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/852">#852</a>)</p></li>
+<li><p>Add possibility to output a table in the HTML interface, with the new
+plot type <code class="docutils literal notranslate"><span class="pre">table</span></code> using the new plotting backend.
+By <a class="reference external" href="https://www.linkedin.com/in/hippolyte-verninas">Hippolyte Verninas</a> and <a class="reference external" href="https://github.com/Melvin-klein">Melvine Nargeot</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/866">#866</a>)</p></li>
+<li><p>Allow to override SLURM config on a per run basis with <code class="docutils literal notranslate"><span class="pre">Solver.parameters</span></code>
+See <a class="reference internal" href="user_guide/distributed_run.html#slurm-override"><span class="std std-ref">Overriding the SLURM parameters for one solver or one run</span></a>. By <a class="reference external" href="https://www.linkedin.com/in/geraud-ilinca">Geraud Ilinca</a> and <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/848">#848</a>)</p></li>
+<li><p>Add filename metadata in the result parquet files for
+objective, solver, and dataset. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/873">#873</a>)</p></li>
+</ul>
+</section>
+<section id="id18">
+<h3>DOC<a class="headerlink" href="#id18" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Improve documentation on how to run a ML benchmark.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/874">#874</a>)</p></li>
+<li><p>Allow to run benchmarks as examples in the documentation.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/841">#841</a>)</p></li>
+</ul>
+</section>
+<section id="id19">
+<h3>FIX<a class="headerlink" href="#id19" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Improve tests for ML benchmarks, by avoiding constraints linked
+to evaluating iterative solvers.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/874">#874</a>)</p></li>
+<li><p>Improve AST parsing when missing attributes in the class.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/846">#846</a>)</p></li>
+<li><p>Fix check_patterns when a class is not installed and represented with a
+FailedImport class. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/844">#844</a>)</p></li>
+<li><p>Fix running <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">test</span></code> when <code class="docutils literal notranslate"><span class="pre">pytest</span></code> is not installed
+in the conda env. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/838">#838</a>)</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">--download</span></code> option in <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">install</span></code> when using multiple datasets.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/821">#821</a>)</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">-n-repetitions</span></code> option required for <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">run</span></code> in conda env.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/831">#831</a>)</p></li>
+</ul>
+</section>
+</section>
+<section id="version-1-7-18-09-2025">
+<span id="changes-1-7"></span><h2>Version 1.7 - 18/09/2025<a class="headerlink" href="#version-1-7-18-09-2025" title="Link to this heading">#</a></h2>
+<section id="major-change">
+<h3>Major change<a class="headerlink" href="#major-change" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Benchopt is now supported on Windows!! \o/
+By <a class="reference external" href="https://wassimmazouz.github.io/">Wassim Mazouz</a>, <a class="reference external" href="https://mathurinm.github.io">Mathurin Massias</a> and <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/717">#717</a>)</p></li>
+<li><p>Imports in the benchmark are now done without the <code class="docutils literal notranslate"><span class="pre">safe_import_context</span></code>,
+while keeping the possibility to list solvers and datasets even when a
+package is not installed. The helper should only be used when a class
+attribute that should be accessed without install (<code class="docutils literal notranslate"><span class="pre">name</span></code>, <code class="docutils literal notranslate"><span class="pre">requirements</span></code>)
+is computed dynamically.
+By <a class="reference external" href="https://mathurinm.github.io">Mathurin Massias</a>  and <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/788">#788</a>)</p></li>
+</ul>
+</section>
+<section id="id20">
+<h3>CLI<a class="headerlink" href="#id20" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">--no-cache</span></code> option to <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">run</span></code>, to disable caching.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/800">#800</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">--gpu</span></code> flag to <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">install</span></code>, to handle different requirements
+for GPU and CPU. By <a class="reference external" href="https://mathurinm.github.io">Mathurin Massias</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/793">#793</a>)</p></li>
+<li><p>Make it possible to run <code class="docutils literal notranslate"><span class="pre">benchopt</span></code> as <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">benchopt</span></code>, to ease
+running in various environment and debugging. By <a class="reference external" href="https://remi.flamary.com/">Rémi Flamary</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/685">#685</a>)</p></li>
+</ul>
+</section>
+<section id="id21">
+<h3>API<a class="headerlink" href="#id21" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">slurm_params</span></code> attribute to <code class="docutils literal notranslate"><span class="pre">Solver</span></code> to allow overriding the
+default SLURM config. By <a class="reference external" href="https://www.linkedin.com/in/plbarbarant/">Pierre-Louis Barbarant</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/805">#805</a>)</p></li>
+<li><p>Support <code class="docutils literal notranslate"><span class="pre">requirements</span></code> being a dictionary with keys <code class="docutils literal notranslate"><span class="pre">&quot;gpu&quot;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">&quot;cpu&quot;</span></code>, for classes whose install differ on GPU and CPU.
+By <a class="reference external" href="https://mathurinm.github.io">Mathurin Massias</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/793">#793</a>)</p></li>
+<li><p>Change channel specification in requirements, replacing the split format
+with <code class="docutils literal notranslate"><span class="pre">::</span></code> instead of <code class="docutils literal notranslate"><span class="pre">:</span></code>. This allow specifying URL channels.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/758">#758</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">Objective</span></code>, <code class="docutils literal notranslate"><span class="pre">Solver</span></code> and <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> parameters as columns in the
+result DataFrame. The parameters’ names are respectively prefixed with
+<code class="docutils literal notranslate"><span class="pre">p_obj_|p_solver_|p_dataset_</span></code> to avoid collapse between the different
+components. By <a class="reference external" href="https://github.com/Melvin-klein">Melvine Nargeot</a>  and <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/703">#703</a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Objective</span></code> can now return multiple evaluation at once, to store
+non-aggregated metrics. See <a class="reference internal" href="user_guide/advanced.html#multiple-evaluation"><span class="std std-ref">Producing multiple evaluations at once</span></a>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/778">#778</a>).</p></li>
+</ul>
+</section>
+<section id="id22">
+<h3>FIX<a class="headerlink" href="#id22" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Display for boxplot in the <code class="docutils literal notranslate"><span class="pre">result.js</span></code> was broken.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/757">#757</a>)</p></li>
+<li><p>Default value for <code class="docutils literal notranslate"><span class="pre">data_home</span></code> was incorrect.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/758">#758</a>)</p></li>
+<li><p>Fix the <code class="docutils literal notranslate"><span class="pre">skip</span></code> API for objectives that was leading to a display error.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/763">#763</a>)</p></li>
+<li><p>Fix the <code class="docutils literal notranslate"><span class="pre">info</span></code> command. By <a class="reference external" href="https://github.com/paquiteau">Pierre-Antoine Comby</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/768">#768</a>)</p></li>
+<li><p>Fix ignored <code class="docutils literal notranslate"><span class="pre">--minimal</span></code> option in <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">install</span></code>.
+By <a class="reference external" href="https://www.linkedin.com/in/lionel-kusch-0439b310a/">Lionel Kusch</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/786">#786</a>)</p></li>
+<li><p>Fix cache miss when order of the solver changes.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/806">#806</a>)</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">get_data_path</span></code> not working with parallel runs.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/815">#815</a>)</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">UnboundedLocalError</span></code> when RuntimeError on <code class="docutils literal notranslate"><span class="pre">warm_up</span></code>.
+By <a class="reference external" href="https://jolars.co">Johan Larsson</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/809">#809</a>)</p></li>
+<li><p>Fix error when solver finishes before callback.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/817">#817</a>)</p></li>
+</ul>
+</section>
+</section>
+<section id="version-1-6-15-07-2024">
+<span id="changes-1-6"></span><h2>Version 1.6 - 15/07/2024<a class="headerlink" href="#version-1-6-15-07-2024" title="Link to this heading">#</a></h2>
+<section id="id23">
+<h3>API<a class="headerlink" href="#id23" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Add a <code class="docutils literal notranslate"><span class="pre">save_final_results</span></code> method to Objective. If implemented it is run
+after the last solver iteration, to get desired outputs to be saved to file
+system. By <a class="reference external" href="https://github.com/paquiteau">Pierre-Antoine Comby</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/722">#722</a>)</p></li>
+<li><p>Add native way to do cross-validation in a benchmark with
+<code class="docutils literal notranslate"><span class="pre">Objective.cv</span></code> attribute that change split for each repetition.
+By <a class="reference external" href="https://github.com/chris-mrn">Christopher Marouani</a> and <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/623">#623</a>).</p></li>
+<li><p>Run-config files now support having parameters as nested dict, with
+potentially non-trivial structures (like dictionaries).
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/706">#706</a>).</p></li>
+<li><p>Raise error when an invalid install_cmd is provided.
+By <a class="reference external" href="https://github.com/Jad-yehya">Jad Yehya</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/714">#714</a>).</p></li>
+<li><p>Add boxplot option to plot the benchmark results.
+By <a class="reference external" href="https://github.com/Melvin-klein">Melvine Nargeot</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/714">#714</a>).</p></li>
+</ul>
+</section>
+<section id="id24">
+<h3>CLI<a class="headerlink" href="#id24" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">--collect</span></code> option to allow gathering results which are already
+in cache in a single parquet file. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/710">#710</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">--download</span></code> option in <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">install</span></code> to allow downloading
+the data when installing the benchmark. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/718">#718</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">--no-timeout</span></code> option in <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">run</span></code> to allow solvers to bypass
+timeout. By <a class="reference external" href="https://github.com/ceelestin">Célestin Eve</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/725">#725</a>)</p></li>
+<li><p>Remove support for deprecated <code class="docutils literal notranslate"><span class="pre">.ini</span></code> config files. All config files should
+now use the <code class="docutils literal notranslate"><span class="pre">yaml</span></code> format. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/699">#699</a>)</p></li>
+</ul>
+</section>
+<section id="id25">
+<h3>FIX<a class="headerlink" href="#id25" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Disable caching of diverged/errored runs. By <a class="reference external" href="https://www.linkedin.com/in/julie-alberge">Julie Alberge</a> and
+<a class="reference external" href="https://www.linkedin.com/in/virginie-loison/">Virginie Loison</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/735">#735</a>)</p></li>
+<li><p>Fix pickling of dynamic modules to allow for nested parallelism in
+distributed runs. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/713">#713</a>)</p></li>
+</ul>
+</section>
+<section id="id26">
+<h3>DOC<a class="headerlink" href="#id26" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Add documentation for the <code class="docutils literal notranslate"><span class="pre">run_once</span></code> sampling strategy.
+By <a class="reference external" href="https://matdag.github.io">Mathieu Dagréou</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/700">#700</a>).</p></li>
+</ul>
+</section>
+</section>
+<section id="version-1-5-1-22-09-2023">
+<span id="changes-1-5-1"></span><h2>Version 1.5.1 - 22/09/2023<a class="headerlink" href="#version-1-5-1-22-09-2023" title="Link to this heading">#</a></h2>
+<p>Bugfix release.</p>
+<section id="id27">
+<h3>FIX<a class="headerlink" href="#id27" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Fix benchopt dependency specification to install benchopt in child env
+with extra <code class="docutils literal notranslate"><span class="pre">[test]</span></code>. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/662">#662</a>).</p></li>
+</ul>
+</section>
+</section>
+<section id="version-1-5-18-09-2023">
+<span id="changes-1-5"></span><h2>Version 1.5 - 18/09/2023<a class="headerlink" href="#version-1-5-18-09-2023" title="Link to this heading">#</a></h2>
+<section id="id28">
+<h3>API<a class="headerlink" href="#id28" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Add a <code class="docutils literal notranslate"><span class="pre">Objective.url</span></code> attribute to specify the original repo of the
+benchmark. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/621">#621</a>).</p></li>
+<li><p>Deprecate passing in arguments to callback of when <code class="docutils literal notranslate"><span class="pre">sampling_strategy='callback'</span></code>.
+Now on, the results from the <code class="docutils literal notranslate"><span class="pre">Solver</span></code> are collected using <code class="docutils literal notranslate"><span class="pre">get_result</span></code>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/631">#631</a>).</p></li>
+<li><p>Deprecate <code class="docutils literal notranslate"><span class="pre">Objective.get_one_solution</span></code> in favor of <code class="docutils literal notranslate"><span class="pre">Objective.get_one_result</span></code>
+for consistency with <code class="docutils literal notranslate"><span class="pre">Objective.evaluate_result</span></code>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/631">#631</a>).</p></li>
+<li><p>Deprecate <code class="docutils literal notranslate"><span class="pre">Objective.compute</span></code> in favor of <code class="docutils literal notranslate"><span class="pre">Objective.evaluate_result</span></code>, for
+consistency with <code class="docutils literal notranslate"><span class="pre">Solver.get_result</span></code>. Like <code class="docutils literal notranslate"><span class="pre">Dataset.get_data</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Solver.get_result</span></code> must now return a dictionary, which is unpacked as
+arguments to <code class="docutils literal notranslate"><span class="pre">Objective.evaluate_result</span></code>.
+By <a class="reference external" href="https://mathurinm.github.io">Mathurin Massias</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/576">#576</a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Solver.support_sparse</span></code> attribute is deprecated in favor of the use of
+<code class="docutils literal notranslate"><span class="pre">Solver.skip</span></code>, by <a class="reference external" href="https://mathurinm.github.io">Mathurin Massias</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/614">#614</a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stopping_strategy</span></code> attribute is replaced by <code class="docutils literal notranslate"><span class="pre">sampling_strategy</span></code> to clarify
+the concept, by <a class="reference external" href="https://mathurinm.github.io">Mathurin Massias</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/585">#585</a>).</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">Solver.warm_up</span></code> function for explicit warmup instructions, such as
+empty run for jitting. This function is called only once per solver.
+By <a class="reference external" href="https://github.com/pierreablin">Pierre Ablin</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/602">#602</a>).</p></li>
+</ul>
+</section>
+<section id="id29">
+<h3>PLOT<a class="headerlink" href="#id29" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Add the possibility to save views of the plot in the HTML. These views can be
+created in the HTML interface and saved in config files, linked to output
+parquet files, by <a class="reference external" href="https://github.com/AmelieVernay">Amélie Vernay</a>, <a class="reference external" href="https://github.com/tanglef">Tanguy Lefort</a>, <a class="reference external" href="https://github.com/Melvin-klein">Melvine Nargeot</a>
+and <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/552">#552</a>).</p></li>
+</ul>
+</section>
+<section id="id30">
+<h3>DOC<a class="headerlink" href="#id30" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Reformatting and enriching the documentation for easy onboarding.
+By <a class="reference external" href="https://github.com/Badr-MOUFAD">Badr Moufad</a> and <a class="reference external" href="https://mathurinm.github.io">Mathurin Massias</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/619">#619</a>, <a class="reference external" href="https://github.com/benchopt/benchopt/pull/629">#629</a>).</p></li>
+<li><p>Tutorial on adding a new solver to a benchmark.
+By <a class="reference external" href="https://github.com/Badr-MOUFAD">Badr MOUFAD</a> and <a class="reference external" href="https://mathurinm.github.io">Mathurin Massias</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/635">#635</a>).</p></li>
+</ul>
+</section>
+<section id="internals">
+<h3>Internals<a class="headerlink" href="#internals" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Add helper to store and retrieve metadata in parquet files. This will
+allow storing per-run plotting information.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/637">#637</a>).</p></li>
+</ul>
+</section>
+</section>
+<section id="version-1-4-03-07-2023">
+<span id="changes-1-4"></span><h2>Version 1.4 - 03/07/2023<a class="headerlink" href="#version-1-4-03-07-2023" title="Link to this heading">#</a></h2>
+<section id="id31">
+<h3>CLI<a class="headerlink" href="#id31" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Add support for minute and hour unit suffix in timeout limit through the syntax
+<code class="docutils literal notranslate"><span class="pre">--timeout</span> <span class="pre">10m</span></code> or <code class="docutils literal notranslate"><span class="pre">--timeout</span> <span class="pre">1h</span></code>.
+By <a class="reference external" href="https://mathurinm.github.io">Mathurin Massias</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/535">#535</a>).</p></li>
+<li><p>Remove deprecated <code class="docutils literal notranslate"><span class="pre">-o/--objective-filter</span></code> option in <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">run</span></code>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/569">#569</a>)</p></li>
+<li><p>Deprecate <code class="docutils literal notranslate"><span class="pre">.ini</span></code> config file and use <code class="docutils literal notranslate"><span class="pre">.yml</span></code> files instead. A conversion
+should be performed automatically.
+By <a class="reference external" href="https://github.com/tanglef">Tanguy Lefort</a>, <a class="reference external" href="https://github.com/AmelieVernay">Amélie Vernay</a> and <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/552">#552</a>).</p></li>
+</ul>
+</section>
+<section id="id32">
+<h3>API<a class="headerlink" href="#id32" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>The <code class="docutils literal notranslate"><span class="pre">get_next</span></code> method of <a class="reference internal" href="user_guide/generated/benchopt.BaseSolver.html#benchopt.BaseSolver" title="benchopt.BaseSolver"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseSolver</span></code></a> is no longer static.
+By <a class="reference external" href="https://github.com/Badr-MOUFAD">Badr Moufad</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/566">#566</a>)</p></li>
+<li><p>Add <code class="xref py py-class docutils literal notranslate"><span class="pre">SingleRunCriterion</span></code> to run a solver
+only once. This can be used for benchmarking methods where we are interested
+in objective value at convergence. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/511">#511</a>)</p></li>
+<li><p>Add <a class="reference internal" href="user_guide/generated/benchopt.BaseSolver.html#benchopt.BaseSolver.run_once" title="benchopt.BaseSolver.run_once"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_once()</span></code></a> helper to easily warmup solvers
+with callback. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/511">#511</a>)</p></li>
+<li><p>Add <a class="reference internal" href="user_guide/generated/benchopt.BaseSolver.html#benchopt.BaseSolver.pre_run_hook" title="benchopt.BaseSolver.pre_run_hook"><code class="xref py py-func docutils literal notranslate"><span class="pre">pre_run_hook()</span></code></a> hook to ignore cost that cannot
+be cached globally for a solver. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/525">#525</a>)</p></li>
+<li><p>Remove deprecated <code class="docutils literal notranslate"><span class="pre">Objective.to_dict</span></code>, <code class="docutils literal notranslate"><span class="pre">safe_import_context.import_from</span></code>.
+Force implementation of <code class="xref py py-meth docutils literal notranslate"><span class="pre">get_one_solution()</span></code>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/569">#569</a>)</p></li>
+</ul>
+</section>
+<section id="id33">
+<h3>PLOT<a class="headerlink" href="#id33" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Add a tooltip beside to show description of objective. Description is provided as docstring of
+the <a class="reference internal" href="user_guide/generated/benchopt.BaseObjective.html#benchopt.BaseObjective" title="benchopt.BaseObjective"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseObjective</span></code></a> class. By <a class="reference external" href="https://github.com/Badr-MOUFAD">Badr Moufad</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/556">#556</a>)</p></li>
+<li><p>Show solver description when hovering over solvers. Description is provided as docstring of
+the <a class="reference internal" href="user_guide/generated/benchopt.BaseSolver.html#benchopt.BaseSolver" title="benchopt.BaseSolver"><code class="xref py py-class docutils literal notranslate"><span class="pre">BaseSolver</span></code></a> class. By <a class="reference external" href="https://github.com/Badr-MOUFAD">Badr Moufad</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/543">#543</a>)</p></li>
+<li><p>Enable visualizing the objective as function of <code class="docutils literal notranslate"><span class="pre">stopping_criterion</span></code>: time,
+iteration, or tolerance. By <a class="reference external" href="https://github.com/Badr-MOUFAD">Badr Moufad</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/479">#479</a>)</p></li>
+<li><p>Add button to share and set specific views on the plot. For now, the view needs
+to be defined manually in the benchmark config file but an export button will
+be added in follow up PRs.
+By <a class="reference external" href="https://github.com/tanglef">Tanguy Lefort</a>, <a class="reference external" href="https://github.com/AmelieVernay">Amélie Vernay</a> and <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/552">#552</a>).</p></li>
+</ul>
+</section>
+<section id="id34">
+<h3>FIX<a class="headerlink" href="#id34" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Do not fail and raise a warning when <code class="docutils literal notranslate"><span class="pre">safe_import_context</span></code> is not named
+<code class="docutils literal notranslate"><span class="pre">import_ctx</span></code>. By <a class="reference external" href="https://mathurinm.github.io">Mathurin Massias</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/524">#524</a>)</p></li>
+</ul>
+</section>
+</section>
+<section id="version-1-3-1-01-12-2022">
+<span id="changes-1-3-1"></span><h2>Version 1.3.1 - 01/12/2022<a class="headerlink" href="#version-1-3-1-01-12-2022" title="Link to this heading">#</a></h2>
+<p>Bug fix release</p>
+<section id="id35">
+<h3>FIX<a class="headerlink" href="#id35" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Typo in README and doc</p></li>
+<li><p>Barchart solver color to be the same as the other plots.</p></li>
+<li><p>Warning for deprecation not using the right class</p></li>
+<li><p>Plot quantile incorrect display</p></li>
+</ul>
+</section>
+</section>
+<section id="version-1-3-21-11-2022">
+<span id="changes-1-3"></span><h2>Version 1.3 - 21/11/2022<a class="headerlink" href="#version-1-3-21-11-2022" title="Link to this heading">#</a></h2>
+<section id="id36">
+<h3>CLI<a class="headerlink" href="#id36" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Add support for custom parameters in CLI for objectives, datasets, and
+solvers, through the syntax <code class="docutils literal notranslate"><span class="pre">-s</span> <span class="pre">solver_name[parameter=value]</span></code>. See the
+<a class="reference internal" href="user_guide/CLI_ref.html#cli-ref"><span class="std std-ref">CLI documentation</span></a> for more details on the syntax.
+By <a class="reference external" href="https://tomdlt.github.io">Tom Dupré la Tour</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/362">#362</a>).</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">--slurm</span></code> option in <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">run</span></code> to allow running the benchmark on
+a SLURM cluster. See the <a class="reference internal" href="user_guide/distributed_run.html#slurm-backend"><span class="std std-ref">Running on SLURM with the submitit backend</span></a> for more details on the config.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/407">#407</a>)</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">archive</span></code> to create a <code class="docutils literal notranslate"><span class="pre">tar.gz</span></code> archive with the benchmark’s
+files for sharing with others or as supplementary materials for papers.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/408">#408</a>).</p></li>
+<li><p>Now the result data are saved in the Parquet format. The use of CSV files is deprecated.
+By <a class="reference external" href="https://github.com/Melvin-klein">Melvine Nargeot</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/433">#433</a>).</p></li>
+<li><p>Change the default number of repetitions to <code class="docutils literal notranslate"><span class="pre">1</span></code>.
+By <a class="reference external" href="https://github.com/bmalezieux">Benoît Malézieux</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/457">#457</a>).</p></li>
+</ul>
+</section>
+<section id="id37">
+<h3>API<a class="headerlink" href="#id37" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Allow changing tracked metric in <code class="docutils literal notranslate"><span class="pre">StoppingCriterion</span></code>.
+By <a class="reference external" href="https://github.com/AmelieVernay">Amélie Vernay</a> and <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/461">#461</a>).</p></li>
+<li><p>Add latest git tag via <code class="docutils literal notranslate"><span class="pre">benchmark-git-tag</span></code> key in <code class="xref py py-func docutils literal notranslate"><span class="pre">benchopt.utils.sys_info.get_sys_info()</span></code>.
+By <a class="reference external" href="https://mathurinm.github.io">Mathurin Massias</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/421">#421</a>).</p></li>
+<li><p>Deprecate <code class="docutils literal notranslate"><span class="pre">Objective.to_dict</span></code> in favor of <a class="reference internal" href="user_guide/generated/benchopt.BaseObjective.html#benchopt.BaseObjective.get_objective" title="benchopt.BaseObjective.get_objective"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_objective()</span></code></a>.
+By <a class="reference external" href="https://mathurinm.github.io">Mathurin Massias</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/489">#489</a>).</p></li>
+<li><p>Deprecate <code class="docutils literal notranslate"><span class="pre">import_from</span></code> in favor of a <code class="docutils literal notranslate"><span class="pre">benchmark_utils</span></code> module dynamically installed
+when running a benchmark. By <a class="reference external" href="https://mathurinm.github.io">Mathurin Massias</a> and <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/472">#472</a>).</p></li>
+<li><p>Allow specifying channels for conda requirements with syntax <code class="docutils literal notranslate"><span class="pre">chan:deps</span></code>.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/483">#483</a>).</p></li>
+<li><p>Allow for template <code class="docutils literal notranslate"><span class="pre">Solver</span></code> and <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> in <code class="docutils literal notranslate"><span class="pre">datasets</span></code>/ <code class="docutils literal notranslate"><span class="pre">solvers</span></code> directory.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/473">#473</a>).</p></li>
+</ul>
+</section>
+</section>
+<section id="version-1-2-06-05-2022">
+<span id="changes-1-2"></span><h2>Version 1.2 - 06/05/2022<a class="headerlink" href="#version-1-2-06-05-2022" title="Link to this heading">#</a></h2>
+<section id="changelog">
+<h3>Changelog<a class="headerlink" href="#changelog" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>New <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">info</span></code> command to display information about solvers and datasets
+of a benchmark, by <a class="reference external" href="https://gdurif.perso.math.cnrs.fr/">Ghislain Durif</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/140">#140</a>).</p></li>
+<li><p>New <code class="docutils literal notranslate"><span class="pre">--profile</span></code> option to the <code class="docutils literal notranslate"><span class="pre">run</span></code> command in order to profile
+with the line-profiler package all functions decorated with
+<a class="reference internal" href="user_guide/generated/benchopt.utils.profile.html#benchopt.utils.profile" title="benchopt.utils.profile"><code class="xref py py-func docutils literal notranslate"><span class="pre">benchopt.utils.profile()</span></code></a>, by <a class="reference external" href="http://alexandre.gramfort.net">Alexandre Gramfort</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/186">#186</a>).</p></li>
+<li><p>Replace <code class="docutils literal notranslate"><span class="pre">SufficientDescentCriterion</span></code> by <code class="docutils literal notranslate"><span class="pre">SufficientProgressCriterion</span></code>,
+which measures progress relative to the best attained value instead of
+the previous one, by <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/176">#176</a>)</p></li>
+<li><p>Now all values returned by <code class="docutils literal notranslate"><span class="pre">Objective.compute</span></code> are included in reports,
+by <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> and <a class="reference external" href="http://alexandre.gramfort.net">Alexandre Gramfort</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/200">#200</a>).</p></li>
+<li><p>New <code class="docutils literal notranslate"><span class="pre">--n-jobs,</span> <span class="pre">-j</span></code> option to run the benchmark in parallel with
+<code class="docutils literal notranslate"><span class="pre">joblib</span></code>, by <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/265">#265</a>).</p></li>
+</ul>
+</section>
+<section id="id38">
+<h3>API<a class="headerlink" href="#id38" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>When returning a dictionary, <code class="docutils literal notranslate"><span class="pre">Objective.compute</span></code> should at least include
+<code class="docutils literal notranslate"><span class="pre">value</span></code> key instead of <code class="docutils literal notranslate"><span class="pre">objective_value</span></code>, by <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> and
+<a class="reference external" href="http://alexandre.gramfort.net">Alexandre Gramfort</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/200">#200</a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">stop_strategy</span></code> attribute is replaced by <code class="docutils literal notranslate"><span class="pre">stopping_strategy</span></code> to harmonize
+with <code class="docutils literal notranslate"><span class="pre">stopping_criterion</span></code>, by <a class="reference external" href="https://github.com/bmalezieux">Benoît Malézieux</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/274">#274</a>).</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">import_from</span></code> method in <code class="docutils literal notranslate"><span class="pre">safe_import_context</span></code> to allow importing common
+files and packages without installation from <cite>BENCHMARK_DIR/utils</cite>,
+by <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/286">#286</a>).</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">X_density</span></code> argument to <code class="docutils literal notranslate"><span class="pre">datasets.make_correlated_data</span></code> to simulate
+sparse design matrices, by <a class="reference external" href="https://mathurinm.github.io">Mathurin Massias</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/289">#289</a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Dataset.get_data</span></code> should now return a dictionary and not a tuple. A point for
+testing  should be returned by a dedicated method
+<code class="docutils literal notranslate"><span class="pre">Objective.get_one_solution</span></code>, by <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/345">#345</a>).</p></li>
+</ul>
+</section>
+<section id="id39">
+<h3>CLI<a class="headerlink" href="#id39" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Replace <code class="docutils literal notranslate"><span class="pre">-p</span></code> flag by <code class="docutils literal notranslate"><span class="pre">-o</span></code> for Objective, by <a class="reference external" href="https://mathurinm.github.io">Mathurin Massias</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/281">#281</a>).</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">--config</span></code> option to support passing argument with a <code class="docutils literal notranslate"><span class="pre">yaml</span></code>
+config file, by <a class="reference external" href="https://mathurinm.github.io">Mathurin Massias</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/325">#325</a>).</p></li>
+</ul>
+</section>
+</section>
+<section id="version-1-1-22-04-2021">
+<span id="changes-1-1"></span><h2>Version 1.1 - 22-04-2021<a class="headerlink" href="#version-1-1-22-04-2021" title="Link to this heading">#</a></h2>
+<section id="id40">
+<h3>Changelog<a class="headerlink" href="#id40" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>New plotting functions with different optimality criteria,
+by <a class="reference external" href="https://ngazagna.github.io">Nidham Gazagnadou</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/96">#96</a>).</p></li>
+<li><p>Support Plotly for plotting functions, by <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a>,
+<a class="reference external" href="https://github.com/tanglef">Tanguy Lefort</a> and <a class="reference external" href="http://josephsalmon.eu">Joseph Salmon</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/110">#110</a>, <a class="reference external" href="https://github.com/benchopt/benchopt/pull/111">#111</a>, <a class="reference external" href="https://github.com/benchopt/benchopt/pull/112">#112</a>).</p></li>
+<li><p>Change envrionment variable for config from <code class="docutils literal notranslate"><span class="pre">BENCHO_*</span></code> to <code class="docutils literal notranslate"><span class="pre">BENCHOPT_*</span></code>,
+by <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/128">#128</a>).</p></li>
+<li><p>Add autocompletion support in the <code class="docutils literal notranslate"><span class="pre">benchopt</span></code> command,
+by <a class="reference external" href="http://alexandre.gramfort.net">Alexandre Gramfort</a>, <a class="reference external" href="https://github.com/tanglef">Tanguy Lefort</a> and <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a>
+(<a class="reference external" href="https://github.com/benchopt/benchopt/pull/133">#133</a>, <a class="reference external" href="https://github.com/benchopt/benchopt/pull/135">#135</a>).</p></li>
+<li><p>Move most CI to GitHub action, with auto-release on PyPi,
+by <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/150">#150</a>, <a class="reference external" href="https://github.com/benchopt/benchopt/pull/154">#154</a>).</p></li>
+<li><p>Remove <code class="docutils literal notranslate"><span class="pre">BENCHOPT_ALLOW_INSTALL</span></code> and always install to requested env as
+the user now must request explicitly the install,
+by <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/155">#155</a>).</p></li>
+</ul>
+</section>
+<section id="id41">
+<h3>API<a class="headerlink" href="#id41" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Objective.compute</span></code> can now return a dictionary with multiple outputs to
+monitor several metrics at once, by <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/84">#84</a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Solver.skip</span></code> can now be used to skip objectives that are incompatible
+for the Solver, by <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/113">#113</a>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Solver</span></code> can now use <code class="docutils literal notranslate"><span class="pre">stop_strategy='callback'</span></code> to allow for
+single call curve construction, by <a class="reference external" href="https://github.com/tanglef">Tanguy Lefort</a> and <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a>
+(<a class="reference external" href="https://github.com/benchopt/benchopt/pull/137">#137</a>).</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">StoppingCriterion</span></code> to reliably and flexibly assess a solver convergence (cvg).
+For now, only <code class="docutils literal notranslate"><span class="pre">SufficientDescentCriterion</span></code> is implemented but better
+API to set criterion per benchmark should be implemented in a future release,
+by <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/151">#151</a>)</p></li>
+</ul>
+</section>
+<section id="id42">
+<h3>CLI<a class="headerlink" href="#id42" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">--version</span></code> option for <code class="docutils literal notranslate"><span class="pre">benchopt</span></code>, by <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/83">#83</a>).</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">--pdb</span></code> option for <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">run</span></code> to open debugger on error and help
+benchmark debugging, by <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/86">#86</a>).</p></li>
+<li><p>Change default run to local mode. Can call a run in a dedicated env with
+option <code class="docutils literal notranslate"><span class="pre">--env</span></code> or <code class="docutils literal notranslate"><span class="pre">--env-name</span> <span class="pre">ENV_NAME</span></code> to specify the env,
+by <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/94">#94</a>).</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">publish</span></code> command to push benchmark results to GitHub,
+by <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/110">#110</a>).</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">clean</span></code> command to remove cached files and output files locally,
+by <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/128">#128</a>).</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">config</span></code> command to allow easy configuration of <code class="docutils literal notranslate"><span class="pre">benchopt</span></code>
+using the CLI, by <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/128">#128</a>).</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">install</span></code> command to install benchmark requirements
+(not done in <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">run</span></code> anymore) by <a class="reference external" href="https://gdurif.perso.math.cnrs.fr/">Ghislain Durif</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/135">#135</a>).</p></li>
+<li><p>Add <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">info</span></code> command to print information about a benchmark
+(including solvers, datasets, dependencies, etc.)
+by <a class="reference external" href="https://gdurif.perso.math.cnrs.fr/">Ghislain Durif</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/140">#140</a>).</p></li>
+</ul>
+</section>
+<section id="bug">
+<h3>BUG<a class="headerlink" href="#bug" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Throw a warning when benchopt version in conda env does not match the one of
+calling <code class="docutils literal notranslate"><span class="pre">benchopt</span></code>, by <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/83">#83</a>).</p></li>
+<li><p>Fix Lapack issue with R code, by <a class="reference external" href="https://github.com/tanglef">Tanguy Lefort</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/97">#97</a>).</p></li>
+</ul>
+</section>
+<section id="id43">
+<h3>DOC<a class="headerlink" href="#id43" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Improve how-to narrative documentation, by <a class="reference external" href="http://alexandre.gramfort.net">Alexandre Gramfort</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/93">#93</a>).</p></li>
+<li><p>Add what’s new page, by <a class="reference external" href="http://alexandre.gramfort.net">Alexandre Gramfort</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/114">#114</a>).</p></li>
+<li><p>Add documentation on how to publish results, by <a class="reference external" href="http://alexandre.gramfort.net">Alexandre Gramfort</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/118">#118</a>).</p></li>
+</ul>
+<p>The committer list for this release is the following:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference external" href="http://alexandre.gramfort.net">Alexandre Gramfort</a></p></li>
+<li><p><a class="reference external" href="https://github.com/bmalezieux">Benoît Malézieux</a></p></li>
+<li><p><a class="reference external" href="https://gdurif.perso.math.cnrs.fr/">Ghislain Durif</a></p></li>
+<li><p><a class="reference external" href="http://josephsalmon.eu">Joseph Salmon</a></p></li>
+<li><p><a class="reference external" href="https://mathurinm.github.io">Mathurin Massias</a></p></li>
+<li><p><a class="reference external" href="https://ngazagna.github.io">Nidham Gazagnadou</a></p></li>
+<li><p><a class="reference external" href="https://github.com/tanglef">Tanguy Lefort</a></p></li>
+<li><p><a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a></p></li>
+<li><p><a class="reference external" href="https://tomdlt.github.io">Tom Dupré la Tour</a></p></li>
+</ul>
+</div></blockquote>
+</section>
+</section>
+<section id="version-1-0-2020-09-25">
+<span id="changes-1-0"></span><h2>Version 1.0 - 2020-09-25<a class="headerlink" href="#version-1-0-2020-09-25" title="Link to this heading">#</a></h2>
+<section id="release-highlights">
+<h3>Release highlights<a class="headerlink" href="#release-highlights" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p>Provide a command line interface for benchmarking optimisation algorithm
+implementations:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">run</span></code> to run the benchmarks</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">plot</span></code> to display the results</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">test</span></code> to test that a benchmark folder is correctly structured.</p></li>
+</ul>
+</li>
+</ul>
+<p>The committer list for this release is the following:</p>
+<blockquote>
+<div><ul class="simple">
+<li><p><a class="reference external" href="http://alexandre.gramfort.net">Alexandre Gramfort</a></p></li>
+<li><p><a class="reference external" href="http://josephsalmon.eu">Joseph Salmon</a></p></li>
+<li><p><a class="reference external" href="https://mathurinm.github.io">Mathurin Massias</a></p></li>
+<li><p><a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a></p></li>
+<li><p><a class="reference external" href="https://tomdlt.github.io">Tom Dupré la Tour</a></p></li>
+</ul>
+</div></blockquote>
+</section>
+</section>
+</section>
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="contrib.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">How to contribute</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-11-0-08-12-2026">Version 1.11.0 – 08/12/2026</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#cli">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#doc">DOC</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fix">FIX</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#api">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plot">PLOT</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#tst">TST</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-10-0-21-09-2026">Version 1.10.0 – 21/09/2026</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">PLOT</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">TST</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">FIX</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-9-1-28-05-2026">Version 1.9.1 – 28/05/2026</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">DOC</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">FIX</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-9-15-03-2026">Version 1.9 - 15/03/2026</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">DOC</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">FIX</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-8-1-16-02-2026">Version 1.8.1 - 16/02/2026</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">FIX</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-8-19-01-2026">Version 1.8 - 19/01/2026</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">DOC</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id19">FIX</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-7-18-09-2025">Version 1.7 - 18/09/2025</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#major-change">Major change</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id20">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id21">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id22">FIX</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-6-15-07-2024">Version 1.6 - 15/07/2024</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id23">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id24">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id25">FIX</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id26">DOC</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-5-1-22-09-2023">Version 1.5.1 - 22/09/2023</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id27">FIX</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-5-18-09-2023">Version 1.5 - 18/09/2023</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id28">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id29">PLOT</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id30">DOC</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#internals">Internals</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-4-03-07-2023">Version 1.4 - 03/07/2023</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id31">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id32">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id33">PLOT</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id34">FIX</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-3-1-01-12-2022">Version 1.3.1 - 01/12/2022</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id35">FIX</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-3-21-11-2022">Version 1.3 - 21/11/2022</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id36">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id37">API</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-2-06-05-2022">Version 1.2 - 06/05/2022</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#changelog">Changelog</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id38">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id39">CLI</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-1-22-04-2021">Version 1.1 - 22-04-2021</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id40">Changelog</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id41">API</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id42">CLI</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#bug">BUG</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id43">DOC</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#version-1-0-2020-09-25">Version 1.0 - 2020-09-25</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#release-highlights">Release highlights</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Benchopt contributors
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2020-2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+
+<script>
+fetch("./../versions.json")
+  .then(response => response.json())
+  .then(data => {
+    const select = document.createElement("select");
+    select.id = "version-select";
+    const header_buttons = document.getElementsByClassName("article-header-buttons")[0];
+    header_buttons.insertBefore(select, header_buttons.firstChild);
+    const current = window.location.pathname.split('/')[1];  // e.g. "dev" or "v1.2"
+
+    // Stable and dev first
+    ["stable", "dev"].forEach(name => {
+      const opt = document.createElement("option");
+      opt.value = name;
+      opt.text = name;
+      if (current === name) opt.selected = true;
+      select.appendChild(opt);
+    });
+
+    // Then all versions
+    data.versions.forEach(v => {
+      const opt = document.createElement("option");
+      opt.value = v;
+      opt.text = v;
+      if (current === v) opt.selected = true;
+      select.appendChild(opt);
+    });
+
+    select.onchange = function() {
+      window.location.href = window.location.href.replace(current, select.value);
+    };
+  });
+</script>
+
+
+  <footer class="bd-footer">
+  </footer>
+
+  </body>
+</html>

@@ -45,6 +45,16 @@ the resulting visualization, and the :code:`plot` method outputs the data
 necessary to render it.
 The visualization is rendered using either the ``plotly`` or ``matplotly`` backend.
 
+For ``scatter``, ``bar_chart`` and ``boxplot`` plots, the metadata can also
+contain :code:`style`, the default style of the plot: a dict of the options of
+the ``Customize plot`` panel of the HTML report, as in the :code:`style` of a
+view (see :ref:`plot_configs`), e.g. the axes :code:`scale` ("linear",
+"semilog-x", "semilog-y" or "loglog"). For instance,
+:code:`{"scale": "semilog-y", "markers": False, "font_family": "serif"}`.
+The HTML report uses it on the first visit of the plot, and the style of a
+view is relative to it. The matplotlib backend applies it too, and keeps its
+own look for the options it does not set.
+
 .. code-block:: python
 
     from benchopt import BasePlot
@@ -82,7 +92,10 @@ The :code:`options` dictionary keys define the arguments passed to
 :code:`dataset`, :code:`objective`, :code:`solver` will automatically
 try to match columns in the dataframe. Using :code:`...` as a value
 will populate the options with all unique values from the dataframe
-column :code:`{key}_name` (e.g. :code:`dataset_name`).
+column :code:`{key}_name` (e.g. :code:`dataset_name`). An option value can
+also be a :code:`{"value": ..., "description": ...}` dict, to show a hover
+icon with the :code:`description` HTML next to the selector. :code:`plot`
+and :code:`get_metadata` receive the plain value.
 
 
 Scatter Plot
@@ -93,9 +106,22 @@ each dictionary represents a trace in the plot. Each dictionary must contain:
 
 - :code:`x`: A list of x values.
 - :code:`y`: A list of y values.
-- :code:`label`: The label of the trace
+- :code:`label`: The label of the trace.
+- :code:`description` (optional): HTML shown by a hover icon next to the
+  label in the legend. A trace labeled with a solver, dataset or objective
+  name shows its description and fixed parameters by default. Set it to
+  override this, or to :code:`None` to hide the icon.
 - :code:`color` (optional): The color of the trace.
 - :code:`marker` (optional): The marker style of the trace.
+- :code:`tags` (optional): A list of strings, e.g. :code:`["GPU", "pareto"]`.
+  The ``Groups`` tab of the ``Customize plot`` panel of the HTML report lists
+  groups of traces. A group selects traces from terms, each a tag, a solver
+  name or part of one, or :code:`all`, and shows or hides them, labels them
+  next to their last point or not, and dims them or not. Groups are sorted by
+  priority: a trace follows the first group it is in. A trace labeled
+  with a solver name is also tagged with its base name when several solvers
+  share it. A trace tagged :code:`all`, e.g. a reference line, is never
+  selected, and not in the legend.
 - :code:`y_low`, :code:`y_high` (optional): Lists of values to display uncertainty in the plot.
   They will be used to display shaded area around the plot.
 - :code:`x_low`, :code:`x_high` (optional): Lists of values to display uncertainty in the plot.
@@ -107,10 +133,10 @@ The metadata dictionary returned by :code:`get_metadata` should contain:
 - :code:`title`: The title of the plot.
 - :code:`xlabel`: The label of the x-axis.
 - :code:`ylabel`: The label of the y-axis.
-- :code:`grid` (optional, default=True): Whether to show grid lines in the plot.
-  This only affects the matplotlib backend, not the html page.
-- :code:`scale` (optional, default="loglog"): The scale of the axes in the matplotlib backend,
-  can be either "linear", "semilog-x", "semilog-y" or "loglog".
+- :code:`highlight` (optional): A term or list of terms, see :code:`tags`
+  above, e.g. to point at the best solvers. The matching traces are labelled
+  by default, and the others dimmed. The groups of the ``Customize plot``
+  panel, and views, take precedence.
 
 .. code-block:: python
 
@@ -164,8 +190,6 @@ The metadata dictionary returned by :code:`get_metadata` should contain:
 
 - :code:`title`: The title of the plot.
 - :code:`ylabel`: The label of the y-axis.
-- :code:`grid` (optional, default=True): Whether to show grid lines on the y-axis in the plot.
-  This only affects the matplotlib backend, not the html page.
 
 .. code-block:: python
 
@@ -208,13 +232,6 @@ The metadata dictionary returned by :code:`get_metadata` should contain:
 - :code:`title`: The title of the plot.
 - :code:`xlabel`: The label of the x-axis.
 - :code:`ylabel`: The label of the y-axis.
-- :code:`grid` (optional, default=True): Whether to show grid lines on the y-axis in the plot.
-  This only affects the matplotlib backend, not the html page.
-- :code:`box_width` (optional, default=0.6): The width of the boxes, only affects
-  the matplotlib backend, not the html page.
-- :code:`showfliers` (optional, default=False): Whether to show fliers in the boxplot.
-  Fliers are points that are outside the whiskers of the boxplot, which represent
-  outliers in the data. This only affects the matplotlib backend, not the html page.
 
 .. code-block:: python
 
@@ -261,12 +278,19 @@ The metadata dictionary returned by :code:`get_metadata` should contain:
 
 String cells can carry simple formatting with :code:`**bold**`,
 :code:`*italic*` and :code:`__underlined__` markers. A literal marker is
-escaped with a backslash, as in :code:`r"a \* b"`.
+escaped with a backslash, as in :code:`r"a \* b"`. A cell holding a solver,
+dataset or objective name, with or without markers, gets a hover icon with
+its description. A cell can also be a
+:code:`{"value": ..., "description": ...}` dict, to set its hover HTML
+explicitly, or hide it with :code:`None`.
 
 In the html report, each column header can be clicked to sort on that column,
 and the arrow next to it can be toggled to switch between increasing and
 decreasing order. A search bar allows filtering the rows, and each column can
 be shown or hidden with the checkboxes below the table.
+
+Solver, dataset and objective names are already shortened (see
+:ref:`short_labels`):
 
 .. code-block:: python
 
@@ -349,3 +373,76 @@ of the label, ensuring that the same solver always gets the same color.
         **self.get_style(solver_name)
     }
 
+
+.. _short_labels:
+
+Shortened labels and hover descriptions
+---------------------------------------
+
+Parametrized class names (e.g. ``Solver[alpha=0.1,n_iter=100]``) can be
+verbose. The HTML report automatically shortens them, keeping only the
+parameters that *vary* across the results, and a hover icon next to each entry
+reveals its description: the class docstring and the full parameter list.
+Traces, table cells and option values that are a solver, dataset or objective
+name get it implicitly, unless they set an explicit :code:`description`. If
+names of different kinds share a short label, the description is taken from
+the solver, then the dataset, then the objective.
+
+This happens **before** :code:`plot` and :code:`get_metadata` are called: the
+``solver_name``, ``dataset_name`` and ``objective_name`` columns of the ``df``
+you receive already hold the short labels, so a custom plot that groups on
+those columns gets short labels for free. The full name of each row is kept in
+the ``*_full_name`` columns (``solver_full_name``, ``dataset_full_name``,
+``objective_full_name``), and the ``*_description`` columns
+(``solver_description``, ``dataset_description``, ``obj_description``) hold
+the hover HTML. A trace labeled with a short name gets its hover icon
+automatically:
+
+.. code-block:: python
+
+    def plot(self, df, dataset, objective, **kwargs):
+        traces = []
+        for solver, df_solver in df.groupby('solver_name'):
+            # `solver` is already the short label here.
+            traces.append({
+                "x": ..., "y": ..., "label": solver,
+                **self.get_style(solver),
+            })
+        return traces
+
+With another label, pass the matching ``*_description`` as the trace's
+``description``:
+
+.. code-block:: python
+
+    "label": f"{solver} ({dataset})",
+    "description": df_solver["solver_description"].iloc[0],
+
+The short labels are **display-only** and computed relative to the current
+results. Never write them back into persisted results, and use the
+``*_full_name`` columns as the canonical identity.
+
+Custom HTML result page
+-----------------------
+
+To replace the whole result page, pass a
+`Mako <https://www.makotemplates.org>`_ template to ``benchopt plot``:
+
+.. code-block:: bash
+
+    benchopt plot . --html-template my_page.mako.html
+
+The template is rendered once per result file, with the same variables as the
+default page: ``benchmark``, ``home`` (the URL of the benchmark's index),
+``static`` (benchopt's CSS and JS assets, by file name) and ``result``. The data
+of the page are the benchmark's plots: ``result['json_plots']`` is the JSON of
+the data of every plot, with the short labels described above. It is keyed by
+the plot name, then by the plot name followed by its option values, e.g.
+``plots["my_table"]["my_table_dataset1"]``. To show
+results that no default plot gives, add a custom ``table`` plot computing them.
+As the template is rendered in the benchmark's process, it can import from
+``benchmark_utils``.
+
+The default template, `result.mako.html
+<https://github.com/benchopt/benchopt/blob/main/benchopt/plotting/html/templates/result.mako.html>`_,
+is a good starting point for your own.

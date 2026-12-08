@@ -221,6 +221,19 @@ can be passed directly::
 
 Custom plot classes (see :ref:`add_custom_plot`) are also applied.
 
+By default, all available plot kinds are displayed. The benchmark config file
+(see :ref:`config_benchopt`) can restrict them with ``plots``, or hide some of
+them with ``hidden_plots`` while keeping all the others:
+
+.. code-block:: yaml
+
+    hidden_plots:
+    - boxplot
+    - table
+
+Both settings are ignored when plot kinds are explicitly selected with
+``benchopt plot --kind``.
+
 
 .. _visualize_benchmark:
 
@@ -284,10 +297,10 @@ run. These metrics correspond to the quantities returned by
 Hovering over the question mark shows a tooltip with details about the
 objective — the content of the ``Objective`` docstring.
 
-The **Chart type** dropdown allows applying transformations to the plotted
-metric, such as suboptimality ``metric - min(metric)`` or relative
-suboptimality ``(metric - min(metric)) / (metric[0] - min(metric))``. It
-also allows to show bar charts or boxplots.
+The **Chart type** dropdown allows to show bar charts or boxplots. For the
+``objective_curve``, the **Y_axis** option applies transformations to the
+plotted metric, such as suboptimality ``metric - min(metric)`` or relative
+suboptimality ``(metric - min(metric)) / (metric[0] - min(metric))``.
 
 .. list-table::
    :widths: auto

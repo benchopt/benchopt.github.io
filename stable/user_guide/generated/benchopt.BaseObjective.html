@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>benchopt.BaseObjective &#8212; benchopt 1.10.0 documentation</title>
+    <title>benchopt.BaseObjective &#8212; benchopt 1.11.0 documentation</title>
   
   
   
@@ -37,8 +37,8 @@
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=b70fdc00" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/style.css?v=ae991a55" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -46,17 +46,17 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../../_static/documentation_options.js?v=afe9812d"></script>
+    <script src="../../_static/documentation_options.js?v=5333b4c1"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=30646c52"></script>
     <script src="../../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
-    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/generated/benchopt.BaseObjective';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../../_static/benchopt.js?v=2bf30a8d"></script>
+    <script src="../../_static/benchopt.js?v=5e0a59ab"></script>
     <link rel="icon" href="../../_static/logo_benchopt.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
@@ -64,7 +64,7 @@
     <link rel="prev" title="API references" href="../API_ref.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.0" />
+  <meta name="docsearch:version" content="1.11.0" />
   
     
     <script src="../../_static/searchtools.js"></script>
@@ -193,11 +193,11 @@
       
     
     
-    <img src="../../_static/logo_benchopt.png" class="logo__image only-light" alt="benchopt logo"/>
-    <img src="../../_static/logo_benchopt.png" class="logo__image only-dark pst-js-only" alt="benchopt logo"/>
+    <img src="../../_static/logo_benchopt.svg" class="logo__image only-light" alt="benchopt logo"/>
+    <img src="../../_static/logo_benchopt_dark.svg" class="logo__image only-dark pst-js-only" alt="benchopt logo"/>
   
   
-    <p class="title logo__title">1.10.0</p>
+    <p class="title logo__title">1.11.0</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -266,6 +266,7 @@
 <li class="toctree-l4"><a class="reference internal" href="benchopt.plotting.plot_benchmark.html">benchopt.plotting.plot_benchmark</a></li>
 <li class="toctree-l4"><a class="reference internal" href="benchopt.datasets.simulated.make_correlated_data.html">benchopt.datasets.simulated.make_correlated_data</a></li>
 <li class="toctree-l4"><a class="reference internal" href="benchopt.utils.profile.html">benchopt.utils.profile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="benchopt.helpers.requires_gpu.gpu_available.html">benchopt.helpers.requires_gpu.gpu_available</a></li>
 <li class="toctree-l4"><a class="reference internal" href="benchopt.results.result_processing.merge.html">benchopt.results.result_processing.merge</a></li>
 <li class="toctree-l4"><a class="reference internal" href="benchopt.results.result_processing.describe_results.html">benchopt.results.result_processing.describe_results</a></li>
 </ul>
@@ -438,6 +439,10 @@ dictionaries, these metrics can be computed on different objects.</p></li>
 <p>Optionally, the <cite>Objective</cite> can implement the following methods to change
 its behavior:</p>
 <ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">skip()</span></code>: used to skip some run configs, with incompatible
+parameters or datasets. It is checked once the dataset is chosen, and
+accesses it with <code class="docutils literal notranslate"><span class="pre">self.dataset_</span></code>. It returns the reason to skip,
+displayed in the CLI output, or None to run.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">get_one_result()</span></code>: return one dummy result compatible with
 <code class="docutils literal notranslate"><span class="pre">evaluate_result</span></code>. Used by <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">test</span></code> to validate metric
 computation. If not implemented, <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">run</span></code> works normally but
@@ -509,6 +514,8 @@ of running each separately.</p>
 <dt class="sig sig-object py" id="benchopt.BaseObjective.get_objective">
 <span class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">get_objective</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#benchopt.BaseObjective.get_objective" title="Link to this definition">#</a></dt>
 <dd><p>Return the objective parameters for the solver.</p>
+<p>If the objective has a dataset whose data is not set yet, it is loaded
+and passed to <code class="docutils literal notranslate"><span class="pre">set_data</span></code> first.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
@@ -598,23 +605,18 @@ by calling <code class="docutils literal notranslate"><span class="pre">data</sp
 
 <dl class="py method">
 <dt class="sig sig-object py" id="benchopt.BaseObjective.skip">
-<span class="sig-name descname"><span class="pre">skip</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#benchopt.BaseObjective.skip" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">skip</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#benchopt.BaseObjective.skip" title="Link to this definition">#</a></dt>
 <dd><p>Used to decide if the <code class="docutils literal notranslate"><span class="pre">Objective</span></code> is compatible with the data.</p>
+<p>It is called before launching the runs, so skipping here removes the
+runs of all solvers. The dataset is <code class="docutils literal notranslate"><span class="pre">self.dataset_</span></code>. Checks on its
+parameters (e.g. <code class="docutils literal notranslate"><span class="pre">dataset.n_samples</span></code>) are free. Calling
+<code class="docutils literal notranslate"><span class="pre">dataset.get_data()</span></code> loads the data on the machine running
+<code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">run</span></code>.</p>
 <dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
-<dt><strong>**data: dict</strong></dt><dd><p>Extra parameters of the objective. This dictionary is retrieved
-by calling <code class="docutils literal notranslate"><span class="pre">data</span> <span class="pre">=</span> <span class="pre">Dataset.get_data()</span></code>.</p>
-</dd>
-</dl>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><dl class="simple">
-<dt><strong>skip</strong><span class="classifier">bool</span></dt><dd><p>Whether this objective should be skipped or not for this data
-(accessible in the objective attributes).</p>
-</dd>
-<dt><strong>reason</strong><span class="classifier">str | None</span></dt><dd><p>The reason why it should be skipped for display purposes.
-If skip is False, the reason should be None.</p>
+<dt><strong>reason</strong><span class="classifier">str | None</span></dt><dd><p>The reason to skip this objective for this dataset, displayed in
+the output, or None to run it. Any other value raises an error.</p>
 </dd>
 </dl>
 </dd>

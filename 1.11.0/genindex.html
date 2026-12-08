@@ -1,0 +1,1662 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Index &#8212; benchopt 1.11.0 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=90905a2f556bf617f1a9" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=4418a689" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="_static/style.css?v=ae991a55" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
+
+    <script src="_static/documentation_options.js?v=5333b4c1"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=30646c52"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'genindex';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="_static/benchopt.js?v=5e0a59ab"></script>
+    <link rel="icon" href="_static/logo_benchopt.png"/>
+    <link rel="index" title="Index" href="#" />
+    <link rel="search" title="Search" href="search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.11.0" />
+  
+    
+    <script src="_static/searchtools.js"></script>
+    <script src="_static/language_data.js"></script>
+    <script src="searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo_benchopt.svg" class="logo__image only-light" alt="benchopt logo"/>
+    <img src="_static/logo_benchopt_dark.svg" class="logo__image only-dark pst-js-only" alt="benchopt logo"/>
+  
+  
+    <p class="title logo__title">1.11.0</p>
+  
+</a></div>
+        <div class="sidebar-primary-item">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="index.html">
+                    Benchopt
+                </a>
+            </li>
+        </ul>
+        <ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="get_started.html">Get started</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="benchmark_workflow/index.html">Benchmark workflow</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="benchmark_workflow/write_benchmark.html">Write a benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark_workflow/run_benchmark.html">Install and run a benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark_workflow/manage_benchmark_results.html">Manage and Visualize benchmark results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="benchmark_workflow/test_benchmark.html">Testing a benchmark</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="user_guide/index.html">User guide</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2 has-children"><a class="reference internal" href="user_guide/authoring.html">Creating benchmarks</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/class_customization.html">Benchmark class configuration</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/add_custom_plot.html">Add a custom plot to a benchmark</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/controlling_randomness.html">Reproducibility helpers: seeding and run artifacts</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/ml_benchmark.html">Cross-validation</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/iterative_solvers.html">Evaluating an iterative method</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/solver_languages.html">Using different programming languages with benchopt</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="user_guide/running.html">Running &amp; scaling</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/config_benchopt.html">Configure Benchopt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/distributed_run.html">Distributed run with Benchopt</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="user_guide/testing.html">Testing &amp; advanced</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/tests_definition.html">Benchopt Test definition</a></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/advanced.html">Advanced usage</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="user_guide/agent_skills.html">AI agent skills</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="user_guide/reference.html">Reference</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3 has-children"><a class="reference internal" href="user_guide/API_ref.html">API references</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.BaseObjective.html">benchopt.BaseObjective</a></li>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.BaseDataset.html">benchopt.BaseDataset</a></li>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.BaseSolver.html">benchopt.BaseSolver</a></li>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.run_benchmark.html">benchopt.run_benchmark</a></li>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.safe_import_context.html">benchopt.safe_import_context</a></li>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.plotting.plot_benchmark.html">benchopt.plotting.plot_benchmark</a></li>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.datasets.simulated.make_correlated_data.html">benchopt.datasets.simulated.make_correlated_data</a></li>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.utils.profile.html">benchopt.utils.profile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.helpers.requires_gpu.gpu_available.html">benchopt.helpers.requires_gpu.gpu_available</a></li>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.results.result_processing.merge.html">benchopt.results.result_processing.merge</a></li>
+<li class="toctree-l4"><a class="reference internal" href="user_guide/generated/benchopt.results.result_processing.describe_results.html">benchopt.results.result_processing.describe_results</a></li>
+</ul>
+</details></li>
+<li class="toctree-l3"><a class="reference internal" href="user_guide/CLI_ref.html">Command line interface (CLI)</a></li>
+</ul>
+</details></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="auto_examples/index.html">Examples Gallery</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/run_minimal_benchmark.html">Running an existing benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/run_r_solver.html">Create and run an R solver benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/run_julia_solver.html">Create and run a Julia solver benchmark</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/run_plot_config.html">Configure views in a benchmark’s visuzalization</a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/run_benchopt_prepare.html">Preparing datasets with <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">prepare</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="auto_examples/run_image_benchmark.html">Generating and displaying images in a benchmark</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="available_benchmarks.html">Available benchmarks</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contrib.html">How to contribute</a></li>
+<li class="toctree-l1"><a class="reference internal" href="whats_new.html">What’s new</a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/benchopt/benchopt" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="Source repository"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1></h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+
+<h1 id="index">Index</h1>
+
+<div class="genindex-jumpbox">
+ <a href="#Symbols"><strong>Symbols</strong></a>
+ | <a href="#B"><strong>B</strong></a>
+ | <a href="#D"><strong>D</strong></a>
+ | <a href="#E"><strong>E</strong></a>
+ | <a href="#G"><strong>G</strong></a>
+ | <a href="#M"><strong>M</strong></a>
+ | <a href="#P"><strong>P</strong></a>
+ | <a href="#R"><strong>R</strong></a>
+ | <a href="#S"><strong>S</strong></a>
+ | <a href="#W"><strong>W</strong></a>
+ 
+</div>
+<h2 id="Symbols">Symbols</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    --all
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-all">benchopt-plot command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --append
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-config-set-a">benchopt-config-set command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --benchmark
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-config-b">benchopt-config command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-generate-results-b">benchopt-generate-results command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --check-env
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-check-env">benchopt command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --collect
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-collect">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --config
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-config">benchopt-install command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-config">benchopt-prepare command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-config">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --dataset
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-d">benchopt-info command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-d">benchopt-install command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-d">benchopt-prepare command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-d">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --display
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-generate-results-display">benchopt-generate-results command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-display">benchopt-plot command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-display">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --env
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-e">benchopt-info command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-e">benchopt-install command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-e">benchopt-prepare command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-e">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --env-name
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-env-name">benchopt-info command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-env-name">benchopt-install command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-env-name">benchopt-prepare command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-env-name">benchopt-run command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-test-env-name">benchopt-test command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --filename
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-clean-f">benchopt-clean command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-f">benchopt-info command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-merge-f">benchopt-merge command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-f">benchopt-plot command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-publish-f">benchopt-publish command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --force
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-f">benchopt-install command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-force">benchopt-prepare command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --force-solver
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-f">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --global
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-sync-skills-global">benchopt-sync-skills command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --gpu
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-gpu">benchopt-install command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --group-by
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-group-by">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --html
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-html">benchopt-plot command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-html">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --html-template
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-html-template">benchopt-plot command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --hub
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-publish-hub">benchopt-publish command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --keep
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-merge-keep">benchopt-merge command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-publish-keep">benchopt-publish command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --kind
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-k">benchopt-plot command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --local
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-l">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --max-runs
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-n">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --minimal
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-minimal">benchopt-install command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --n-jobs
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-j">benchopt-prepare command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-j">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --n-repetitions
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-r">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --no-cache
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-no-cache">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --no-claude
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-sync-skills-no-claude">benchopt-sync-skills command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --no-display
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-generate-results-display">benchopt-generate-results command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-display">benchopt-plot command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-display">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --no-html
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-html">benchopt-plot command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-html">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --no-plot
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-plot">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --no-timeout
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-no-timeout">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --objective
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-o">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --output
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-merge-o">benchopt-merge command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-output">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --parallel-config
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-parallel-config">benchopt-prepare command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-parallel-config">benchopt-run command line option</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    --pattern
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-generate-results-k">benchopt-generate-results command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --pdb
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-pdb">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --plot
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-plot">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --plotly
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-plotly">benchopt-plot command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --prepare
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-prepare">benchopt-install command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --profile
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-profile">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --quiet
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-q">benchopt-install command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --recreate
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-recreate">benchopt-install command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-test-recreate">benchopt-test command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --repo
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-publish-R">benchopt-publish command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --root
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-generate-results-root">benchopt-generate-results command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --seed
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-seed">benchopt-prepare command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-seed">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --solver
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-s">benchopt-info command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-s">benchopt-install command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-s">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --timeout
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-timeout">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --token
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-publish-t">benchopt-publish command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --verbose
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-v">benchopt-info command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --version
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-v">benchopt command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-version">benchopt-info command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --with-outputs
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-archive-with-outputs">benchopt-archive command line option</a>
+</li>
+      </ul></li>
+      <li>
+    --yes
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-y">benchopt-install command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -a
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-config-set-a">benchopt-config-set command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -b
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-config-b">benchopt-config command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-generate-results-b">benchopt-generate-results command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -d
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-d">benchopt-info command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-d">benchopt-install command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-d">benchopt-prepare command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-d">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -e
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-e">benchopt-info command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-e">benchopt-install command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-e">benchopt-prepare command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-e">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -f
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-clean-f">benchopt-clean command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-f">benchopt-info command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-f">benchopt-install command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-merge-f">benchopt-merge command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-f">benchopt-plot command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-publish-f">benchopt-publish command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-f">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -j
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-j">benchopt-prepare command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-j">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -k
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-generate-results-k">benchopt-generate-results command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-k">benchopt-plot command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -l
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-l">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -n
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-n">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -o
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-merge-o">benchopt-merge command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-o">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -q
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-q">benchopt-install command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -R
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-publish-R">benchopt-publish command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -r
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-r">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -s
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-s">benchopt-info command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-s">benchopt-install command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-s">benchopt-run command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -t
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-publish-t">benchopt-publish command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -v
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-v">benchopt command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-v">benchopt-info command line option</a>
+</li>
+      </ul></li>
+      <li>
+    -y
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-y">benchopt-install command line option</a>
+</li>
+      </ul></li>
+      <li>
+    &lt;name&gt;
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-config-get-arg-name">benchopt-config-get command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-config-set-arg-name">benchopt-config-set command line option</a>
+</li>
+      </ul></li>
+      <li>
+    &lt;val&gt;
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-config-set-arg-val">benchopt-config-set command line option</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="B">B</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/generated/benchopt.BaseDataset.html#benchopt.BaseDataset">BaseDataset (class in benchopt)</a>
+</li>
+      <li><a href="user_guide/generated/benchopt.BaseObjective.html#benchopt.BaseObjective">BaseObjective (class in benchopt)</a>
+</li>
+      <li><a href="user_guide/generated/benchopt.BaseSolver.html#benchopt.BaseSolver">BaseSolver (class in benchopt)</a>
+</li>
+      <li>
+    BENCHMARK
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-archive-arg-BENCHMARK">benchopt-archive command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-clean-arg-BENCHMARK">benchopt-clean command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-arg-BENCHMARK">benchopt-info command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-arg-BENCHMARK">benchopt-install command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-merge-arg-BENCHMARK">benchopt-merge command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-arg-BENCHMARK">benchopt-plot command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-arg-BENCHMARK">benchopt-prepare command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-publish-arg-BENCHMARK">benchopt-publish command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-arg-BENCHMARK">benchopt-run command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-sync-skills-arg-BENCHMARK">benchopt-sync-skills command line option</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-test-arg-BENCHMARK">benchopt-test command line option</a>
+</li>
+      </ul></li>
+      <li>
+    benchopt
+
+      <ul>
+        <li><a href="user_guide/API_ref.html#module-benchopt">module</a>
+</li>
+      </ul></li>
+      <li>
+    benchopt command line option
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-check-env">--check-env</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-v">--version</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-v">-v</a>
+</li>
+      </ul></li>
+      <li>
+    benchopt-archive command line option
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-archive-with-outputs">--with-outputs</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-archive-arg-BENCHMARK">BENCHMARK</a>
+</li>
+      </ul></li>
+      <li>
+    benchopt-clean command line option
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-clean-f">--filename</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-clean-f">-f</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-clean-arg-BENCHMARK">BENCHMARK</a>
+</li>
+      </ul></li>
+      <li>
+    benchopt-config command line option
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-config-b">--benchmark</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-config-b">-b</a>
+</li>
+      </ul></li>
+      <li>
+    benchopt-config-get command line option
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-config-get-arg-name">&lt;name&gt;</a>
+</li>
+      </ul></li>
+      <li>
+    benchopt-config-set command line option
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-config-set-a">--append</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-config-set-a">-a</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-config-set-arg-name">&lt;name&gt;</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-config-set-arg-val">&lt;val&gt;</a>
+</li>
+      </ul></li>
+      <li>
+    benchopt-generate-results command line option
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-generate-results-b">--benchmark</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-generate-results-display">--display</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-generate-results-display">--no-display</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-generate-results-k">--pattern</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-generate-results-root">--root</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-generate-results-b">-b</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-generate-results-k">-k</a>
+</li>
+      </ul></li>
+      <li>
+    benchopt-info command line option
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-d">--dataset</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-e">--env</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-env-name">--env-name</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-f">--filename</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-s">--solver</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-v">--verbose</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-version">--version</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-d">-d</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-e">-e</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-f">-f</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-s">-s</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-v">-v</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-info-arg-BENCHMARK">BENCHMARK</a>
+</li>
+      </ul></li>
+      <li>
+    benchopt-install command line option
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-config">--config</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-d">--dataset</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-e">--env</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-env-name">--env-name</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-f">--force</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-gpu">--gpu</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-minimal">--minimal</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-prepare">--prepare</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-q">--quiet</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-recreate">--recreate</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-s">--solver</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-y">--yes</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-d">-d</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-e">-e</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-f">-f</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-q">-q</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-s">-s</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-y">-y</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-install-arg-BENCHMARK">BENCHMARK</a>
+</li>
+      </ul></li>
+      <li>
+    benchopt-merge command line option
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-merge-f">--filename</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-merge-keep">--keep</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-merge-o">--output</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-merge-f">-f</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-merge-o">-o</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-merge-arg-BENCHMARK">BENCHMARK</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    benchopt-plot command line option
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-all">--all</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-display">--display</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-f">--filename</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-html">--html</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-html-template">--html-template</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-k">--kind</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-display">--no-display</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-html">--no-html</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-plotly">--plotly</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-f">-f</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-k">-k</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-plot-arg-BENCHMARK">BENCHMARK</a>
+</li>
+      </ul></li>
+      <li>
+    benchopt-prepare command line option
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-config">--config</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-d">--dataset</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-e">--env</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-env-name">--env-name</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-force">--force</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-j">--n-jobs</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-parallel-config">--parallel-config</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-seed">--seed</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-d">-d</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-e">-e</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-j">-j</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-prepare-arg-BENCHMARK">BENCHMARK</a>
+</li>
+      </ul></li>
+      <li>
+    benchopt-publish command line option
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-publish-f">--filename</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-publish-hub">--hub</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-publish-keep">--keep</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-publish-R">--repo</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-publish-t">--token</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-publish-f">-f</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-publish-R">-R</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-publish-t">-t</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-publish-arg-BENCHMARK">BENCHMARK</a>
+</li>
+      </ul></li>
+      <li>
+    benchopt-run command line option
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-collect">--collect</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-config">--config</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-d">--dataset</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-display">--display</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-e">--env</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-env-name">--env-name</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-f">--force-solver</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-group-by">--group-by</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-html">--html</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-l">--local</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-n">--max-runs</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-j">--n-jobs</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-r">--n-repetitions</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-no-cache">--no-cache</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-display">--no-display</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-html">--no-html</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-plot">--no-plot</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-no-timeout">--no-timeout</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-o">--objective</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-output">--output</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-parallel-config">--parallel-config</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-pdb">--pdb</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-plot">--plot</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-profile">--profile</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-seed">--seed</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-s">--solver</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-timeout">--timeout</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-d">-d</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-e">-e</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-f">-f</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-j">-j</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-l">-l</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-n">-n</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-o">-o</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-r">-r</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-s">-s</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-run-arg-BENCHMARK">BENCHMARK</a>
+</li>
+      </ul></li>
+      <li>
+    benchopt-sync-skills command line option
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-sync-skills-global">--global</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-sync-skills-no-claude">--no-claude</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-sync-skills-arg-BENCHMARK">BENCHMARK</a>
+</li>
+      </ul></li>
+      <li>
+    benchopt-test command line option
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-test-env-name">--env-name</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-test-recreate">--recreate</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-test-arg-BENCHMARK">BENCHMARK</a>
+</li>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-test-arg-PYTEST_ARGS">PYTEST_ARGS</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="D">D</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/config_benchopt.html#benchopt.config.DEFAULT_BENCHMARK_CONFIG">DEFAULT_BENCHMARK_CONFIG (in module benchopt.config)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/config_benchopt.html#benchopt.config.DEFAULT_GLOBAL_CONFIG">DEFAULT_GLOBAL_CONFIG (in module benchopt.config)</a>
+</li>
+      <li><a href="user_guide/generated/benchopt.results.result_processing.describe_results.html#benchopt.results.result_processing.describe_results">describe_results() (in module benchopt.results.result_processing)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="E">E</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/generated/benchopt.BaseObjective.html#benchopt.BaseObjective.evaluate_result">evaluate_result() (benchopt.BaseObjective method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="G">G</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/generated/benchopt.BaseDataset.html#benchopt.BaseDataset.get_data">get_data() (benchopt.BaseDataset method)</a>
+</li>
+      <li><a href="user_guide/generated/benchopt.BaseObjective.html#benchopt.BaseObjective.get_objective">get_objective() (benchopt.BaseObjective method)</a>
+</li>
+      <li><a href="user_guide/generated/benchopt.BaseObjective.html#benchopt.BaseObjective.get_one_result">get_one_result() (benchopt.BaseObjective method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/generated/benchopt.BaseSolver.html#benchopt.BaseSolver.get_result">get_result() (benchopt.BaseSolver method)</a>
+</li>
+      <li><a href="user_guide/generated/benchopt.BaseObjective.html#benchopt.BaseObjective.get_split">get_split() (benchopt.BaseObjective method)</a>
+</li>
+      <li><a href="user_guide/generated/benchopt.helpers.requires_gpu.gpu_available.html#benchopt.helpers.requires_gpu.gpu_available">gpu_available() (in module benchopt.helpers.requires_gpu)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="M">M</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/generated/benchopt.datasets.simulated.make_correlated_data.html#benchopt.datasets.simulated.make_correlated_data">make_correlated_data() (in module benchopt.datasets.simulated)</a>
+</li>
+      <li><a href="user_guide/generated/benchopt.results.result_processing.merge.html#benchopt.results.result_processing.merge">merge() (in module benchopt.results.result_processing)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    module
+
+      <ul>
+        <li><a href="user_guide/API_ref.html#module-benchopt">benchopt</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="P">P</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/generated/benchopt.plotting.plot_benchmark.html#benchopt.plotting.plot_benchmark">plot_benchmark() (in module benchopt.plotting)</a>
+</li>
+      <li><a href="user_guide/generated/benchopt.BaseSolver.html#benchopt.BaseSolver.pre_run_hook">pre_run_hook() (benchopt.BaseSolver method)</a>
+</li>
+      <li><a href="user_guide/generated/benchopt.BaseDataset.html#benchopt.BaseDataset.prepare">prepare() (benchopt.BaseDataset method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/generated/benchopt.utils.profile.html#benchopt.utils.profile">profile() (in module benchopt.utils)</a>
+</li>
+      <li>
+    PYTEST_ARGS
+
+      <ul>
+        <li><a href="user_guide/CLI_ref.html#cmdoption-benchopt-test-arg-PYTEST_ARGS">benchopt-test command line option</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="R">R</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/generated/benchopt.BaseSolver.html#benchopt.BaseSolver.run">run() (benchopt.BaseSolver method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/generated/benchopt.run_benchmark.html#benchopt.run_benchmark">run_benchmark() (in module benchopt)</a>
+</li>
+      <li><a href="user_guide/generated/benchopt.BaseSolver.html#benchopt.BaseSolver.run_once">run_once() (benchopt.BaseSolver method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="S">S</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/generated/benchopt.safe_import_context.html#benchopt.safe_import_context">safe_import_context (class in benchopt)</a>
+</li>
+      <li><a href="user_guide/generated/benchopt.BaseObjective.html#benchopt.BaseObjective.save_final_results">save_final_results() (benchopt.BaseObjective method)</a>
+</li>
+      <li><a href="user_guide/generated/benchopt.BaseObjective.html#benchopt.BaseObjective.set_data">set_data() (benchopt.BaseObjective method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/generated/benchopt.BaseSolver.html#benchopt.BaseSolver.set_objective">set_objective() (benchopt.BaseSolver method)</a>
+</li>
+      <li><a href="user_guide/generated/benchopt.BaseDataset.html#benchopt.BaseDataset.skip">skip() (benchopt.BaseDataset method)</a>
+
+      <ul>
+        <li><a href="user_guide/generated/benchopt.BaseObjective.html#benchopt.BaseObjective.skip">(benchopt.BaseObjective method)</a>
+</li>
+        <li><a href="user_guide/generated/benchopt.BaseSolver.html#benchopt.BaseSolver.skip">(benchopt.BaseSolver method)</a>
+</li>
+      </ul></li>
+  </ul></td>
+</tr></table>
+
+<h2 id="W">W</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="user_guide/generated/benchopt.BaseSolver.html#benchopt.BaseSolver.warm_up">warm_up() (benchopt.BaseSolver method)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Benchopt contributors
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2020-2026.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9"></script>
+<script defer src="_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9"></script>
+
+
+<script>
+fetch("./../versions.json")
+  .then(response => response.json())
+  .then(data => {
+    const select = document.createElement("select");
+    select.id = "version-select";
+    const header_buttons = document.getElementsByClassName("article-header-buttons")[0];
+    header_buttons.insertBefore(select, header_buttons.firstChild);
+    const current = window.location.pathname.split('/')[1];  // e.g. "dev" or "v1.2"
+
+    // Stable and dev first
+    ["stable", "dev"].forEach(name => {
+      const opt = document.createElement("option");
+      opt.value = name;
+      opt.text = name;
+      if (current === name) opt.selected = true;
+      select.appendChild(opt);
+    });
+
+    // Then all versions
+    data.versions.forEach(v => {
+      const opt = document.createElement("option");
+      opt.value = v;
+      opt.text = v;
+      if (current === v) opt.selected = true;
+      select.appendChild(opt);
+    });
+
+    select.onchange = function() {
+      window.location.href = window.location.href.replace(current, select.value);
+    };
+  });
+</script>
+
+
+  <footer class="bd-footer">
+  </footer>
+
+  </body>
+</html>

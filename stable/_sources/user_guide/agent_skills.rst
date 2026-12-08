@@ -38,6 +38,26 @@ which targets ``~/.agents/skills/``:
 
 Use ``--no-claude`` to skip the ``.claude/skills`` mirror.
 
+Start a project with your agent
+-------------------------------
+
+To start a benchmark for your project, give this prompt to your coding agent,
+from your project folder:
+
+.. literalinclude:: ../start_project_prompt.txt
+   :language: none
+   :class: agent-prompt
+
+`See what the agent will do <https://github.com/benchopt/benchopt/blob/main/benchopt/skills/using-benchopt/create.md>`_.
+
+Loading the skill explicitly
+----------------------------
+
+Agents do not always open a skill on their own, and smaller models may go
+straight to the code. With such a model, load the skill explicitly at the
+start of the session: ``/using-benchopt`` in Claude Code,
+``/skill:using-benchopt`` in pi, or the equivalent skill command of your agent.
+
 Keeping the skill up to date
 ----------------------------
 

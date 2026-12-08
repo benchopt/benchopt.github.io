@@ -8,7 +8,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Benchopt Test definition &#8212; benchopt 1.10.0 documentation</title>
+    <title>Benchopt Test definition &#8212; benchopt 1.11.0 documentation</title>
   
   
   
@@ -37,8 +37,8 @@
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-binder.css?v=f4aeca0c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-dataframe.css?v=2082cf3c" />
     <link rel="stylesheet" type="text/css" href="../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
-    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
-    <link rel="stylesheet" type="text/css" href="../_static/style.css?v=b70fdc00" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/style.css?v=ae991a55" />
   
   <!-- So that users can add custom icons -->
   <script defer src="../_static/scripts/fontawesome.js?digest=90905a2f556bf617f1a9"></script>
@@ -46,17 +46,17 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=90905a2f556bf617f1a9" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=90905a2f556bf617f1a9" />
 
-    <script src="../_static/documentation_options.js?v=afe9812d"></script>
+    <script src="../_static/documentation_options.js?v=5333b4c1"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/sg-tags.js?v=d80f6fa4"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=30646c52"></script>
     <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
-    <script src="../_static/design-tabs.js?v=f930bc37"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'user_guide/tests_definition';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
-    <script src="../_static/benchopt.js?v=2bf30a8d"></script>
+    <script src="../_static/benchopt.js?v=5e0a59ab"></script>
     <link rel="icon" href="../_static/logo_benchopt.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
@@ -64,7 +64,7 @@
     <link rel="prev" title="Testing &amp; advanced" href="testing.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="docsearch:language" content="en"/>
-  <meta name="docsearch:version" content="1.10.0" />
+  <meta name="docsearch:version" content="1.11.0" />
   
     
     <script src="../_static/searchtools.js"></script>
@@ -189,11 +189,11 @@
       
     
     
-    <img src="../_static/logo_benchopt.png" class="logo__image only-light" alt="benchopt logo"/>
-    <img src="../_static/logo_benchopt.png" class="logo__image only-dark pst-js-only" alt="benchopt logo"/>
+    <img src="../_static/logo_benchopt.svg" class="logo__image only-light" alt="benchopt logo"/>
+    <img src="../_static/logo_benchopt_dark.svg" class="logo__image only-dark pst-js-only" alt="benchopt logo"/>
   
   
-    <p class="title logo__title">1.10.0</p>
+    <p class="title logo__title">1.11.0</p>
   
 </a></div>
         <div class="sidebar-primary-item">
@@ -262,6 +262,7 @@
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.plotting.plot_benchmark.html">benchopt.plotting.plot_benchmark</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.datasets.simulated.make_correlated_data.html">benchopt.datasets.simulated.make_correlated_data</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.utils.profile.html">benchopt.utils.profile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="generated/benchopt.helpers.requires_gpu.gpu_available.html">benchopt.helpers.requires_gpu.gpu_available</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.results.result_processing.merge.html">benchopt.results.result_processing.merge</a></li>
 <li class="toctree-l4"><a class="reference internal" href="generated/benchopt.results.result_processing.describe_results.html">benchopt.results.result_processing.describe_results</a></li>
 </ul>
@@ -453,11 +454,11 @@
 
     <span class="c1"># ensure classes calling `get_seed` work properly. Use placeholder</span>
     <span class="c1"># objective/solver names to mimic known dimension at runtime.</span>
-    <span class="n">RunContext</span><span class="p">()</span><span class="o">.</span><span class="n">set_run_context</span><span class="p">(</span>
-        <span class="s2">"dummy"</span><span class="p">,</span> <span class="n">dataset</span><span class="p">,</span> <span class="s2">"dummy"</span><span class="p">,</span> <span class="n">repetition</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">base_seed</span><span class="o">=</span><span class="mi">0</span>
-    <span class="p">)</span>
-
-    <span class="n">data</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">_get_data</span><span class="p">()</span>
+    <span class="k">with</span> <span class="n">RunContext</span><span class="p">(</span>
+        <span class="n">objective</span><span class="o">=</span><span class="s2">"dummy"</span><span class="p">,</span> <span class="n">dataset</span><span class="o">=</span><span class="n">dataset</span><span class="p">,</span> <span class="n">solver</span><span class="o">=</span><span class="s2">"dummy"</span><span class="p">,</span>
+        <span class="n">repetition</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">base_seed</span><span class="o">=</span><span class="mi">0</span>
+    <span class="p">):</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">get_data</span><span class="p">()</span>
     <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="p">(</span><span class="nb">tuple</span><span class="p">,</span> <span class="nb">dict</span><span class="p">)),</span> <span class="p">(</span>
         <span class="s2">"Output of get_data should be a 2-tuple or a dict."</span>
     <span class="p">)</span>
@@ -480,18 +481,18 @@
 
     <span class="c1"># ensure classes calling `get_seed` work properly. Use a placeholder</span>
     <span class="c1"># solver name so all methods can use any seed dimension.</span>
-    <span class="n">RunContext</span><span class="p">()</span><span class="o">.</span><span class="n">set_run_context</span><span class="p">(</span>
-        <span class="n">objective</span><span class="p">,</span> <span class="n">dataset</span><span class="p">,</span> <span class="s2">"dummy"</span><span class="p">,</span> <span class="n">repetition</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">base_seed</span><span class="o">=</span><span class="mi">0</span>
-    <span class="p">)</span>
-
-    <span class="c1"># get one value for the objective, with the test_dataset</span>
-    <span class="n">objective</span><span class="o">.</span><span class="n">_set_dataset</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="n">objective</span><span class="o">.</span><span class="n">_get_one_result</span><span class="p">()</span>
-    <span class="k">if</span> <span class="n">result</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">pytest</span><span class="o">.</span><span class="n">skip</span><span class="p">(</span>
-            <span class="s2">"Objective needs to implement get_one_result to be tested."</span>
-        <span class="p">)</span>
-    <span class="n">objective_output</span> <span class="o">=</span> <span class="n">objective</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">RunContext</span><span class="p">(</span>
+        <span class="n">objective</span><span class="o">=</span><span class="n">objective</span><span class="p">,</span> <span class="n">dataset</span><span class="o">=</span><span class="n">dataset</span><span class="p">,</span> <span class="n">solver</span><span class="o">=</span><span class="s2">"dummy"</span><span class="p">,</span>
+        <span class="n">repetition</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">base_seed</span><span class="o">=</span><span class="mi">0</span>
+    <span class="p">):</span>
+        <span class="c1"># get one value for the objective, with the test_dataset</span>
+        <span class="n">objective</span><span class="o">.</span><span class="n">_load_data</span><span class="p">()</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">objective</span><span class="o">.</span><span class="n">_get_one_result</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">result</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">pytest</span><span class="o">.</span><span class="n">skip</span><span class="p">(</span>
+                <span class="s2">"Objective needs to implement get_one_result to be tested."</span>
+            <span class="p">)</span>
+        <span class="n">objective_output</span> <span class="o">=</span> <span class="n">objective</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
 
     <span class="c1"># check that the output has proper type and is not empty</span>
     <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">objective_output</span><span class="p">,</span> <span class="nb">list</span><span class="p">),</span> <span class="p">(</span>
@@ -601,10 +602,11 @@
 
     <span class="n">objective</span> <span class="o">=</span> <span class="n">objective_class</span><span class="o">.</span><span class="n">get_instance</span><span class="p">(</span><span class="o">**</span><span class="n">config</span><span class="p">[</span><span class="s1">'objective'</span><span class="p">])</span>
 
-    <span class="c1"># Make sure to inherit the objective if the stopping criterion</span>
-    <span class="c1"># is set globally for this benchmark</span>
-    <span class="n">solver_class</span><span class="o">.</span><span class="n">_inherit_stopping_criterion</span><span class="p">(</span><span class="n">objective</span><span class="p">)</span>
-    <span class="n">stopping_criterion</span> <span class="o">=</span> <span class="n">solver_class</span><span class="o">.</span><span class="n">_stopping_criterion</span>
+    <span class="c1"># The criterion can come from the objective. The solver is not</span>
+    <span class="c1"># initialized, as `__init__` can need its requirements.</span>
+    <span class="n">solver</span> <span class="o">=</span> <span class="n">solver_class</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="n">solver_class</span><span class="p">)</span>
+    <span class="k">with</span> <span class="n">RunContext</span><span class="p">(</span><span class="n">objective</span><span class="o">=</span><span class="n">objective</span><span class="p">,</span> <span class="n">solver</span><span class="o">=</span><span class="n">solver</span><span class="p">):</span>
+        <span class="n">stopping_criterion</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">get_current</span><span class="p">(</span><span class="s1">'_stopping_criterion'</span><span class="p">)</span>
 
     <span class="c1"># check that stopping_criterion has the proper type</span>
     <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">stopping_criterion</span><span class="p">,</span> <span class="n">StoppingCriterion</span><span class="p">),</span> <span class="p">(</span>
@@ -622,16 +624,15 @@
 
         <span class="c1"># ensure classes calling `get_seed` work properly.</span>
         <span class="n">dataset</span> <span class="o">=</span> <span class="n">dataset_class</span><span class="o">.</span><span class="n">get_instance</span><span class="p">(</span><span class="o">**</span><span class="n">config</span><span class="p">[</span><span class="s1">'dataset'</span><span class="p">])</span>
-        <span class="n">RunContext</span><span class="p">()</span><span class="o">.</span><span class="n">set_run_context</span><span class="p">(</span>
-            <span class="n">objective</span><span class="p">,</span> <span class="n">dataset</span><span class="p">,</span> <span class="n">solver_class</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">repetition</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span>
-            <span class="n">base_seed</span><span class="o">=</span><span class="n">benchmark</span><span class="o">.</span><span class="n">seed</span>
-        <span class="p">)</span>
-
-        <span class="n">objective</span><span class="o">.</span><span class="n">_set_dataset</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span>
-        <span class="n">result</span> <span class="o">=</span> <span class="n">objective</span><span class="o">.</span><span class="n">_get_one_result</span><span class="p">()</span>
-        <span class="k">if</span> <span class="n">result</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span>
-        <span class="n">objective_output</span> <span class="o">=</span> <span class="n">objective</span><span class="p">(</span><span class="n">result</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">with</span> <span class="n">RunContext</span><span class="p">(</span>
+            <span class="n">objective</span><span class="o">=</span><span class="n">objective</span><span class="p">,</span> <span class="n">dataset</span><span class="o">=</span><span class="n">dataset</span><span class="p">,</span> <span class="n">solver</span><span class="o">=</span><span class="n">solver_class</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
+            <span class="n">repetition</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">base_seed</span><span class="o">=</span><span class="n">benchmark</span><span class="o">.</span><span class="n">seed</span>
+        <span class="p">):</span>
+            <span class="n">objective</span><span class="o">.</span><span class="n">_load_data</span><span class="p">()</span>
+            <span class="n">result</span> <span class="o">=</span> <span class="n">objective</span><span class="o">.</span><span class="n">_get_one_result</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">result</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="k">return</span>
+            <span class="n">objective_output</span> <span class="o">=</span> <span class="n">objective</span><span class="p">(</span><span class="n">result</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 
         <span class="n">requested_key</span> <span class="o">=</span> <span class="n">stopping_criterion</span><span class="o">.</span><span class="n">key_to_monitor</span>
         <span class="n">available_keys</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">objective_output</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
@@ -662,15 +663,20 @@
         <span class="n">dataset</span> <span class="o">=</span> <span class="n">dataset_class</span><span class="o">.</span><span class="n">get_instance</span><span class="p">(</span><span class="o">**</span><span class="n">config</span><span class="p">[</span><span class="s1">'dataset'</span><span class="p">])</span>
         <span class="n">objective</span> <span class="o">=</span> <span class="n">objective_class</span><span class="o">.</span><span class="n">get_instance</span><span class="p">(</span><span class="o">**</span><span class="n">config</span><span class="p">[</span><span class="s1">'objective'</span><span class="p">])</span>
         <span class="n">solver</span> <span class="o">=</span> <span class="n">solver_class</span><span class="o">.</span><span class="n">get_instance</span><span class="p">(</span><span class="o">**</span><span class="n">config</span><span class="p">[</span><span class="s1">'solver'</span><span class="p">])</span>
-        <span class="n">RunContext</span><span class="p">()</span><span class="o">.</span><span class="n">set_run_context</span><span class="p">(</span>
-            <span class="n">objective</span><span class="p">,</span> <span class="n">dataset</span><span class="p">,</span> <span class="n">solver</span><span class="p">,</span> <span class="n">repetition</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">base_seed</span><span class="o">=</span><span class="n">benchmark</span><span class="o">.</span><span class="n">seed</span>
-        <span class="p">)</span>
-        <span class="n">objective</span><span class="o">.</span><span class="n">_set_dataset</span><span class="p">(</span><span class="n">dataset</span><span class="p">)</span>
-        <span class="n">skip</span><span class="p">,</span> <span class="n">reason</span> <span class="o">=</span> <span class="n">solver</span><span class="o">.</span><span class="n">_set_objective</span><span class="p">(</span><span class="n">objective</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">skip</span><span class="p">:</span>
-            <span class="n">_test_solver_one_objective</span><span class="p">(</span><span class="n">solver</span><span class="p">,</span> <span class="n">objective</span><span class="p">)</span>
-            <span class="k">return</span>
-        <span class="n">reasons</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">reason</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">RunContext</span><span class="p">(</span>
+            <span class="n">objective</span><span class="o">=</span><span class="n">objective</span><span class="p">,</span> <span class="n">dataset</span><span class="o">=</span><span class="n">dataset</span><span class="p">,</span> <span class="n">solver</span><span class="o">=</span><span class="n">solver</span><span class="p">,</span>
+            <span class="n">repetition</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">base_seed</span><span class="o">=</span><span class="n">benchmark</span><span class="o">.</span><span class="n">seed</span>
+        <span class="p">):</span>
+            <span class="k">for</span> <span class="n">component</span> <span class="ow">in</span> <span class="p">[</span><span class="n">dataset</span><span class="p">,</span> <span class="n">objective</span><span class="p">,</span> <span class="n">solver</span><span class="p">]:</span>
+                <span class="n">reason</span> <span class="o">=</span> <span class="n">component</span><span class="o">.</span><span class="n">_skip_reason</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">reason</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="n">reasons</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">reason</span><span class="p">)</span>
+                    <span class="k">break</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">objective</span><span class="o">.</span><span class="n">_load_data</span><span class="p">()</span>
+                <span class="n">solver</span><span class="o">.</span><span class="n">_set_objective</span><span class="p">(</span><span class="n">objective</span><span class="p">)</span>
+                <span class="n">_test_solver_one_objective</span><span class="p">(</span><span class="n">solver</span><span class="p">,</span> <span class="n">objective</span><span class="p">)</span>
+                <span class="k">return</span>
 
     <span class="n">reasons</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">reasons</span><span class="p">))</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">reasons</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
@@ -683,7 +689,7 @@
 
     <span class="n">is_convex</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">objective</span><span class="p">,</span> <span class="s2">"is_convex"</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">solver</span><span class="o">.</span><span class="n">_solver_strategy</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'iteration'</span><span class="p">,</span> <span class="s1">'callback'</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="n">solver</span><span class="o">.</span><span class="n">get_current</span><span class="p">(</span><span class="s1">'_sampling_strategy'</span><span class="p">)</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">'iteration'</span><span class="p">,</span> <span class="s1">'callback'</span><span class="p">]:</span>
         <span class="n">stop_val</span> <span class="o">=</span> <span class="mi">5000</span> <span class="k">if</span> <span class="n">is_convex</span> <span class="k">else</span> <span class="mi">2</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">stop_val</span> <span class="o">=</span> <span class="mf">1e-10</span> <span class="k">if</span> <span class="n">is_convex</span> <span class="k">else</span> <span class="mf">1e-2</span>
