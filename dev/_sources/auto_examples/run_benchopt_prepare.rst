@@ -97,8 +97,8 @@ We start from the ``minimal_benchmark`` example.  Its dataset only defines
     <pre class="code-cell-equiv">            <div class='display_example_benchmark'>
                 
                     <div class='sd-tab-set'>
-                        <label onclick="var a=document.createElement('a');a.href='data:application/zip;base64,UEsDBBQAAAAIALRji11qsDm90wEAAEgEAAAMAAAAb2JqZWN0aXZlLnB5hZMxb9swEIV3/YqDM8QCEgFdC3hpM7do08GbRUkniY1EEuTRhv59jxRNW0GCaiKJe7z3vhN7q2doULWjNgRyNtoSfBMOfzZ/sSV5xiIdKj+bBYQDZYqiaCfhHOSi/UZSfi2Avwf4IWYE3QONeKuF3iteaBWLVCg5wOMvLzorSLaPRRL/YRGNFhFmpFF3jn1O+gId9lJhvHOS6i0c0wVRxZMXQeyEntId28ZCdfHkVU9ntFWs4duABaeOhXuHU/8Ex+Q/fLvd7hUpqkIF9IGXuLYB0tDq2Xha/ehrq6rIN4QYwg5+RkW8WAvfcHFXMJ2MNIRdwCJ5q7CDZsn6uk7NqiHZrOvq3l9eB/fVkWEeixwtaLKrmO8+3O/Yz3GgYAIMz5Sbc6i6Tozcvb6u0yiqW9PVctTvj4fVQnnrj2cxeUF4suj8RFfCp1HQlvL3jzBCULPtEgberRPWnrgwwBPg0iA/hO22tKX6jHZWN8steAC3ev4M933y6POgTMV/pJiGSmk779M8nlPc8t1U1AbKlsY6GOCakNEHx9BrC5dRtuM7Rq1Q/AQy6W6DQ7r83IDXs3Y0LeDDmMN9hI6kGuLL6LDxwxB2xlujHbr/547JDl/K4h9QSwMEFAAAAAgAtGOLXd+gxDfdAAAAZQEAABUAAABkYXRhc2V0cy9zaW11bGF0ZWQucHlVj89qwzAMh+9+CtFLHBghvRZyGYO9QmAdQY2VLuB/yMphlL77lBCyzQeBf/r0yZ44BbhRHL9SFphDTizwioXeULSK2aO4hPwNWCBmY0aPpcBO2D90fTGgJ2Ig6KAqc1g8CrlqizOyNoS4aPNRxaFgyJ5KdYGPc9u+gJb282k22NEEd5LBqdkW8tPu3kQ8R7HT6Rqv8k4ic7zDysGUGA5t91jHmuP+PNXmULCOdPqZhjG6FBpdh4uXQXPb1gfWK6RRU0QxZDfExAG9tf/V69Pr3ykmWTiCm0exfdfXP1BLAwQUAAAACAC0Y4td9WbJLDgDAAB3BwAADQAAAHNvbHZlcnMvZ2QucHl9VU2P2zYQvetXDNyDvYUjoO0twF4SpGiBoi2yOSxQBPZIGkmsKVIgqTWcIP+9MxRFy/GiwmLBj+F8vPdm3Do7QEWm7u0YQA2jdQHeoacnq1/IFenETMN4AfRgxqIoao3ew2yxuxo/vC2Avx/gTxwIbAuhp2S1h8lTA8GCJ001R+I/Ew3e//F7fGbk0SNsu2ZbJD/vLtBQi5MO+2uOZ6U10AvqCQNFD448m0hAhIFCbxvANpCDF3TKTj554xoqPmQzxZcYlDW+hCcKQZkuOvI4jJo3Bx/4nroL1NYEZ7WH3p7ZRHlQi7vGGirhN3K0hzNJfRy+Rq0rrE/QTqaWCPwIuVQfbxgB3hDW/TWFMrq7j8xILM4yHn+jY5D4pV/Qncvdz1EiMhVjQj5wqOoSTSJwA7pTmbx8kPjj4gqOx7g+CP7HY3aCdU3eq0qT0H48Mm9tubac3Y3XlB7h61a77Vv45yd688se+P/Pn78tuX/qhSxHS86eg2gGlQlWZubRkIREd8kmrXU3Igo2eesoxAtlWgutaFh2f1X/srbUC4kluMmsMAI0UX+OwuQMYHKUtBPxq9FI5Yu2MoLZ7VwyZ8wqDge7HO8Emz08J/3Lt9lsnu5SxP9NsCzy608itJQ2r1B7C+EyKhHEJXcSNjjOIXyEZ+vXbCSo5BOTBgPCjsquBM9uWGoPIOBazk8FxSdfZhJQd9ap0A83+RCczug6zsXNZie6ZBE2KkpdiJvRjdDl18fjFcBujduioQRYXkepPbOenr87OghLjzyDyi/krD9odaLd80ORaWFEExl1dcvGx4Q11mFCvYDL5a/aI9vPTc2yz329WXpxE5vd0EyBnMoou+vqNfyvzSr2LbvR2ZqaycVVx3ee/He454nCk1jTQCYwCeCDHUcZWwPVPRrlB56QKMKwc5152GVn16G3jxZB8byNTdGL5q3kKJknUkdy3H0DmlpSeo2mc694ONTVboX0HVerzZt5ox38CLv78zWPIpMZqWh4S+WvktYsfDuFcQq3w3AmddXF6Xdm1cXZ28coVwFUNCwVCYnSRz412Vq8i8uUGg/LpXNfgycNmq/bWCWPxWvJ34r/AFBLAwQUAAAACAC0Y4tdY8SuEokAAADJAAAACgAAAGNvbmZpZy55bWxljb0OwjAQg/c8xUkssJQ9jwETU3RJr+3RJFflp6JvT1qYQPLiz5Z98oI99TAkCRA4ckBvLEU3BUzz1UkceOy24NXipZiPz1oB3KuVpXRw9jJedgBwVGaOvQaxT3KFVzKuppWO+IeZh8EXZ/1d2p+5bEczO/SkoS03NXKrseWU/24sJuMmTEW9AVBLAQIUAxQAAAAIALRji11qsDm90wEAAEgEAAAMAAAAAAAAAAAAAACAAQAAAABvYmplY3RpdmUucHlQSwECFAMUAAAACAC0Y4td36DEN90AAABlAQAAFQAAAAAAAAAAAAAAgAH9AQAAZGF0YXNldHMvc2ltdWxhdGVkLnB5UEsBAhQDFAAAAAgAtGOLXfVmySw4AwAAdwcAAA0AAAAAAAAAAAAAAIABDQMAAHNvbHZlcnMvZ2QucHlQSwECFAMUAAAACAC0Y4tdY8SuEokAAADJAAAACgAAAAAAAAAAAAAAgAFwBgAAY29uZmlnLnltbFBLBQYAAAAABAAEAPAAAAAhBwAAAAA=';a.download='prepare_example.zip';document.body.appendChild(a);a.click();document.body.removeChild(a);">&#x2B07; Download</label><div style='order:0;flex-basis:100%;height:0;overflow:hidden'></div>
-                        <input checked="checked" id='example-benchmark-53907fffa2ad4d10a91f41f9387576ee-0' name='example-benchmark-53907fffa2ad4d10a91f41f9387576ee' type='radio'><label for='example-benchmark-53907fffa2ad4d10a91f41f9387576ee-0'>objective.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseObjective</span>
+                        <label onclick="var a=document.createElement('a');a.href='data:application/zip;base64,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';a.download='prepare_example.zip';document.body.appendChild(a);a.click();document.body.removeChild(a);">&#x2B07; Download</label><div style='order:0;flex-basis:100%;height:0;overflow:hidden'></div>
+                        <input checked="checked" id='example-benchmark-654bf4e6963340269483cc6daa32e76d-0' name='example-benchmark-654bf4e6963340269483cc6daa32e76d' type='radio'><label for='example-benchmark-654bf4e6963340269483cc6daa32e76d-0'>objective.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseObjective</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 
@@ -136,7 +136,7 @@ We start from the ``minimal_benchmark`` example.  Its dataset only defines
             <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">X_hat</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
     </pre></div>
     </div>
-    <input  id='example-benchmark-53907fffa2ad4d10a91f41f9387576ee-1' name='example-benchmark-53907fffa2ad4d10a91f41f9387576ee' type='radio'><label for='example-benchmark-53907fffa2ad4d10a91f41f9387576ee-1'>datasets/simulated.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseDataset</span>
+    <input  id='example-benchmark-654bf4e6963340269483cc6daa32e76d-1' name='example-benchmark-654bf4e6963340269483cc6daa32e76d' type='radio'><label for='example-benchmark-654bf4e6963340269483cc6daa32e76d-1'>datasets/simulated.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseDataset</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">Dataset</span><span class="p">(</span><span class="n">BaseDataset</span><span class="p">):</span>
@@ -151,7 +151,7 @@ We start from the ``minimal_benchmark`` example.  Its dataset only defines
             <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">X</span><span class="o">=</span><span class="n">X</span><span class="p">)</span>
     </pre></div>
     </div>
-    <input  id='example-benchmark-53907fffa2ad4d10a91f41f9387576ee-2' name='example-benchmark-53907fffa2ad4d10a91f41f9387576ee' type='radio'><label for='example-benchmark-53907fffa2ad4d10a91f41f9387576ee-2'>solvers/gd.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSolver</span>
+    <input  id='example-benchmark-654bf4e6963340269483cc6daa32e76d-2' name='example-benchmark-654bf4e6963340269483cc6daa32e76d' type='radio'><label for='example-benchmark-654bf4e6963340269483cc6daa32e76d-2'>solvers/gd.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSolver</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 
@@ -203,7 +203,7 @@ We start from the ``minimal_benchmark`` example.  Its dataset only defines
             <span class="k">return</span> <span class="p">{</span><span class="s1">'X_hat'</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">X_hat</span><span class="p">}</span>
     </pre></div>
     </div>
-    <input  id='example-benchmark-53907fffa2ad4d10a91f41f9387576ee-3' name='example-benchmark-53907fffa2ad4d10a91f41f9387576ee' type='radio'><label for='example-benchmark-53907fffa2ad4d10a91f41f9387576ee-3'>config.yml</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="c1">#loaded from minimal_benchmark/config.yml</span>
+    <input  id='example-benchmark-654bf4e6963340269483cc6daa32e76d-3' name='example-benchmark-654bf4e6963340269483cc6daa32e76d' type='radio'><label for='example-benchmark-654bf4e6963340269483cc6daa32e76d-3'>config.yml</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="c1">#loaded from minimal_benchmark/config.yml</span>
     <span class="nt">plot_configs</span><span class="p">:</span>
     <span class="w">  </span><span class="nt">Subopt. (log)</span><span class="p">:</span>
     <span class="w">    </span><span class="nt">plot_kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">objective_curve</span>
@@ -242,7 +242,7 @@ n_samples=...`` print confirms it runs once for each combination.
 .. raw:: html
 
     <div class="output_subarea output_html rendered_html output_result">
-                <pre class="code-cell-equiv"><div class="highlight"><pre><span></span><span class="gp">$ </span>benchopt<span class="w"> </span>prepare<span class="w"> </span>temp_benchmark_ldhyl91m/prepare_example
+                <pre class="code-cell-equiv"><div class="highlight"><pre><span></span><span class="gp">$ </span>benchopt<span class="w"> </span>prepare<span class="w"> </span>temp_benchmark_8s5v2d0o/prepare_example
     </pre></div>
     </pre>
             
@@ -289,7 +289,7 @@ and skips all preparation work.  Each status line now reads
 .. raw:: html
 
     <div class="output_subarea output_html rendered_html output_result">
-                <pre class="code-cell-equiv"><div class="highlight"><pre><span></span><span class="gp">$ </span>benchopt<span class="w"> </span>prepare<span class="w"> </span>temp_benchmark_ldhyl91m/prepare_example
+                <pre class="code-cell-equiv"><div class="highlight"><pre><span></span><span class="gp">$ </span>benchopt<span class="w"> </span>prepare<span class="w"> </span>temp_benchmark_8s5v2d0o/prepare_example
     </pre></div>
     </pre>
             
@@ -374,8 +374,8 @@ and in the right form before ``get_data()`` ever runs.
     <pre class="code-cell-equiv">            <div class='display_example_benchmark'>
                     <p>We now update the following files:</p><br/>
                     <div class='sd-tab-set'>
-                        <label onclick="var a=document.createElement('a');a.href='data:application/zip;base64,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';a.download='prepare_example.zip';document.body.appendChild(a);a.click();document.body.removeChild(a);">&#x2B07; Download</label><div style='order:0;flex-basis:100%;height:0;overflow:hidden'></div>
-                        <input checked="checked" id='example-benchmark-54e2887142534a628f1110ddfd5c997d-0' name='example-benchmark-54e2887142534a628f1110ddfd5c997d' type='radio'><label for='example-benchmark-54e2887142534a628f1110ddfd5c997d-0'>datasets/simulated.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseDataset</span>
+                        <label onclick="var a=document.createElement('a');a.href='data:application/zip;base64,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';a.download='prepare_example.zip';document.body.appendChild(a);a.click();document.body.removeChild(a);">&#x2B07; Download</label><div style='order:0;flex-basis:100%;height:0;overflow:hidden'></div>
+                        <input checked="checked" id='example-benchmark-0d4bf2823cc94db98db61d5d69a20444-0' name='example-benchmark-0d4bf2823cc94db98db61d5d69a20444' type='radio'><label for='example-benchmark-0d4bf2823cc94db98db61d5d69a20444-0'>datasets/simulated.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseDataset</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">Dataset</span><span class="p">(</span><span class="n">BaseDataset</span><span class="p">):</span>
@@ -424,7 +424,7 @@ n_samples=...`` print confirms both combinations are executed.
 .. raw:: html
 
     <div class="output_subarea output_html rendered_html output_result">
-                <pre class="code-cell-equiv"><div class="highlight"><pre><span></span><span class="gp">$ </span>benchopt<span class="w"> </span>prepare<span class="w"> </span>temp_benchmark_ldhyl91m/prepare_example
+                <pre class="code-cell-equiv"><div class="highlight"><pre><span></span><span class="gp">$ </span>benchopt<span class="w"> </span>prepare<span class="w"> </span>temp_benchmark_8s5v2d0o/prepare_example
     </pre></div>
     </pre>
             
@@ -450,26 +450,27 @@ n_samples=...`` print confirms both combinations are executed.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 123-139
+.. GENERATED FROM PYTHON SOURCE LINES 123-140
 
 ``prepare_cache_ignore``: reducing redundant preparation work
 -------------------------------------------------------------
 
 Some parameters influence the *benchmark run* but not the data that
-``prepare()`` produces.  A typical example is a random seed: the
-preparation step (e.g. downloading a fixed dataset) is identical across all
-seed values.
+``prepare()`` produces.  A typical example is a noise level added in
+``get_data``: the preparation step (e.g. downloading a fixed dataset) is
+identical across all noise levels.
 
 ``prepare_cache_ignore`` lists those parameters.  Benchopt groups all
 parameter combinations that differ only in ignored dimensions and runs
 ``prepare()`` at most once per group:
 
-- ``prepare_cache_ignore = ('seed',)`` — ignore the ``seed`` parameter;
-  preparation runs once per unique value of the remaining parameters.
+- ``prepare_cache_ignore = ('noise_std',)`` — ignore the ``noise_std``
+  parameter; preparation runs once per unique value of the remaining
+  parameters.
 - ``prepare_cache_ignore = 'all'`` — ignore every parameter; ``prepare()``
   runs at most once per dataset class regardless of parameterization.
 
-.. GENERATED FROM PYTHON SOURCE LINES 139-163
+.. GENERATED FROM PYTHON SOURCE LINES 140-164
 
 .. code-block:: Python
 
@@ -480,18 +481,18 @@ parameter combinations that differ only in ignored dimensions and runs
 
     class Dataset(BaseDataset):
         name = 'simulated'
-        parameters = {'n_samples': [100, 1000], 'seed': [0, 1, 2]}
+        parameters = {'n_samples': [100, 1000], 'noise_std': [0.1, 0.5, 1.0]}
 
-        # The preparation does not depend on the random seed, so we exclude
-        # 'seed' from the cache key.  This reduces 6 prepare() calls to 2.
-        prepare_cache_ignore = ('seed',)
+        # The preparation does not depend on the noise level, so we exclude
+        # 'noise_std' from the cache key.  This reduces 6 prepare() calls to 2.
+        prepare_cache_ignore = ('noise_std',)
 
         def prepare(self):
             print(f"\\n    > Preparing n_samples={self.n_samples}")
 
         def get_data(self):
-            rng = np.random.default_rng(self.seed)
-            X = rng.standard_normal((self.n_samples, 10))
+            rng = np.random.default_rng(self.get_seed(use_repetition=True))
+            X = self.noise_std * rng.standard_normal((self.n_samples, 10))
             return dict(X=X)
     """
 
@@ -508,24 +509,24 @@ parameter combinations that differ only in ignored dimensions and runs
     <pre class="code-cell-equiv">            <div class='display_example_benchmark'>
                     <p>We now update the following files:</p><br/>
                     <div class='sd-tab-set'>
-                        <label onclick="var a=document.createElement('a');a.href='data:application/zip;base64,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';a.download='prepare_example.zip';document.body.appendChild(a);a.click();document.body.removeChild(a);">&#x2B07; Download</label><div style='order:0;flex-basis:100%;height:0;overflow:hidden'></div>
-                        <input checked="checked" id='example-benchmark-14234e4ab4a649db81f5ff38b0050c5d-0' name='example-benchmark-14234e4ab4a649db81f5ff38b0050c5d' type='radio'><label for='example-benchmark-14234e4ab4a649db81f5ff38b0050c5d-0'>datasets/simulated.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseDataset</span>
+                        <label onclick="var a=document.createElement('a');a.href='data:application/zip;base64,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';a.download='prepare_example.zip';document.body.appendChild(a);a.click();document.body.removeChild(a);">&#x2B07; Download</label><div style='order:0;flex-basis:100%;height:0;overflow:hidden'></div>
+                        <input checked="checked" id='example-benchmark-4ff97f49f76342899c93bced3e47125f-0' name='example-benchmark-4ff97f49f76342899c93bced3e47125f' type='radio'><label for='example-benchmark-4ff97f49f76342899c93bced3e47125f-0'>datasets/simulated.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseDataset</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">Dataset</span><span class="p">(</span><span class="n">BaseDataset</span><span class="p">):</span>
         <span class="n">name</span> <span class="o">=</span> <span class="s1">'simulated'</span>
-        <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'n_samples'</span><span class="p">:</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">],</span> <span class="s1">'seed'</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]}</span>
+        <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'n_samples'</span><span class="p">:</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">],</span> <span class="s1">'noise_std'</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]}</span>
 
-        <span class="c1"># The preparation does not depend on the random seed, so we exclude</span>
-        <span class="c1"># 'seed' from the cache key.  This reduces 6 prepare() calls to 2.</span>
-        <span class="n">prepare_cache_ignore</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'seed'</span><span class="p">,)</span>
+        <span class="c1"># The preparation does not depend on the noise level, so we exclude</span>
+        <span class="c1"># 'noise_std' from the cache key.  This reduces 6 prepare() calls to 2.</span>
+        <span class="n">prepare_cache_ignore</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'noise_std'</span><span class="p">,)</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">prepare</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
             <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">    &gt; Preparing n_samples=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">n_samples</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">get_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">seed</span><span class="p">)</span>
-            <span class="n">X</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">n_samples</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+            <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_seed</span><span class="p">(</span><span class="n">use_repetition</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+            <span class="n">X</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">noise_std</span> <span class="o">*</span> <span class="n">rng</span><span class="o">.</span><span class="n">standard_normal</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">n_samples</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
             <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">X</span><span class="o">=</span><span class="n">X</span><span class="p">)</span>
     </pre></div>
     </div>
@@ -536,14 +537,14 @@ parameter combinations that differ only in ignored dimensions and runs
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 164-168
+.. GENERATED FROM PYTHON SOURCE LINES 165-169
 
-With 6 parameter combinations (2 × 3) but ``seed`` ignored, benchopt
-deduplicates to 2 effective preparation jobs.  Only the ``seed=0``
+With 6 parameter combinations (2 × 3) but ``noise_std`` ignored, benchopt
+deduplicates to 2 effective preparation jobs.  Only the ``noise_std=0.1``
 representative of each group appears in the output, and ``prepare()``
 prints exactly twice.
 
-.. GENERATED FROM PYTHON SOURCE LINES 168-171
+.. GENERATED FROM PYTHON SOURCE LINES 169-172
 
 .. code-block:: Python
 
@@ -558,17 +559,17 @@ prints exactly twice.
 .. raw:: html
 
     <div class="output_subarea output_html rendered_html output_result">
-                <pre class="code-cell-equiv"><div class="highlight"><pre><span></span><span class="gp">$ </span>benchopt<span class="w"> </span>prepare<span class="w"> </span>temp_benchmark_ldhyl91m/prepare_example
+                <pre class="code-cell-equiv"><div class="highlight"><pre><span></span><span class="gp">$ </span>benchopt<span class="w"> </span>prepare<span class="w"> </span>temp_benchmark_8s5v2d0o/prepare_example
     </pre></div>
     </pre>
             
                 <div class="sphx-glr-script-out highlight-none notranslate">
                     <div class="highlight"><pre>Preparing datasets for benchmark &#x27;prepare_example&#x27;
     No seed was specified. Selected global seed: 0
-    Preparing simulated[n_samples=100,seed=0] ... 
+    Preparing simulated[n_samples=100,noise_std=0.1] ... 
         &gt; Preparing n_samples=100
     done
-    Preparing simulated[n_samples=1000,seed=0] ... 
+    Preparing simulated[n_samples=1000,noise_std=0.1] ... 
         &gt; Preparing n_samples=1000
     done
     Summary: 2/2 datasets ready.
@@ -584,7 +585,7 @@ prints exactly twice.
     <br />
     <br />
 
-.. GENERATED FROM PYTHON SOURCE LINES 172-176
+.. GENERATED FROM PYTHON SOURCE LINES 173-177
 
 Setting ``prepare_cache_ignore = 'all'`` is even more aggressive: it runs
 ``prepare()`` at most once per dataset class, regardless of any parameter
@@ -594,7 +595,7 @@ per-parameter processing at all.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 0.044 seconds)
+   **Total running time of the script:** (0 minutes 0.043 seconds)
 
 
 .. _sphx_glr_download_auto_examples_run_benchopt_prepare.py:

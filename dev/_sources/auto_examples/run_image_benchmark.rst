@@ -123,10 +123,10 @@ benchmark:
 
         class Dataset(BaseDataset):
             name = "simulated"
-            parameters = {"n": [32, 128], "noise_std": [0.3], "random_state": [42]}
+            parameters = {"n": [32, 128], "noise_std": [0.3]}
 
             def get_data(self):
-                rng = np.random.default_rng(self.random_state)
+                rng = np.random.default_rng(self.get_seed(use_repetition=True))
                 coords = np.arange(self.n)
                 X_true = (
                     (coords[:, None] // 4 + coords[None, :] // 4) % 2
@@ -231,8 +231,8 @@ benchmark:
     <pre class="code-cell-equiv">            <div class='display_example_benchmark'>
                 
                     <div class='sd-tab-set'>
-                        <label onclick="var a=document.createElement('a');a.href='data:application/zip;base64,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';a.download='image_denoising.zip';document.body.appendChild(a);a.click();document.body.removeChild(a);">&#x2B07; Download</label><div style='order:0;flex-basis:100%;height:0;overflow:hidden'></div>
-                        <input checked="checked" id='example-benchmark-b7a1496197d04ca4b0b1c3b81e1503d3-0' name='example-benchmark-b7a1496197d04ca4b0b1c3b81e1503d3' type='radio'><label for='example-benchmark-b7a1496197d04ca4b0b1c3b81e1503d3-0'>objective.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span>
+                        <label onclick="var a=document.createElement('a');a.href='data:application/zip;base64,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';a.download='image_denoising.zip';document.body.appendChild(a);a.click();document.body.removeChild(a);">&#x2B07; Download</label><div style='order:0;flex-basis:100%;height:0;overflow:hidden'></div>
+                        <input checked="checked" id='example-benchmark-bc97ab5daca64c67adde307d2459970a-0' name='example-benchmark-bc97ab5daca64c67adde307d2459970a' type='radio'><label for='example-benchmark-bc97ab5daca64c67adde307d2459970a-0'>objective.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseObjective</span>
         <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -274,15 +274,15 @@ benchmark:
                 <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">X_hat</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">X_noisy</span><span class="p">)</span>
     </pre></div>
     </div>
-    <input  id='example-benchmark-b7a1496197d04ca4b0b1c3b81e1503d3-1' name='example-benchmark-b7a1496197d04ca4b0b1c3b81e1503d3' type='radio'><label for='example-benchmark-b7a1496197d04ca4b0b1c3b81e1503d3-1'>datasets/simulated.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseDataset</span>
+    <input  id='example-benchmark-bc97ab5daca64c67adde307d2459970a-1' name='example-benchmark-bc97ab5daca64c67adde307d2459970a' type='radio'><label for='example-benchmark-bc97ab5daca64c67adde307d2459970a-1'>datasets/simulated.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseDataset</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">Dataset</span><span class="p">(</span><span class="n">BaseDataset</span><span class="p">):</span>
         <span class="n">name</span> <span class="o">=</span> <span class="s2">"simulated"</span>
-        <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"n"</span><span class="p">:</span> <span class="p">[</span><span class="mi">32</span><span class="p">,</span> <span class="mi">128</span><span class="p">],</span> <span class="s2">"noise_std"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.3</span><span class="p">],</span> <span class="s2">"random_state"</span><span class="p">:</span> <span class="p">[</span><span class="mi">42</span><span class="p">]}</span>
+        <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"n"</span><span class="p">:</span> <span class="p">[</span><span class="mi">32</span><span class="p">,</span> <span class="mi">128</span><span class="p">],</span> <span class="s2">"noise_std"</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.3</span><span class="p">]}</span>
 
         <span class="k">def</span><span class="w"> </span><span class="nf">get_data</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">random_state</span><span class="p">)</span>
+            <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get_seed</span><span class="p">(</span><span class="n">use_repetition</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
             <span class="n">coords</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">n</span><span class="p">)</span>
             <span class="n">X_true</span> <span class="o">=</span> <span class="p">(</span>
                 <span class="p">(</span><span class="n">coords</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">//</span> <span class="mi">4</span> <span class="o">+</span> <span class="n">coords</span><span class="p">[</span><span class="kc">None</span><span class="p">,</span> <span class="p">:]</span> <span class="o">//</span> <span class="mi">4</span><span class="p">)</span> <span class="o">%</span> <span class="mi">2</span>
@@ -291,7 +291,7 @@ benchmark:
             <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">X_true</span><span class="o">=</span><span class="n">X_true</span><span class="p">,</span> <span class="n">X_noisy</span><span class="o">=</span><span class="n">X_noisy</span><span class="p">)</span>
     </pre></div>
     </div>
-    <input  id='example-benchmark-b7a1496197d04ca4b0b1c3b81e1503d3-2' name='example-benchmark-b7a1496197d04ca4b0b1c3b81e1503d3' type='radio'><label for='example-benchmark-b7a1496197d04ca4b0b1c3b81e1503d3-2'>solvers/tv_denoise.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSolver</span>
+    <input  id='example-benchmark-bc97ab5daca64c67adde307d2459970a-2' name='example-benchmark-bc97ab5daca64c67adde307d2459970a' type='radio'><label for='example-benchmark-bc97ab5daca64c67adde307d2459970a-2'>solvers/tv_denoise.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSolver</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">benchopt.stopping_criterion</span><span class="w"> </span><span class="kn">import</span> <span class="n">SufficientProgressCriterion</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -338,7 +338,7 @@ benchmark:
             <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">X_hat</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">X_hat</span><span class="p">)</span>
     </pre></div>
     </div>
-    <input  id='example-benchmark-b7a1496197d04ca4b0b1c3b81e1503d3-3' name='example-benchmark-b7a1496197d04ca4b0b1c3b81e1503d3' type='radio'><label for='example-benchmark-b7a1496197d04ca4b0b1c3b81e1503d3-3'>solvers/median_filter.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSolver</span>
+    <input  id='example-benchmark-bc97ab5daca64c67adde307d2459970a-3' name='example-benchmark-bc97ab5daca64c67adde307d2459970a' type='radio'><label for='example-benchmark-bc97ab5daca64c67adde307d2459970a-3'>solvers/median_filter.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSolver</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">benchopt.stopping_criterion</span><span class="w"> </span><span class="kn">import</span> <span class="n">SufficientProgressCriterion</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">Solver</span><span class="p">(</span><span class="n">BaseSolver</span><span class="p">):</span>
@@ -395,7 +395,7 @@ disk under ``<benchmark>/outputs/<run_name>/``.
 .. raw:: html
 
     <div class="output_subarea output_html rendered_html output_result">
-                <pre class="code-cell-equiv"><div class="highlight"><pre><span></span><span class="gp">$ </span>benchopt<span class="w"> </span>run<span class="w"> </span>temp_benchmark_avodlrpk/image_denoising<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span><span class="w"> </span>-r<span class="w"> </span><span class="m">1</span>
+                <pre class="code-cell-equiv"><div class="highlight"><pre><span></span><span class="gp">$ </span>benchopt<span class="w"> </span>run<span class="w"> </span>temp_benchmark_u_f899t8/image_denoising<span class="w"> </span>-n<span class="w"> </span><span class="m">5</span><span class="w"> </span>-r<span class="w"> </span><span class="m">1</span>
     </pre></div>
     </pre>
             
@@ -403,31 +403,31 @@ disk under ``<benchmark>/outputs/<run_name>/``.
                     <div class="highlight"><pre>Benchopt is running!
     Loading objective, datasets and solvers... done.
     No seed was specified. Selected global seed: 0
-    simulated[n=32,noise_std=0.3,random_state=42]                                 
+    simulated[n=32,noise_std=0.3]                                                 
       |--Image Denoising                                                          
     <span style="color: #000080; text-decoration-color: #000080; font-weight: bold">    |--median_filter[size=3]:</span> <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">done</span>                                            
     <span style="color: #000080; text-decoration-color: #000080; font-weight: bold">    |--median_filter[size=5]:</span> <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">done</span>                                            
     <span style="color: #000080; text-decoration-color: #000080; font-weight: bold">    |--tv_denoise[lam=0.1]:</span> <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">done</span>                                              
     <span style="color: #000080; text-decoration-color: #000080; font-weight: bold">    |--tv_denoise[lam=0.5]:</span> <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">done</span>                                              
-    simulated[n=128,noise_std=0.3,random_state=42]                                
+    simulated[n=128,noise_std=0.3]                                                
       |--Image Denoising                                                          
     <span style="color: #000080; text-decoration-color: #000080; font-weight: bold">    |--median_filter[size=3]:</span> <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">done</span>                                            
     <span style="color: #000080; text-decoration-color: #000080; font-weight: bold">    |--median_filter[size=5]:</span> <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">done</span>                                            
     <span style="color: #000080; text-decoration-color: #000080; font-weight: bold">    |--tv_denoise[lam=0.1]:</span> <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">done</span>                                              
     <span style="color: #000080; text-decoration-color: #000080; font-weight: bold">    |--tv_denoise[lam=0.5]:</span> <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">done</span>                                              
     <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">Saving result in: </span>
-    <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">temp_benchmark_avodlrpk/image_denoising/outputs/benchopt_run_2026-12-11_12h29m</span>
-    <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">40.parquet</span>
+    <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">temp_benchmark_u_f899t8/image_denoising/outputs/benchopt_run_2026-12-11_12h40m</span>
+    <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">06.parquet</span>
     Rendering benchmark results...
        Processing 
-    temp_benchmark_avodlrpk/image_denoising/outputs/benchopt_run_2026-12-11_12h29m
-    40.parquet
+    temp_benchmark_u_f899t8/image_denoising/outputs/benchopt_run_2026-12-11_12h40m
+    06.parquet
     done
     Writing results to 
-    temp_benchmark_avodlrpk/image_denoising/outputs/image_denoising_benchopt_run_2
-    026-12-11_12h29m40.html
+    temp_benchmark_u_f899t8/image_denoising/outputs/image_denoising_benchopt_run_2
+    026-12-11_12h40m06.html
     Writing image_denoising index to 
-    temp_benchmark_avodlrpk/image_denoising/outputs/image_denoising.html
+    temp_benchmark_u_f899t8/image_denoising/outputs/image_denoising.html
 
 
 
@@ -604,8 +604,8 @@ reference and noisy images.
     <pre class="code-cell-equiv">            <div class='display_example_benchmark'>
                     <p>We now update the following files:</p><br/>
                     <div class='sd-tab-set'>
-                        <label onclick="var a=document.createElement('a');a.href='data:application/zip;base64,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';a.download='image_denoising.zip';document.body.appendChild(a);a.click();document.body.removeChild(a);">&#x2B07; Download</label><div style='order:0;flex-basis:100%;height:0;overflow:hidden'></div>
-                        <input checked="checked" id='example-benchmark-1d84a8e9a9de4c398b141f0c84c4c0e7-0' name='example-benchmark-1d84a8e9a9de4c398b141f0c84c4c0e7' type='radio'><label for='example-benchmark-1d84a8e9a9de4c398b141f0c84c4c0e7-0'>plots/reconstruction.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+                        <label onclick="var a=document.createElement('a');a.href='data:application/zip;base64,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';a.download='image_denoising.zip';document.body.appendChild(a);a.click();document.body.removeChild(a);">&#x2B07; Download</label><div style='order:0;flex-basis:100%;height:0;overflow:hidden'></div>
+                        <input checked="checked" id='example-benchmark-18ac24e4aba44e73a47ce68bc5b69953-0' name='example-benchmark-18ac24e4aba44e73a47ce68bc5b69953' type='radio'><label for='example-benchmark-18ac24e4aba44e73a47ce68bc5b69953-0'>plots/reconstruction.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BasePlot</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">Plot</span><span class="p">(</span><span class="n">BasePlot</span><span class="p">):</span>
@@ -654,7 +654,7 @@ reference and noisy images.
             <span class="p">}</span>
     </pre></div>
     </div>
-    <input  id='example-benchmark-1d84a8e9a9de4c398b141f0c84c4c0e7-1' name='example-benchmark-1d84a8e9a9de4c398b141f0c84c4c0e7' type='radio'><label for='example-benchmark-1d84a8e9a9de4c398b141f0c84c4c0e7-1'>config.yml</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="nt">plots</span><span class="p">:</span>
+    <input  id='example-benchmark-18ac24e4aba44e73a47ce68bc5b69953-1' name='example-benchmark-18ac24e4aba44e73a47ce68bc5b69953' type='radio'><label for='example-benchmark-18ac24e4aba44e73a47ce68bc5b69953-1'>config.yml</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="nt">plots</span><span class="p">:</span>
     <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">reconstruction</span>
     <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">objective_curve</span>
     <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bar_chart</span>
@@ -695,15 +695,15 @@ results and generates the HTML report with the ``image`` plot type.
 .. raw:: html
 
     <div class="output_subarea output_html rendered_html output_result">
-                <pre class="code-cell-equiv"><div class="highlight"><pre><span></span><span class="gp">$ </span>benchopt<span class="w"> </span>plot<span class="w"> </span>temp_benchmark_avodlrpk/image_denoising
+                <pre class="code-cell-equiv"><div class="highlight"><pre><span></span><span class="gp">$ </span>benchopt<span class="w"> </span>plot<span class="w"> </span>temp_benchmark_u_f899t8/image_denoising
     </pre></div>
     </pre>
             
                 <div class="sphx-glr-script-out highlight-none notranslate">
                     <div class="highlight"><pre>Rendering benchmark results...
        Processing 
-    temp_benchmark_avodlrpk/image_denoising/outputs/benchopt_run_2026-12-11_12h29m
-    40.parquetTraceback (most recent call last):
+    temp_benchmark_u_f899t8/image_denoising/outputs/benchopt_run_2026-12-11_12h40m
+    06.parquetTraceback (most recent call last):
       File &quot;/home/circleci/project/benchopt/plotting/helpers.py&quot;, line 61, in 
     update_plot_data_style
         raise ValueError(
@@ -716,10 +716,10 @@ results and generates the HTML report with the ``image`` plot type.
 
     done
     Writing results to 
-    temp_benchmark_avodlrpk/image_denoising/outputs/image_denoising_benchopt_run_2
-    026-12-11_12h29m40.html
+    temp_benchmark_u_f899t8/image_denoising/outputs/image_denoising_benchopt_run_2
+    026-12-11_12h40m06.html
     Writing image_denoising index to 
-    temp_benchmark_avodlrpk/image_denoising/outputs/image_denoising.html
+    temp_benchmark_u_f899t8/image_denoising/outputs/image_denoising.html
 
 
 
@@ -767,14 +767,14 @@ option, generating a pdf file in the output directory of the benchmark.
     *
 
       .. image-sg:: /auto_examples/images/sphx_glr_run_image_benchmark_004.png
-         :alt: Image Denoising — Data: simulated[n=32], Reference, Noisy input MSE=0.0871, Invalid MSE=0.0871, median_filter[size=3] MSE=0.1040, median_filter[size=5] MSE=0.2102, tv_denoise[lam=0.1] MSE=0.1481, tv_denoise[lam=0.5] MSE=0.9618
+         :alt: Image Denoising — Data: simulated[n=32], Reference, Noisy input MSE=0.0895, Invalid MSE=0.0895, median_filter[size=3] MSE=0.1039, median_filter[size=5] MSE=0.2106, tv_denoise[lam=0.1] MSE=0.1585, tv_denoise[lam=0.5] MSE=1.0850
          :srcset: /auto_examples/images/sphx_glr_run_image_benchmark_004.png
          :class: sphx-glr-multi-img
 
     *
 
       .. image-sg:: /auto_examples/images/sphx_glr_run_image_benchmark_005.png
-         :alt: Image Denoising — Data: simulated[n=128], Reference, Noisy input MSE=0.0906, Invalid MSE=0.0906, median_filter[size=3] MSE=0.1137, median_filter[size=5] MSE=0.2336, tv_denoise[lam=0.1] MSE=0.1584, tv_denoise[lam=0.5] MSE=1.0867
+         :alt: Image Denoising — Data: simulated[n=128], Reference, Noisy input MSE=0.0911, Invalid MSE=0.0911, median_filter[size=3] MSE=0.1132, median_filter[size=5] MSE=0.2347, tv_denoise[lam=0.1] MSE=0.1599, tv_denoise[lam=0.5] MSE=1.0930
          :srcset: /auto_examples/images/sphx_glr_run_image_benchmark_005.png
          :class: sphx-glr-multi-img
 
@@ -783,7 +783,7 @@ option, generating a pdf file in the output directory of the benchmark.
 .. raw:: html
 
     <div class="output_subarea output_html rendered_html output_result">
-                <pre class="code-cell-equiv"><div class="highlight"><pre><span></span><span class="gp">$ </span>benchopt<span class="w"> </span>plot<span class="w"> </span>temp_benchmark_avodlrpk/image_denoising<span class="w"> </span>--no-html<span class="w"> </span>--kind<span class="w"> </span>reconstruction
+                <pre class="code-cell-equiv"><div class="highlight"><pre><span></span><span class="gp">$ </span>benchopt<span class="w"> </span>plot<span class="w"> </span>temp_benchmark_u_f899t8/image_denoising<span class="w"> </span>--no-html<span class="w"> </span>--kind<span class="w"> </span>reconstruction
     </pre></div>
     </pre>
             
@@ -800,7 +800,7 @@ option, generating a pdf file in the output directory of the benchmark.
     ------------------------------
 
     Save reconstruction_simulated[n=32]_Image Denoising as: 
-    temp_benchmark_avodlrpk/image_denoising/outputs/reconstruction_simulated[n=32]
+    temp_benchmark_u_f899t8/image_denoising/outputs/reconstruction_simulated[n=32]
     _Image Denoising.pdf
 
 
@@ -814,7 +814,7 @@ option, generating a pdf file in the output directory of the benchmark.
     ------------------------------
 
     Save reconstruction_simulated[n=128]_Image Denoising as: 
-    temp_benchmark_avodlrpk/image_denoising/outputs/reconstruction_simulated[n=128
+    temp_benchmark_u_f899t8/image_denoising/outputs/reconstruction_simulated[n=128
     ]_Image Denoising.pdf
 
 
@@ -831,7 +831,7 @@ option, generating a pdf file in the output directory of the benchmark.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (0 minutes 6.945 seconds)
+   **Total running time of the script:** (0 minutes 6.323 seconds)
 
 
 .. _sphx_glr_download_auto_examples_run_image_benchmark.py:

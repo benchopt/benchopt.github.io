@@ -286,6 +286,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="available_benchmarks.html">Available benchmarks</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://benchopt.github.io/results/">Results website</a></li>
 <li class="toctree-l1"><a class="reference internal" href="contrib.html">How to contribute</a></li>
 <li class="toctree-l1"><a class="reference internal" href="whats_new.html">What’s new</a></li>
 </ul>
@@ -426,12 +427,16 @@ span.prompt1:before {
 <div><p>When running a benchmark, benchopt automatically detects all solvers and datasets defined in the repository, with their grid of parameters, and runs all combinations. This produces a result file that can be visualized with the interactive dashboard.</p>
 <p>The core of benchopt is thus to provide a simple interface to the part of
 the benchmark that is duplicated across all benchmarks: the loop that runs all methods on all datasets! With extra features as a bonus: caching, parallelism, reproducibility, and more.</p>
-<p>To run an existing benchmark, clone the repository, install its
-requirements, and run it:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span class="prompt1">git<span class="w"> </span>clone<span class="w"> </span>https://github.com/benchopt/template_benchmark_ml.git</span>
-<span class="prompt1">benchopt<span class="w"> </span>install<span class="w"> </span>template_benchmark_ml<span class="w">  </span><span class="c1"># only works in conda env</span></span>
-<span class="prompt1">benchopt<span class="w"> </span>run<span class="w"> </span>template_benchmark_ml</span>
-</pre></div></div><p>See <a class="reference internal" href="benchmark_workflow/run_benchmark.html#run-benchmark"><span class="std std-ref">Install and run a benchmark</span></a> for a full walkthrough including CLI options,
+<p>For instance, the <a class="reference external" href="https://github.com/benchopt/benchmark_house_prices">house prices benchmark</a> asks which method
+predicts the sale price of a home with the smallest error. Clone it,
+install its requirements, and run it 5 times, each with a different
+train/test split:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span class="prompt1">git<span class="w"> </span>clone<span class="w"> </span>https://github.com/benchopt/benchmark_house_prices.git</span>
+<span class="prompt1">benchopt<span class="w"> </span>install<span class="w"> </span>benchmark_house_prices<span class="w">  </span><span class="c1"># only works in conda env</span></span>
+<span class="prompt1">benchopt<span class="w"> </span>run<span class="w"> </span>benchmark_house_prices<span class="w"> </span>-r<span class="w"> </span><span class="m">5</span></span>
+</pre></div></div><p>Benchopt then opens an interactive report to compare the methods, like
+<a class="reference external" href="https://benchopt.github.io/results/benchmark_house_prices_benchmark_house_prices_benchopt_run_2026-12-11_11h46m39.html">this published one</a>.</p>
+<p>See <a class="reference internal" href="benchmark_workflow/run_benchmark.html#run-benchmark"><span class="std std-ref">Install and run a benchmark</span></a> for a full walkthrough including CLI options,
 configuration files, and caching.</p>
 </div></blockquote>
 </section>

@@ -286,6 +286,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../../available_benchmarks.html">Available benchmarks</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://benchopt.github.io/results/">Results website</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../contrib.html">How to contribute</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../whats_new.html">What’s new</a></li>
 </ul>
@@ -461,10 +462,12 @@ back to calling <code class="docutils literal notranslate"><span class="pre">get
 <li><p>Parameters listed in <code class="docutils literal notranslate"><span class="pre">prepare_cache_ignore</span></code> are excluded from the
 cache key. Use <code class="docutils literal notranslate"><span class="pre">prepare_cache_ignore</span> <span class="pre">=</span> <span class="pre">&quot;all&quot;</span></code> to cache at most
 once per dataset class regardless of parameterization, or list
-specific names to ignore (e.g. a random seed):</p>
+specific names to ignore (e.g. a noise level added in
+<code class="docutils literal notranslate"><span class="pre">get_data</span></code>):</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Dataset</span><span class="p">(</span><span class="n">BaseDataset</span><span class="p">):</span>
-    <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'n_samples'</span><span class="p">:</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">],</span> <span class="s1">'seed'</span><span class="p">:</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]}</span>
-    <span class="n">prepare_cache_ignore</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'seed'</span><span class="p">,)</span>  <span class="c1"># 2 calls instead of 6</span>
+    <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'n_samples'</span><span class="p">:</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">],</span>
+                  <span class="s1">'noise_std'</span><span class="p">:</span> <span class="p">[</span><span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]}</span>
+    <span class="n">prepare_cache_ignore</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'noise_std'</span><span class="p">,)</span>  <span class="c1"># 2 calls, not 6</span>
 </pre></div>
 </div>
 </li>

@@ -87,8 +87,8 @@ a simulated dataset and a full python solver based on gradient descent.
     <pre class="code-cell-equiv">            <div class='display_example_benchmark'>
                 
                     <div class='sd-tab-set'>
-                        <label onclick="var a=document.createElement('a');a.href='data:application/zip;base64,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';a.download='julia_solver.zip';document.body.appendChild(a);a.click();document.body.removeChild(a);">&#x2B07; Download</label><div style='order:0;flex-basis:100%;height:0;overflow:hidden'></div>
-                        <input checked="checked" id='example-benchmark-005670b04cc64dfd80a022fd42dc4220-0' name='example-benchmark-005670b04cc64dfd80a022fd42dc4220' type='radio'><label for='example-benchmark-005670b04cc64dfd80a022fd42dc4220-0'>objective.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseObjective</span>
+                        <label onclick="var a=document.createElement('a');a.href='data:application/zip;base64,UEsDBBQAAAAIAJVki11qsDm90wEAAEgEAAAMAAAAb2JqZWN0aXZlLnB5hZMxb9swEIV3/YqDM8QCEgFdC3hpM7do08GbRUkniY1EEuTRhv59jxRNW0GCaiKJe7z3vhN7q2doULWjNgRyNtoSfBMOfzZ/sSV5xiIdKj+bBYQDZYqiaCfhHOSi/UZSfi2Avwf4IWYE3QONeKuF3iteaBWLVCg5wOMvLzorSLaPRRL/YRGNFhFmpFF3jn1O+gId9lJhvHOS6i0c0wVRxZMXQeyEntId28ZCdfHkVU9ntFWs4duABaeOhXuHU/8Ex+Q/fLvd7hUpqkIF9IGXuLYB0tDq2Xha/ehrq6rIN4QYwg5+RkW8WAvfcHFXMJ2MNIRdwCJ5q7CDZsn6uk7NqiHZrOvq3l9eB/fVkWEeixwtaLKrmO8+3O/Yz3GgYAIMz5Sbc6i6Tozcvb6u0yiqW9PVctTvj4fVQnnrj2cxeUF4suj8RFfCp1HQlvL3jzBCULPtEgberRPWnrgwwBPg0iA/hO22tKX6jHZWN8steAC3ev4M933y6POgTMV/pJiGSmk779M8nlPc8t1U1AbKlsY6GOCakNEHx9BrC5dRtuM7Rq1Q/AQy6W6DQ7r83IDXs3Y0LeDDmMN9hI6kGuLL6LDxwxB2xlujHbr/547JDl/K4h9QSwMEFAAAAAgAlWSLXYDL5BluAQAAjgIAABUAAABkYXRhc2V0cy9zaW11bGF0ZWQucHlNUcFu2zAMvesriOwQG8i8dccCvbS9DCi2Swf0VisWHauRREOUl/nvS6meGsGwLPrx8b2nMZKHI4ZhojmB9TPFBPea8VEneSeltlpY/LyCZgizUmpwmhk2THOFb28VyPoCv7RHoBHShP9xB1gYDSQCRoeDjJMnFMTD08/SF3LXHezZ+sXphGavNr6+P2F6NcLUtH0PlksfBbeCxzSRAQ3mYw7wRIsz2Y1DjyF1hcPgCJVDFIyb1rx2u90TaVM4838YKcrBVo+dqtg/vGjn1sMnWEcEtHKM4IRFPI45VmP5nBPTMeqVQRifMTBFPlQuqVXZ3/Je+iPQ8a0ExDUyGUmXMtKTQce5lsGVqqqRSD2JotHhP3t0mL14hga7UwcXkQneBvv1qNMwIbdXzp4zhR2SpaDjumc448rFXSY/X3Q8Mcxy8x+S+v53kWn/YsdbsH3fXYdavyOmJYbC3rzchbmLOhjyZQvNzfcD/Ghb9Q5QSwMEFAAAAAgAlWSLXfVmySw4AwAAdwcAAA0AAABzb2x2ZXJzL2dkLnB5fVVNj9s2EL3rVwzcg72FI6DtLcBeEqRogaItsjksUAT2SBpJrClSIKk1nCD/vTMURcvxosJiwY/hfLz3Ztw6O0BFpu7tGEANo3UB3qGnJ6tfyBXpxEzDeAH0YMaiKGqN3sNssbsaP7wtgL8f4E8cCGwLoadktYfJUwPBgidNNUfiPxMN3v/xe3xm5NEjbLtmWyQ/7y7QUIuTDvtrjmelNdAL6gkDRQ+OPJtIQISBQm8bwDaQgxd0yk4+eeMaKj5kM8WXGJQ1voQnCkGZLjryOIyaNwcf+J66C9TWBGe1h96e2UR5UIu7xhoq4TdytIczSX0cvkatK6xP0E6mlgj8CLlUH28YAd4Q1v01hTK6u4/MSCzOMh5/o2OQ+KVf0J3L3c9RIjIVY0I+cKjqEk0icAO6U5m8fJD44+IKjse4Pgj+x2N2gnVN3qtKk9B+PDJvbbm2nN2N15Qe4etWu+1b+OcnevPLHvj/z5+/Lbl/6oUsR0vOnoNoBpUJVmbm0ZCERHfJJq11NyIKNnnrKMQLZVoLrWhYdn9V/7K21AuJJbjJrDACNFF/jsLkDGBylLQT8avRSOWLtjKC2e1cMmfMKg4HuxzvBJs9PCf9y7fZbJ7uUsT/TbAs8utPIrSUNq9QewvhMioRxCV3EjY4ziF8hGfr12wkqOQTkwYDwo7KrgTPblhqDyDgWs5PBcUnX2YSUHfWqdAPN/kQnM7oOs7FzWYnumQRNipKXYib0Y3Q5dfH4xXAbo3boqEEWF5HqT2znp6/OzoIS488g8ov5Kw/aHWi3fNDkWlhRBMZdXXLxseENdZhQr2Ay+Wv2iPbz03Nss99vVl6cROb3dBMgZzKKLvr6jX8r80q9i270dmamsnFVcd3nvx3uOeJwpNY00AmMAnggx1HGVsD1T0a5QeekCjCsHOdedhlZ9eht48WQfG8jU3Ri+at5CiZJ1JHctx9A5paUnqNpnOveDjU1W6F9B1Xq82beaMd/Ai7+/M1jyKTGaloeEvlr5LWLHw7hXEKt8NwJnXVxel3ZtXF2dvHKFcBVDQsFQmJ0kc+NdlavIvLlBoPy6VzX4MnDZqv21glj8Vryd+K/wBQSwMEFAAAAAgAlWSLXWPErhKJAAAAyQAAAAoAAABjb25maWcueW1sZY29DsIwEIP3PMVJLLCUPY8BE1N0Sa/t0SRX5aeib09amEDy4s+WffKCPfUwJAkQOHJAbyxFNwVM89VJHHjstuDV4qWYj89aAdyrlaV0cPYyXnYAcFRmjr0GsU9yhVcyrqaVjviHmYfBF2f9XdqfuWxHMzv0pKEtNzVyq7HllP9uLCbjJkxFvQFQSwECFAMUAAAACACVZItdarA5vdMBAABIBAAADAAAAAAAAAAAAAAAgAEAAAAAb2JqZWN0aXZlLnB5UEsBAhQDFAAAAAgAlWSLXYDL5BluAQAAjgIAABUAAAAAAAAAAAAAAIAB/QEAAGRhdGFzZXRzL3NpbXVsYXRlZC5weVBLAQIUAxQAAAAIAJVki131ZsksOAMAAHcHAAANAAAAAAAAAAAAAACAAZ4DAABzb2x2ZXJzL2dkLnB5UEsBAhQDFAAAAAgAlWSLXWPErhKJAAAAyQAAAAoAAAAAAAAAAAAAAIABAQcAAGNvbmZpZy55bWxQSwUGAAAAAAQABADwAAAAsgcAAAAA';a.download='julia_solver.zip';document.body.appendChild(a);a.click();document.body.removeChild(a);">&#x2B07; Download</label><div style='order:0;flex-basis:100%;height:0;overflow:hidden'></div>
+                        <input checked="checked" id='example-benchmark-a5084e26f1ae441da9c8088bf43f44e2-0' name='example-benchmark-a5084e26f1ae441da9c8088bf43f44e2' type='radio'><label for='example-benchmark-a5084e26f1ae441da9c8088bf43f44e2-0'>objective.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseObjective</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 
@@ -126,7 +126,7 @@ a simulated dataset and a full python solver based on gradient descent.
             <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">X_hat</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
     </pre></div>
     </div>
-    <input  id='example-benchmark-005670b04cc64dfd80a022fd42dc4220-1' name='example-benchmark-005670b04cc64dfd80a022fd42dc4220' type='radio'><label for='example-benchmark-005670b04cc64dfd80a022fd42dc4220-1'>datasets/simulated.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseDataset</span>
+    <input  id='example-benchmark-a5084e26f1ae441da9c8088bf43f44e2-1' name='example-benchmark-a5084e26f1ae441da9c8088bf43f44e2' type='radio'><label for='example-benchmark-a5084e26f1ae441da9c8088bf43f44e2-1'>datasets/simulated.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseDataset</span>
 
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
@@ -148,7 +148,7 @@ a simulated dataset and a full python solver based on gradient descent.
             <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">X</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
     </pre></div>
     </div>
-    <input  id='example-benchmark-005670b04cc64dfd80a022fd42dc4220-2' name='example-benchmark-005670b04cc64dfd80a022fd42dc4220' type='radio'><label for='example-benchmark-005670b04cc64dfd80a022fd42dc4220-2'>solvers/gd.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSolver</span>
+    <input  id='example-benchmark-a5084e26f1ae441da9c8088bf43f44e2-2' name='example-benchmark-a5084e26f1ae441da9c8088bf43f44e2' type='radio'><label for='example-benchmark-a5084e26f1ae441da9c8088bf43f44e2-2'>solvers/gd.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">benchopt</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseSolver</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 
@@ -200,7 +200,7 @@ a simulated dataset and a full python solver based on gradient descent.
             <span class="k">return</span> <span class="p">{</span><span class="s1">'X_hat'</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">X_hat</span><span class="p">}</span>
     </pre></div>
     </div>
-    <input  id='example-benchmark-005670b04cc64dfd80a022fd42dc4220-3' name='example-benchmark-005670b04cc64dfd80a022fd42dc4220' type='radio'><label for='example-benchmark-005670b04cc64dfd80a022fd42dc4220-3'>config.yml</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="c1">#loaded from minimal_benchmark/config.yml</span>
+    <input  id='example-benchmark-a5084e26f1ae441da9c8088bf43f44e2-3' name='example-benchmark-a5084e26f1ae441da9c8088bf43f44e2' type='radio'><label for='example-benchmark-a5084e26f1ae441da9c8088bf43f44e2-3'>config.yml</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="c1">#loaded from minimal_benchmark/config.yml</span>
     <span class="nt">plot_configs</span><span class="p">:</span>
     <span class="w">  </span><span class="nt">Subopt. (log)</span><span class="p">:</span>
     <span class="w">    </span><span class="nt">plot_kind</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">objective_curve</span>
@@ -250,8 +250,8 @@ and called from the Python solver.
     <pre class="code-cell-equiv">            <div class='display_example_benchmark'>
                     <p>We now update the following files:</p><br/>
                     <div class='sd-tab-set'>
-                        <label onclick="var a=document.createElement('a');a.href='data:application/zip;base64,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';a.download='julia_solver.zip';document.body.appendChild(a);a.click();document.body.removeChild(a);">&#x2B07; Download</label><div style='order:0;flex-basis:100%;height:0;overflow:hidden'></div>
-                        <input checked="checked" id='example-benchmark-2ad21c70178c45f9a83231d8717f4d92-0' name='example-benchmark-2ad21c70178c45f9a83231d8717f4d92' type='radio'><label for='example-benchmark-2ad21c70178c45f9a83231d8717f4d92-0'>solvers/julia_gd.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+                        <label onclick="var a=document.createElement('a');a.href='data:application/zip;base64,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';a.download='julia_solver.zip';document.body.appendChild(a);a.click();document.body.removeChild(a);">&#x2B07; Download</label><div style='order:0;flex-basis:100%;height:0;overflow:hidden'></div>
+                        <input checked="checked" id='example-benchmark-a6597897f724410ea64c2a862e5cf547-0' name='example-benchmark-a6597897f724410ea64c2a862e5cf547' type='radio'><label for='example-benchmark-a6597897f724410ea64c2a862e5cf547-0'>solvers/julia_gd.py</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">benchopt.helpers.julia</span><span class="w"> </span><span class="kn">import</span> <span class="n">JuliaSolver</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">benchopt.helpers.julia</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_jl_interpreter</span>
@@ -288,7 +288,7 @@ and called from the Python solver.
             <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="n">X_hat</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">X_hat</span><span class="p">)</span>
     </pre></div>
     </div>
-    <input  id='example-benchmark-2ad21c70178c45f9a83231d8717f4d92-1' name='example-benchmark-2ad21c70178c45f9a83231d8717f4d92' type='radio'><label for='example-benchmark-2ad21c70178c45f9a83231d8717f4d92-1'>solvers/julia_gd.jl</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="n">Core</span>
+    <input  id='example-benchmark-a6597897f724410ea64c2a862e5cf547-1' name='example-benchmark-a6597897f724410ea64c2a862e5cf547' type='radio'><label for='example-benchmark-a6597897f724410ea64c2a862e5cf547-1'>solvers/julia_gd.jl</label><div class='sd-tab-content'><div class="highlight"><pre><span></span><span class="k">using</span><span class="w"> </span><span class="n">Core</span>
 
 
     <span class="k">function</span><span class="w"> </span><span class="n">gradient_descent</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="n">lr</span><span class="p">,</span><span class="w"> </span><span class="n">n_iter</span><span class="p">)</span>
@@ -343,7 +343,7 @@ available in your environment, this command will use ``conda`` to install it.
 .. raw:: html
 
     <div class="output_subarea output_html rendered_html output_result">
-                <pre class="code-cell-equiv"><div class="highlight"><pre><span></span><span class="gp">$ </span>benchopt<span class="w"> </span>install<span class="w"> </span>temp_benchmark_0o7z8dpz/julia_solver<span class="w"> </span>-s<span class="w"> </span>julia-gd
+                <pre class="code-cell-equiv"><div class="highlight"><pre><span></span><span class="gp">$ </span>benchopt<span class="w"> </span>install<span class="w"> </span>temp_benchmark_cqjuat3o/julia_solver<span class="w"> </span>-s<span class="w"> </span>julia-gd
     </pre></div>
     </pre>
             
@@ -369,10 +369,10 @@ available in your environment, this command will use ``conda`` to install it.
     Executing transaction: ...working... done
     Installing pip dependencies: ...working... Ran pip subprocess with arguments:
     [&#x27;/home/circleci/miniconda/envs/benchopt-docs/bin/python&#x27;, &#x27;-m&#x27;, &#x27;pip&#x27;, 
-    &#x27;install&#x27;, &#x27;-U&#x27;, &#x27;-r&#x27;, &#x27;/tmp/condaenv.7v9y5fn0.requirements.txt&#x27;, 
+    &#x27;install&#x27;, &#x27;-U&#x27;, &#x27;-r&#x27;, &#x27;/tmp/condaenv.jake3fds.requirements.txt&#x27;, 
     &#x27;--exists-action=b&#x27;]
     Pip subprocess output:
-    Collecting julia (from -r /tmp/condaenv.7v9y5fn0.requirements.txt (line 1))
+    Collecting julia (from -r /tmp/condaenv.jake3fds.requirements.txt (line 1))
       Downloading julia-0.6.2-py2.py3-none-any.whl.metadata (2.4 kB)
     Downloading julia-0.6.2-py2.py3-none-any.whl (68 kB)
     Installing collected packages: julia
@@ -421,7 +421,7 @@ Then, we can run the benchmark and show the comparison.
 .. raw:: html
 
     <div class="output_subarea output_html rendered_html output_result">
-                <pre class="code-cell-equiv"><div class="highlight"><pre><span></span><span class="gp">$ </span>benchopt<span class="w"> </span>run<span class="w"> </span>temp_benchmark_0o7z8dpz/julia_solver<span class="w"> </span>-n<span class="w"> </span><span class="m">20</span><span class="w"> </span>-r<span class="w"> </span><span class="m">4</span>
+                <pre class="code-cell-equiv"><div class="highlight"><pre><span></span><span class="gp">$ </span>benchopt<span class="w"> </span>run<span class="w"> </span>temp_benchmark_cqjuat3o/julia_solver<span class="w"> </span>-n<span class="w"> </span><span class="m">20</span><span class="w"> </span>-r<span class="w"> </span><span class="m">4</span>
     </pre></div>
     </pre>
             
@@ -475,14 +475,14 @@ Then, we can run the benchmark and show the comparison.
       Installing known registries into `~/.julia`
            Added `General` registry to ~/.julia/registries
        Resolving package versions...
-       Installed VersionParsing ── v1.3.0
        Installed MacroTools ────── v0.5.17
-       Installed JSON ──────────── v1.13.4
-       Installed PyCall ────────── v1.97.0
-       Installed Conda ─────────── v1.10.3
        Installed Parsers ───────── v3.0.6
+       Installed VersionParsing ── v1.3.0
+       Installed PyCall ────────── v1.97.0
        Installed Preferences ───── v1.6.1
+       Installed JSON ──────────── v1.13.4
        Installed PrecompileTools ─ v1.4.0
+       Installed Conda ─────────── v1.10.3
        Installed StructUtils ───── v2.12.1
         Updating `~/.julia/environments/v1.13/Project.toml`
       [438e738f] + PyCall v1.97.0
@@ -532,15 +532,15 @@ Then, we can run the benchmark and show the comparison.
     Precompiling packages...
        0.9 s  ✓ VersionParsing
        1.2 s  ✓ Preferences
-       1.0 s  ✓ PrecompileTools
-       2.6 s  ✓ StructUtils
-       4.4 s  ✓ MacroTools
-      34.1 s  ✓ Parsers
-      22.2 s  ✓ JSON
+       0.8 s  ✓ PrecompileTools
+       2.3 s  ✓ StructUtils
+       3.7 s  ✓ MacroTools
+      31.8 s  ✓ Parsers
+      20.8 s  ✓ JSON
        0.5 s  ✓ JSON → JSONSerializationExt
        0.8 s  ✓ Conda
-      19.0 s  ✓ PyCall
-      10 dependencies successfully precompiled in 78 seconds. 19 already 
+      17.6 s  ✓ PyCall
+      10 dependencies successfully precompiled in 73 seconds. 19 already 
     precompiled.
     Julia Version 1.13.4
     Commit c1ac32ab733 (2026-11-13 17:30 UTC)
@@ -560,183 +560,183 @@ Then, we can run the benchmark and show the comparison.
       CPU: Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        171 s          0 s         26 s        869 s       
+           #1     0 MHz        238 s          0 s         58 s       1381 s       
     0 s  
-           #2     0 MHz        188 s          0 s         32 s        864 s       
-    0 s  
-           unknown: 
-                  speed         user         nice          sys         idle       
-    irq
-           #1     0 MHz        187 s          0 s         25 s        884 s       
+           #2     0 MHz        235 s          0 s         74 s       1387 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        195 s          0 s         32 s        867 s       
+           #1     0 MHz        245 s          0 s         61 s       1410 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        203 s          0 s         30 s        864 s       
+           #1     0 MHz        261 s          0 s         71 s       1385 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        211 s          0 s         31 s        856 s       
+           #1     0 MHz        258 s          0 s         69 s       1397 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        207 s          0 s         34 s        853 s       
+           #1     0 MHz        267 s          0 s         71 s       1380 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        203 s          0 s         28 s        872 s       
+           #1     0 MHz        265 s          0 s         71 s       1387 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        199 s          0 s         28 s        871 s       
+           #1     0 MHz        275 s          0 s         58 s       1398 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        214 s          0 s         26 s        857 s       
+           #1     0 MHz        263 s          0 s         59 s       1404 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        204 s          0 s         26 s        873 s       
+           #1     0 MHz        253 s          0 s         61 s       1408 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        209 s          0 s         29 s        866 s       
+           #1     0 MHz        271 s          0 s         61 s       1394 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        207 s          0 s         25 s        869 s       
+           #1     0 MHz        281 s          0 s         61 s       1381 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        202 s          0 s         26 s        868 s       
+           #1     0 MHz        247 s          0 s         60 s       1412 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        188 s          0 s         27 s        888 s       
+           #1     0 MHz        255 s          0 s         59 s       1411 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        210 s          0 s         28 s        863 s       
+           #1     0 MHz        256 s          0 s         59 s       1401 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        197 s          0 s         28 s        863 s       
+           #1     0 MHz        256 s          0 s         59 s       1408 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        204 s          0 s         28 s        865 s       
+           #1     0 MHz        251 s          0 s         61 s       1405 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        256 s          0 s         25 s        813 s       
+           #1     0 MHz        256 s          0 s         61 s       1408 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        228 s          0 s         32 s        829 s       
+           #1     0 MHz        316 s          0 s         59 s       1352 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        224 s          0 s         26 s        849 s       
+           #1     0 MHz        260 s          0 s         77 s       1378 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        194 s          0 s         31 s        873 s       
+           #1     0 MHz        263 s          0 s         63 s       1396 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        203 s          0 s         29 s        865 s       
+           #1     0 MHz        261 s          0 s         73 s       1375 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        204 s          0 s         29 s        866 s       
+           #1     0 MHz        268 s          0 s         70 s       1373 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        190 s          0 s         33 s        871 s       
+           #1     0 MHz        293 s          0 s         73 s       1349 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        189 s          0 s         26 s        878 s       
+           #1     0 MHz        265 s          0 s         70 s       1370 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        200 s          0 s         30 s        865 s       
+           #1     0 MHz        272 s          0 s         58 s       1383 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        207 s          0 s         26 s        867 s       
+           #1     0 MHz        256 s          0 s         61 s       1389 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        202 s          0 s         27 s        868 s       
+           #1     0 MHz        249 s          0 s         61 s       1406 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        203 s          0 s         28 s        865 s       
+           #1     0 MHz        265 s          0 s         62 s       1385 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        208 s          0 s         27 s        866 s       
+           #1     0 MHz        253 s          0 s         58 s       1401 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        201 s          0 s         28 s        872 s       
+           #1     0 MHz        276 s          0 s         61 s       1378 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        209 s          0 s         27 s        858 s       
+           #1     0 MHz        254 s          0 s         60 s       1405 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        221 s          0 s         27 s        850 s       
+           #1     0 MHz        261 s          0 s         59 s       1396 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        220 s          0 s         27 s        848 s       
+           #1     0 MHz        241 s          0 s         59 s       1412 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        201 s          0 s         27 s        865 s       
+           #1     0 MHz        242 s          0 s         60 s       1414 s       
     0 s  
-      Memory: 4.0 GB (726.35546875 MB free)
-      Uptime: 210.07 sec
-      Load Avg:  11.98  11.66  7.24
+           unknown: 
+                  speed         user         nice          sys         idle       
+    irq
+           #1     0 MHz        257 s          0 s         59 s       1401 s       
+    0 s  
+      Memory: 4.0 GB (727.5703125 MB free)
+      Uptime: 206.41 sec
+      Load Avg:  9.21  10.88  8.72
       WORD_SIZE: 64
       LLVM: libLLVM-20.1.8 (ORCJIT, skylake-avx512)
       GC: Built with stock GC
@@ -769,7 +769,7 @@ Then, we can run the benchmark and show the comparison.
       File &quot;/home/circleci/project/benchopt/base.py&quot;, line 117, in _set_objective
         self.set_objective(**objective_dict)
       File 
-    &quot;/home/circleci/project/examples/temp_benchmark_0o7z8dpz/julia_solver/solvers/
+    &quot;/home/circleci/project/examples/temp_benchmark_cqjuat3o/julia_solver/solvers/
     julia_gd.py&quot;, line 21, in set_objective
         jl = get_jl_interpreter()
              ^^^^^^^^^^^^^^^^^^^^
@@ -832,183 +832,183 @@ Then, we can run the benchmark and show the comparison.
       CPU: Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        200 s          0 s         30 s        989 s       
+           #1     0 MHz        248 s          0 s         62 s       1511 s       
     0 s  
-           #2     0 MHz        229 s          0 s         39 s        973 s       
-    0 s  
-           unknown: 
-                  speed         user         nice          sys         idle       
-    irq
-           #1     0 MHz        231 s          0 s         30 s        994 s       
+           #2     0 MHz        262 s          0 s         76 s       1504 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        253 s          0 s         38 s        963 s       
+           #1     0 MHz        258 s          0 s         64 s       1540 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        242 s          0 s         35 s        979 s       
+           #1     0 MHz        274 s          0 s         75 s       1515 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        256 s          0 s         35 s        966 s       
+           #1     0 MHz        272 s          0 s         72 s       1526 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        263 s          0 s         37 s        954 s       
+           #1     0 MHz        280 s          0 s         75 s       1511 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        245 s          0 s         32 s        987 s       
+           #1     0 MHz        278 s          0 s         74 s       1518 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        239 s          0 s         32 s        986 s       
+           #1     0 MHz        284 s          0 s         60 s       1533 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        254 s          0 s         30 s        972 s       
+           #1     0 MHz        271 s          0 s         62 s       1539 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        251 s          0 s         31 s        981 s       
+           #1     0 MHz        264 s          0 s         64 s       1541 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        244 s          0 s         34 s        988 s       
+           #1     0 MHz        282 s          0 s         64 s       1528 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        253 s          0 s         29 s        978 s       
+           #1     0 MHz        316 s          0 s         64 s       1491 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        247 s          0 s         30 s        979 s       
+           #1     0 MHz        257 s          0 s         63 s       1546 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        233 s          0 s         33 s        998 s       
+           #1     0 MHz        267 s          0 s         62 s       1544 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        247 s          0 s         33 s        981 s       
+           #1     0 MHz        268 s          0 s         62 s       1532 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        236 s          0 s         32 s        980 s       
+           #1     0 MHz        267 s          0 s         62 s       1541 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        240 s          0 s         33 s        986 s       
+           #1     0 MHz        262 s          0 s         64 s       1538 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        322 s          0 s         28 s        905 s       
+           #1     0 MHz        269 s          0 s         64 s       1539 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        268 s          0 s         36 s        944 s       
+           #1     0 MHz        326 s          0 s         62 s       1485 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        256 s          0 s         31 s        973 s       
+           #1     0 MHz        306 s          0 s         79 s       1476 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        232 s          0 s         38 s        987 s       
+           #1     0 MHz        299 s          0 s         67 s       1504 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        259 s          0 s         35 s        963 s       
+           #1     0 MHz        278 s          0 s         77 s       1502 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        242 s          0 s         32 s        982 s       
+           #1     0 MHz        280 s          0 s         74 s       1503 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        224 s          0 s         38 s        992 s       
+           #1     0 MHz        304 s          0 s         76 s       1482 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        228 s          0 s         31 s        992 s       
+           #1     0 MHz        281 s          0 s         73 s       1497 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        226 s          0 s         35 s        992 s       
+           #1     0 MHz        285 s          0 s         61 s       1515 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        232 s          0 s         32 s        996 s       
+           #1     0 MHz        264 s          0 s         64 s       1526 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        228 s          0 s         32 s        996 s       
+           #1     0 MHz        262 s          0 s         64 s       1537 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        239 s          0 s         33 s        982 s       
+           #1     0 MHz        274 s          0 s         65 s       1520 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        240 s          0 s         34 s        987 s       
+           #1     0 MHz        268 s          0 s         60 s       1530 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        238 s          0 s         34 s        990 s       
+           #1     0 MHz        285 s          0 s         64 s       1513 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        239 s          0 s         32 s        983 s       
+           #1     0 MHz        262 s          0 s         63 s       1541 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        253 s          0 s         32 s        973 s       
+           #1     0 MHz        270 s          0 s         63 s       1530 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        285 s          0 s         30 s        941 s       
+           #1     0 MHz        249 s          0 s         62 s       1548 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        242 s          0 s         33 s        977 s       
+           #1     0 MHz        250 s          0 s         64 s       1550 s       
     0 s  
-      Memory: 4.0 GB (1200.859375 MB free)
-      Uptime: 372.53 sec
-      Load Avg:  12.67  12.11  8.13
+           unknown: 
+                  speed         user         nice          sys         idle       
+    irq
+           #1     0 MHz        269 s          0 s         62 s       1534 s       
+    0 s  
+      Memory: 4.0 GB (576.90234375 MB free)
+      Uptime: 355.0 sec
+      Load Avg:  3.98  8.32  8.08
       WORD_SIZE: 64
       LLVM: libLLVM-20.1.8 (ORCJIT, skylake-avx512)
       GC: Built with stock GC
@@ -1037,7 +1037,7 @@ Then, we can run the benchmark and show the comparison.
       File &quot;/home/circleci/project/benchopt/base.py&quot;, line 117, in _set_objective
         self.set_objective(**objective_dict)
       File 
-    &quot;/home/circleci/project/examples/temp_benchmark_0o7z8dpz/julia_solver/solvers/
+    &quot;/home/circleci/project/examples/temp_benchmark_cqjuat3o/julia_solver/solvers/
     julia_gd.py&quot;, line 21, in set_objective
         jl = get_jl_interpreter()
              ^^^^^^^^^^^^^^^^^^^^
@@ -1087,183 +1087,183 @@ Then, we can run the benchmark and show the comparison.
       CPU: Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        201 s          0 s         30 s        992 s       
+           #1     0 MHz        248 s          0 s         62 s       1515 s       
     0 s  
-           #2     0 MHz        230 s          0 s         39 s        976 s       
-    0 s  
-           unknown: 
-                  speed         user         nice          sys         idle       
-    irq
-           #1     0 MHz        234 s          0 s         30 s        996 s       
+           #2     0 MHz        264 s          0 s         76 s       1506 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        253 s          0 s         38 s        967 s       
+           #1     0 MHz        259 s          0 s         64 s       1544 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        244 s          0 s         35 s        982 s       
+           #1     0 MHz        274 s          0 s         75 s       1518 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        257 s          0 s         35 s        970 s       
+           #1     0 MHz        273 s          0 s         72 s       1529 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        266 s          0 s         38 s        955 s       
+           #1     0 MHz        280 s          0 s         75 s       1515 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        248 s          0 s         32 s        988 s       
+           #1     0 MHz        278 s          0 s         74 s       1522 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        241 s          0 s         32 s        988 s       
+           #1     0 MHz        284 s          0 s         60 s       1537 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        257 s          0 s         31 s        974 s       
+           #1     0 MHz        272 s          0 s         62 s       1543 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        252 s          0 s         31 s        984 s       
+           #1     0 MHz        264 s          0 s         64 s       1545 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        245 s          0 s         34 s        991 s       
+           #1     0 MHz        282 s          0 s         64 s       1532 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        253 s          0 s         30 s        982 s       
+           #1     0 MHz        316 s          0 s         64 s       1494 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        248 s          0 s         30 s        982 s       
+           #1     0 MHz        257 s          0 s         63 s       1549 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        235 s          0 s         33 s       1000 s       
+           #1     0 MHz        267 s          0 s         62 s       1548 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        248 s          0 s         33 s        984 s       
+           #1     0 MHz        268 s          0 s         63 s       1536 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        236 s          0 s         32 s        984 s       
+           #1     0 MHz        267 s          0 s         62 s       1545 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        241 s          0 s         33 s        989 s       
+           #1     0 MHz        262 s          0 s         65 s       1541 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        323 s          0 s         28 s        909 s       
+           #1     0 MHz        269 s          0 s         64 s       1543 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        269 s          0 s         36 s        948 s       
+           #1     0 MHz        326 s          0 s         62 s       1489 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        256 s          0 s         31 s        977 s       
+           #1     0 MHz        306 s          0 s         79 s       1480 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        232 s          0 s         38 s        991 s       
+           #1     0 MHz        299 s          0 s         67 s       1508 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        260 s          0 s         35 s        966 s       
+           #1     0 MHz        278 s          0 s         77 s       1506 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        244 s          0 s         33 s        984 s       
+           #1     0 MHz        280 s          0 s         74 s       1507 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        225 s          0 s         38 s        995 s       
+           #1     0 MHz        304 s          0 s         76 s       1486 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        229 s          0 s         31 s        994 s       
+           #1     0 MHz        282 s          0 s         73 s       1500 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        227 s          0 s         35 s        995 s       
+           #1     0 MHz        285 s          0 s         61 s       1519 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        233 s          0 s         32 s       1000 s       
+           #1     0 MHz        264 s          0 s         64 s       1530 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        228 s          0 s         32 s       1000 s       
+           #1     0 MHz        262 s          0 s         64 s       1540 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        239 s          0 s         34 s        986 s       
+           #1     0 MHz        274 s          0 s         65 s       1524 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        240 s          0 s         34 s        990 s       
+           #1     0 MHz        269 s          0 s         60 s       1533 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        239 s          0 s         34 s        993 s       
+           #1     0 MHz        286 s          0 s         64 s       1517 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        239 s          0 s         32 s        987 s       
+           #1     0 MHz        262 s          0 s         63 s       1545 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        254 s          0 s         33 s        976 s       
+           #1     0 MHz        271 s          0 s         63 s       1534 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        288 s          0 s         30 s        942 s       
+           #1     0 MHz        250 s          0 s         62 s       1552 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        243 s          0 s         33 s        981 s       
+           #1     0 MHz        250 s          0 s         64 s       1554 s       
     0 s  
-      Memory: 4.0 GB (1165.9140625 MB free)
-      Uptime: 376.92 sec
-      Load Avg:  12.38  12.05  8.14
+           unknown: 
+                  speed         user         nice          sys         idle       
+    irq
+           #1     0 MHz        269 s          0 s         63 s       1538 s       
+    0 s  
+      Memory: 4.0 GB (514.47265625 MB free)
+      Uptime: 359.1 sec
+      Load Avg:  4.14  8.28  8.07
       WORD_SIZE: 64
       LLVM: libLLVM-20.1.8 (ORCJIT, skylake-avx512)
       GC: Built with stock GC
@@ -1292,7 +1292,7 @@ Then, we can run the benchmark and show the comparison.
       File &quot;/home/circleci/project/benchopt/base.py&quot;, line 117, in _set_objective
         self.set_objective(**objective_dict)
       File 
-    &quot;/home/circleci/project/examples/temp_benchmark_0o7z8dpz/julia_solver/solvers/
+    &quot;/home/circleci/project/examples/temp_benchmark_cqjuat3o/julia_solver/solvers/
     julia_gd.py&quot;, line 21, in set_objective
         jl = get_jl_interpreter()
              ^^^^^^^^^^^^^^^^^^^^
@@ -1342,183 +1342,183 @@ Then, we can run the benchmark and show the comparison.
       CPU: Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        203 s          0 s         30 s        993 s       
+           #1     0 MHz        248 s          0 s         62 s       1517 s       
     0 s  
-           #2     0 MHz        231 s          0 s         40 s        978 s       
-    0 s  
-           unknown: 
-                  speed         user         nice          sys         idle       
-    irq
-           #1     0 MHz        236 s          0 s         30 s        996 s       
+           #2     0 MHz        265 s          0 s         76 s       1508 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        254 s          0 s         38 s        968 s       
+           #1     0 MHz        259 s          0 s         64 s       1546 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        245 s          0 s         35 s        983 s       
+           #1     0 MHz        274 s          0 s         75 s       1521 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        258 s          0 s         35 s        972 s       
+           #1     0 MHz        273 s          0 s         72 s       1532 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        267 s          0 s         38 s        957 s       
+           #1     0 MHz        280 s          0 s         75 s       1517 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        251 s          0 s         32 s        988 s       
+           #1     0 MHz        279 s          0 s         74 s       1524 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        243 s          0 s         33 s        989 s       
+           #1     0 MHz        284 s          0 s         60 s       1540 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        259 s          0 s         31 s        974 s       
+           #1     0 MHz        272 s          0 s         62 s       1545 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        253 s          0 s         31 s        986 s       
+           #1     0 MHz        264 s          0 s         64 s       1547 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        246 s          0 s         34 s        992 s       
+           #1     0 MHz        282 s          0 s         64 s       1534 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        254 s          0 s         30 s        983 s       
+           #1     0 MHz        317 s          0 s         64 s       1496 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        249 s          0 s         30 s        984 s       
+           #1     0 MHz        257 s          0 s         63 s       1552 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        236 s          0 s         33 s       1002 s       
+           #1     0 MHz        267 s          0 s         62 s       1550 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        249 s          0 s         33 s        986 s       
+           #1     0 MHz        268 s          0 s         63 s       1538 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        237 s          0 s         32 s        986 s       
+           #1     0 MHz        268 s          0 s         62 s       1547 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        242 s          0 s         33 s        991 s       
+           #1     0 MHz        262 s          0 s         65 s       1544 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        324 s          0 s         29 s        910 s       
+           #1     0 MHz        269 s          0 s         64 s       1545 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        269 s          0 s         36 s        950 s       
+           #1     0 MHz        326 s          0 s         62 s       1492 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        257 s          0 s         31 s        979 s       
+           #1     0 MHz        307 s          0 s         79 s       1482 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        233 s          0 s         38 s        993 s       
+           #1     0 MHz        299 s          0 s         67 s       1510 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        263 s          0 s         35 s        966 s       
+           #1     0 MHz        278 s          0 s         77 s       1508 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        245 s          0 s         33 s        985 s       
+           #1     0 MHz        280 s          0 s         74 s       1509 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        226 s          0 s         38 s        997 s       
+           #1     0 MHz        304 s          0 s         76 s       1489 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        231 s          0 s         31 s        996 s       
+           #1     0 MHz        282 s          0 s         73 s       1503 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        228 s          0 s         35 s        996 s       
+           #1     0 MHz        285 s          0 s         61 s       1521 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        234 s          0 s         32 s       1001 s       
+           #1     0 MHz        264 s          0 s         64 s       1532 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        229 s          0 s         32 s       1002 s       
+           #1     0 MHz        263 s          0 s         64 s       1543 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        240 s          0 s         34 s        988 s       
+           #1     0 MHz        276 s          0 s         65 s       1525 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        241 s          0 s         34 s        992 s       
+           #1     0 MHz        269 s          0 s         60 s       1536 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        241 s          0 s         34 s        994 s       
+           #1     0 MHz        286 s          0 s         64 s       1519 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        240 s          0 s         32 s        989 s       
+           #1     0 MHz        262 s          0 s         63 s       1547 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        255 s          0 s         33 s        978 s       
+           #1     0 MHz        271 s          0 s         63 s       1536 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        289 s          0 s         30 s        944 s       
+           #1     0 MHz        250 s          0 s         62 s       1555 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        244 s          0 s         33 s        982 s       
+           #1     0 MHz        250 s          0 s         64 s       1556 s       
     0 s  
-      Memory: 4.0 GB (1228.42578125 MB free)
-      Uptime: 379.75 sec
-      Load Avg:  12.38  12.05  8.14
+           unknown: 
+                  speed         user         nice          sys         idle       
+    irq
+           #1     0 MHz        269 s          0 s         63 s       1540 s       
+    0 s  
+      Memory: 4.0 GB (514.07421875 MB free)
+      Uptime: 361.58 sec
+      Load Avg:  4.37  8.26  8.07
       WORD_SIZE: 64
       LLVM: libLLVM-20.1.8 (ORCJIT, skylake-avx512)
       GC: Built with stock GC
@@ -1547,7 +1547,7 @@ Then, we can run the benchmark and show the comparison.
       File &quot;/home/circleci/project/benchopt/base.py&quot;, line 117, in _set_objective
         self.set_objective(**objective_dict)
       File 
-    &quot;/home/circleci/project/examples/temp_benchmark_0o7z8dpz/julia_solver/solvers/
+    &quot;/home/circleci/project/examples/temp_benchmark_cqjuat3o/julia_solver/solvers/
     julia_gd.py&quot;, line 21, in set_objective
         jl = get_jl_interpreter()
              ^^^^^^^^^^^^^^^^^^^^
@@ -1597,183 +1597,183 @@ Then, we can run the benchmark and show the comparison.
       CPU: Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        204 s          0 s         30 s        994 s       
+           #1     0 MHz        249 s          0 s         62 s       1519 s       
     0 s  
-           #2     0 MHz        231 s          0 s         40 s        980 s       
-    0 s  
-           unknown: 
-                  speed         user         nice          sys         idle       
-    irq
-           #1     0 MHz        237 s          0 s         30 s        998 s       
+           #2     0 MHz        265 s          0 s         76 s       1510 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        255 s          0 s         38 s        970 s       
+           #1     0 MHz        259 s          0 s         65 s       1548 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        245 s          0 s         35 s        986 s       
+           #1     0 MHz        274 s          0 s         75 s       1523 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        258 s          0 s         35 s        974 s       
+           #1     0 MHz        273 s          0 s         72 s       1534 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        268 s          0 s         38 s        958 s       
+           #1     0 MHz        281 s          0 s         75 s       1519 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        252 s          0 s         32 s        990 s       
+           #1     0 MHz        279 s          0 s         74 s       1526 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        244 s          0 s         33 s        991 s       
+           #1     0 MHz        284 s          0 s         61 s       1542 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        259 s          0 s         31 s        976 s       
+           #1     0 MHz        272 s          0 s         62 s       1548 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        253 s          0 s         31 s        988 s       
+           #1     0 MHz        265 s          0 s         64 s       1549 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        247 s          0 s         34 s        994 s       
+           #1     0 MHz        283 s          0 s         64 s       1535 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        255 s          0 s         30 s        985 s       
+           #1     0 MHz        317 s          0 s         64 s       1499 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        250 s          0 s         30 s        985 s       
+           #1     0 MHz        257 s          0 s         63 s       1554 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        237 s          0 s         34 s       1004 s       
+           #1     0 MHz        267 s          0 s         62 s       1553 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        250 s          0 s         33 s        988 s       
+           #1     0 MHz        269 s          0 s         63 s       1541 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        239 s          0 s         32 s        987 s       
+           #1     0 MHz        268 s          0 s         62 s       1549 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        243 s          0 s         33 s        992 s       
+           #1     0 MHz        262 s          0 s         65 s       1546 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        326 s          0 s         29 s        911 s       
+           #1     0 MHz        270 s          0 s         64 s       1547 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        271 s          0 s         37 s        951 s       
+           #1     0 MHz        326 s          0 s         62 s       1494 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        257 s          0 s         31 s        980 s       
+           #1     0 MHz        308 s          0 s         80 s       1483 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        235 s          0 s         38 s        994 s       
+           #1     0 MHz        299 s          0 s         67 s       1513 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        266 s          0 s         35 s        966 s       
+           #1     0 MHz        278 s          0 s         77 s       1510 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        247 s          0 s         33 s        986 s       
+           #1     0 MHz        280 s          0 s         74 s       1511 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        227 s          0 s         38 s        998 s       
+           #1     0 MHz        305 s          0 s         76 s       1491 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        231 s          0 s         32 s        997 s       
+           #1     0 MHz        282 s          0 s         74 s       1505 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        230 s          0 s         36 s        998 s       
+           #1     0 MHz        286 s          0 s         62 s       1523 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        235 s          0 s         32 s       1003 s       
+           #1     0 MHz        264 s          0 s         64 s       1535 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        232 s          0 s         32 s       1002 s       
+           #1     0 MHz        263 s          0 s         64 s       1545 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        241 s          0 s         34 s        989 s       
+           #1     0 MHz        276 s          0 s         65 s       1527 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        242 s          0 s         34 s        994 s       
+           #1     0 MHz        269 s          0 s         60 s       1538 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        241 s          0 s         34 s        996 s       
+           #1     0 MHz        286 s          0 s         64 s       1521 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        241 s          0 s         33 s        990 s       
+           #1     0 MHz        262 s          0 s         63 s       1550 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        256 s          0 s         33 s        980 s       
+           #1     0 MHz        271 s          0 s         63 s       1539 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        290 s          0 s         30 s        946 s       
+           #1     0 MHz        250 s          0 s         62 s       1557 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        245 s          0 s         33 s        984 s       
+           #1     0 MHz        250 s          0 s         64 s       1558 s       
     0 s  
-      Memory: 4.0 GB (1280.54296875 MB free)
-      Uptime: 382.54 sec
-      Load Avg:  12.83  12.15  8.19
+           unknown: 
+                  speed         user         nice          sys         idle       
+    irq
+           #1     0 MHz        270 s          0 s         63 s       1542 s       
+    0 s  
+      Memory: 4.0 GB (513.72265625 MB free)
+      Uptime: 364.09 sec
+      Load Avg:  4.37  8.26  8.07
       WORD_SIZE: 64
       LLVM: libLLVM-20.1.8 (ORCJIT, skylake-avx512)
       GC: Built with stock GC
@@ -1802,7 +1802,7 @@ Then, we can run the benchmark and show the comparison.
       File &quot;/home/circleci/project/benchopt/base.py&quot;, line 117, in _set_objective
         self.set_objective(**objective_dict)
       File 
-    &quot;/home/circleci/project/examples/temp_benchmark_0o7z8dpz/julia_solver/solvers/
+    &quot;/home/circleci/project/examples/temp_benchmark_cqjuat3o/julia_solver/solvers/
     julia_gd.py&quot;, line 21, in set_objective
         jl = get_jl_interpreter()
              ^^^^^^^^^^^^^^^^^^^^
@@ -1852,183 +1852,183 @@ Then, we can run the benchmark and show the comparison.
       CPU: Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        204 s          0 s         30 s        997 s       
+           #1     0 MHz        249 s          0 s         62 s       1521 s       
     0 s  
-           #2     0 MHz        233 s          0 s         40 s        981 s       
-    0 s  
-           unknown: 
-                  speed         user         nice          sys         idle       
-    irq
-           #1     0 MHz        237 s          0 s         31 s       1000 s       
+           #2     0 MHz        265 s          0 s         76 s       1512 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        256 s          0 s         38 s        972 s       
+           #1     0 MHz        259 s          0 s         65 s       1551 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        246 s          0 s         35 s        988 s       
+           #1     0 MHz        274 s          0 s         75 s       1526 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        258 s          0 s         35 s        976 s       
+           #1     0 MHz        273 s          0 s         72 s       1536 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        269 s          0 s         38 s        960 s       
+           #1     0 MHz        281 s          0 s         75 s       1521 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        252 s          0 s         32 s        992 s       
+           #1     0 MHz        279 s          0 s         74 s       1528 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        245 s          0 s         33 s        992 s       
+           #1     0 MHz        284 s          0 s         61 s       1545 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        260 s          0 s         31 s        978 s       
+           #1     0 MHz        272 s          0 s         62 s       1550 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        254 s          0 s         31 s        990 s       
+           #1     0 MHz        265 s          0 s         64 s       1552 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        247 s          0 s         34 s        996 s       
+           #1     0 MHz        283 s          0 s         64 s       1538 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        255 s          0 s         30 s        987 s       
+           #1     0 MHz        317 s          0 s         64 s       1501 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        252 s          0 s         31 s        986 s       
+           #1     0 MHz        257 s          0 s         63 s       1556 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        238 s          0 s         34 s       1005 s       
+           #1     0 MHz        267 s          0 s         62 s       1555 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        250 s          0 s         34 s        990 s       
+           #1     0 MHz        269 s          0 s         63 s       1543 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        239 s          0 s         33 s        989 s       
+           #1     0 MHz        268 s          0 s         62 s       1551 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        244 s          0 s         33 s        994 s       
+           #1     0 MHz        263 s          0 s         65 s       1548 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        328 s          0 s         29 s        911 s       
+           #1     0 MHz        270 s          0 s         64 s       1550 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        271 s          0 s         37 s        953 s       
+           #1     0 MHz        327 s          0 s         62 s       1497 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        259 s          0 s         31 s        982 s       
+           #1     0 MHz        309 s          0 s         80 s       1484 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        235 s          0 s         38 s        996 s       
+           #1     0 MHz        299 s          0 s         67 s       1515 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        267 s          0 s         35 s        967 s       
+           #1     0 MHz        279 s          0 s         77 s       1513 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        248 s          0 s         33 s        987 s       
+           #1     0 MHz        281 s          0 s         74 s       1513 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        227 s          0 s         38 s       1000 s       
+           #1     0 MHz        305 s          0 s         76 s       1493 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        232 s          0 s         32 s        999 s       
+           #1     0 MHz        283 s          0 s         74 s       1506 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        230 s          0 s         36 s       1000 s       
+           #1     0 MHz        286 s          0 s         62 s       1525 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        236 s          0 s         32 s       1005 s       
+           #1     0 MHz        264 s          0 s         64 s       1537 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        234 s          0 s         32 s       1002 s       
+           #1     0 MHz        263 s          0 s         65 s       1547 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        242 s          0 s         34 s        991 s       
+           #1     0 MHz        276 s          0 s         65 s       1529 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        242 s          0 s         34 s        996 s       
+           #1     0 MHz        270 s          0 s         60 s       1540 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        242 s          0 s         34 s        998 s       
+           #1     0 MHz        286 s          0 s         64 s       1524 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        242 s          0 s         33 s        992 s       
+           #1     0 MHz        262 s          0 s         63 s       1552 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        256 s          0 s         33 s        982 s       
+           #1     0 MHz        271 s          0 s         63 s       1541 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        290 s          0 s         30 s        948 s       
+           #1     0 MHz        250 s          0 s         62 s       1559 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        245 s          0 s         34 s        986 s       
+           #1     0 MHz        250 s          0 s         64 s       1561 s       
     0 s  
-      Memory: 4.0 GB (1308.58984375 MB free)
-      Uptime: 385.38 sec
-      Load Avg:  12.83  12.15  8.19
+           unknown: 
+                  speed         user         nice          sys         idle       
+    irq
+           #1     0 MHz        270 s          0 s         63 s       1544 s       
+    0 s  
+      Memory: 4.0 GB (513.79296875 MB free)
+      Uptime: 366.58 sec
+      Load Avg:  4.42  8.2  8.05
       WORD_SIZE: 64
       LLVM: libLLVM-20.1.8 (ORCJIT, skylake-avx512)
       GC: Built with stock GC
@@ -2057,7 +2057,7 @@ Then, we can run the benchmark and show the comparison.
       File &quot;/home/circleci/project/benchopt/base.py&quot;, line 117, in _set_objective
         self.set_objective(**objective_dict)
       File 
-    &quot;/home/circleci/project/examples/temp_benchmark_0o7z8dpz/julia_solver/solvers/
+    &quot;/home/circleci/project/examples/temp_benchmark_cqjuat3o/julia_solver/solvers/
     julia_gd.py&quot;, line 21, in set_objective
         jl = get_jl_interpreter()
              ^^^^^^^^^^^^^^^^^^^^
@@ -2107,183 +2107,183 @@ Then, we can run the benchmark and show the comparison.
       CPU: Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        204 s          0 s         30 s        999 s       
+           #1     0 MHz        249 s          0 s         62 s       1523 s       
     0 s  
-           #2     0 MHz        233 s          0 s         40 s        984 s       
-    0 s  
-           unknown: 
-                  speed         user         nice          sys         idle       
-    irq
-           #1     0 MHz        238 s          0 s         31 s       1002 s       
+           #2     0 MHz        265 s          0 s         76 s       1515 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        257 s          0 s         38 s        973 s       
+           #1     0 MHz        259 s          0 s         65 s       1553 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        246 s          0 s         35 s        990 s       
+           #1     0 MHz        274 s          0 s         75 s       1528 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        259 s          0 s         35 s        978 s       
+           #1     0 MHz        274 s          0 s         72 s       1538 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        269 s          0 s         38 s        962 s       
+           #1     0 MHz        281 s          0 s         75 s       1524 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        252 s          0 s         33 s        994 s       
+           #1     0 MHz        279 s          0 s         74 s       1531 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        245 s          0 s         33 s        995 s       
+           #1     0 MHz        284 s          0 s         61 s       1547 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        261 s          0 s         31 s        979 s       
+           #1     0 MHz        272 s          0 s         62 s       1553 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        254 s          0 s         31 s        993 s       
+           #1     0 MHz        265 s          0 s         64 s       1554 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        247 s          0 s         34 s        999 s       
+           #1     0 MHz        283 s          0 s         64 s       1540 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        257 s          0 s         30 s        988 s       
+           #1     0 MHz        317 s          0 s         64 s       1504 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        252 s          0 s         31 s        988 s       
+           #1     0 MHz        258 s          0 s         63 s       1559 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        239 s          0 s         34 s       1007 s       
+           #1     0 MHz        267 s          0 s         62 s       1558 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        251 s          0 s         34 s        992 s       
+           #1     0 MHz        269 s          0 s         63 s       1545 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        240 s          0 s         33 s        991 s       
+           #1     0 MHz        268 s          0 s         62 s       1554 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        244 s          0 s         33 s        996 s       
+           #1     0 MHz        263 s          0 s         65 s       1551 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        331 s          0 s         29 s        911 s       
+           #1     0 MHz        270 s          0 s         64 s       1552 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        274 s          0 s         37 s        953 s       
+           #1     0 MHz        328 s          0 s         63 s       1497 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        262 s          0 s         31 s        982 s       
+           #1     0 MHz        309 s          0 s         80 s       1487 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        237 s          0 s         38 s        997 s       
+           #1     0 MHz        299 s          0 s         67 s       1518 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        268 s          0 s         36 s        969 s       
+           #1     0 MHz        279 s          0 s         77 s       1515 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        249 s          0 s         33 s        990 s       
+           #1     0 MHz        281 s          0 s         74 s       1516 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        228 s          0 s         38 s       1002 s       
+           #1     0 MHz        305 s          0 s         76 s       1495 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        232 s          0 s         32 s       1002 s       
+           #1     0 MHz        284 s          0 s         74 s       1508 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        230 s          0 s         36 s       1002 s       
+           #1     0 MHz        286 s          0 s         62 s       1527 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        236 s          0 s         32 s       1007 s       
+           #1     0 MHz        264 s          0 s         64 s       1539 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        237 s          0 s         33 s       1002 s       
+           #1     0 MHz        263 s          0 s         65 s       1549 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        243 s          0 s         34 s        992 s       
+           #1     0 MHz        276 s          0 s         65 s       1532 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        243 s          0 s         35 s        998 s       
+           #1     0 MHz        270 s          0 s         60 s       1543 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        242 s          0 s         34 s       1000 s       
+           #1     0 MHz        286 s          0 s         64 s       1526 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        242 s          0 s         33 s        995 s       
+           #1     0 MHz        262 s          0 s         63 s       1554 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        257 s          0 s         33 s        984 s       
+           #1     0 MHz        271 s          0 s         63 s       1544 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        291 s          0 s         30 s        950 s       
+           #1     0 MHz        250 s          0 s         62 s       1562 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        245 s          0 s         34 s        988 s       
+           #1     0 MHz        250 s          0 s         64 s       1563 s       
     0 s  
-      Memory: 4.0 GB (1335.7265625 MB free)
-      Uptime: 388.06 sec
-      Load Avg:  13.0  12.2  8.23
+           unknown: 
+                  speed         user         nice          sys         idle       
+    irq
+           #1     0 MHz        270 s          0 s         63 s       1547 s       
+    0 s  
+      Memory: 4.0 GB (513.625 MB free)
+      Uptime: 369.23 sec
+      Load Avg:  4.42  8.2  8.05
       WORD_SIZE: 64
       LLVM: libLLVM-20.1.8 (ORCJIT, skylake-avx512)
       GC: Built with stock GC
@@ -2312,7 +2312,7 @@ Then, we can run the benchmark and show the comparison.
       File &quot;/home/circleci/project/benchopt/base.py&quot;, line 117, in _set_objective
         self.set_objective(**objective_dict)
       File 
-    &quot;/home/circleci/project/examples/temp_benchmark_0o7z8dpz/julia_solver/solvers/
+    &quot;/home/circleci/project/examples/temp_benchmark_cqjuat3o/julia_solver/solvers/
     julia_gd.py&quot;, line 21, in set_objective
         jl = get_jl_interpreter()
              ^^^^^^^^^^^^^^^^^^^^
@@ -2362,183 +2362,183 @@ Then, we can run the benchmark and show the comparison.
       CPU: Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        204 s          0 s         30 s       1002 s       
+           #1     0 MHz        250 s          0 s         62 s       1524 s       
     0 s  
-           #2     0 MHz        233 s          0 s         40 s        985 s       
-    0 s  
-           unknown: 
-                  speed         user         nice          sys         idle       
-    irq
-           #1     0 MHz        240 s          0 s         31 s       1002 s       
+           #2     0 MHz        265 s          0 s         76 s       1517 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        257 s          0 s         38 s        976 s       
+           #1     0 MHz        259 s          0 s         65 s       1556 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        246 s          0 s         35 s        992 s       
+           #1     0 MHz        275 s          0 s         75 s       1531 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        260 s          0 s         36 s        980 s       
+           #1     0 MHz        274 s          0 s         72 s       1541 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        270 s          0 s         38 s        964 s       
+           #1     0 MHz        281 s          0 s         75 s       1526 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        253 s          0 s         33 s        997 s       
+           #1     0 MHz        279 s          0 s         74 s       1534 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        246 s          0 s         33 s        997 s       
+           #1     0 MHz        284 s          0 s         61 s       1550 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        263 s          0 s         31 s        981 s       
+           #1     0 MHz        272 s          0 s         62 s       1556 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        254 s          0 s         31 s        995 s       
+           #1     0 MHz        265 s          0 s         64 s       1557 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        248 s          0 s         34 s       1001 s       
+           #1     0 MHz        284 s          0 s         64 s       1543 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        258 s          0 s         30 s        990 s       
+           #1     0 MHz        317 s          0 s         64 s       1506 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        253 s          0 s         31 s        990 s       
+           #1     0 MHz        258 s          0 s         63 s       1562 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        239 s          0 s         34 s       1009 s       
+           #1     0 MHz        267 s          0 s         62 s       1560 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        251 s          0 s         34 s        994 s       
+           #1     0 MHz        269 s          0 s         63 s       1548 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        240 s          0 s         33 s        993 s       
+           #1     0 MHz        268 s          0 s         62 s       1556 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        245 s          0 s         34 s        998 s       
+           #1     0 MHz        263 s          0 s         65 s       1553 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        334 s          0 s         29 s        911 s       
+           #1     0 MHz        270 s          0 s         64 s       1554 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        274 s          0 s         37 s        955 s       
+           #1     0 MHz        329 s          0 s         63 s       1499 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        262 s          0 s         31 s        984 s       
+           #1     0 MHz        309 s          0 s         80 s       1490 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        239 s          0 s         38 s        997 s       
+           #1     0 MHz        299 s          0 s         67 s       1520 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        268 s          0 s         36 s        971 s       
+           #1     0 MHz        279 s          0 s         77 s       1517 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        249 s          0 s         33 s        992 s       
+           #1     0 MHz        281 s          0 s         74 s       1518 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        228 s          0 s         38 s       1005 s       
+           #1     0 MHz        305 s          0 s         76 s       1498 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        233 s          0 s         32 s       1004 s       
+           #1     0 MHz        284 s          0 s         74 s       1510 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        232 s          0 s         36 s       1003 s       
+           #1     0 MHz        286 s          0 s         62 s       1529 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        236 s          0 s         32 s       1010 s       
+           #1     0 MHz        265 s          0 s         64 s       1542 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        240 s          0 s         33 s       1002 s       
+           #1     0 MHz        263 s          0 s         65 s       1552 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        244 s          0 s         34 s        994 s       
+           #1     0 MHz        276 s          0 s         65 s       1535 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        243 s          0 s         35 s       1001 s       
+           #1     0 MHz        270 s          0 s         61 s       1546 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        242 s          0 s         34 s       1003 s       
+           #1     0 MHz        287 s          0 s         64 s       1529 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        242 s          0 s         33 s        997 s       
+           #1     0 MHz        262 s          0 s         64 s       1557 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        257 s          0 s         33 s        986 s       
+           #1     0 MHz        271 s          0 s         63 s       1546 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        293 s          0 s         31 s        950 s       
+           #1     0 MHz        250 s          0 s         62 s       1564 s       
     0 s  
            unknown: 
                   speed         user         nice          sys         idle       
     irq
-           #1     0 MHz        246 s          0 s         34 s        991 s       
+           #1     0 MHz        250 s          0 s         64 s       1566 s       
     0 s  
-      Memory: 4.0 GB (1341.02734375 MB free)
-      Uptime: 390.81 sec
-      Load Avg:  13.0  12.2  8.23
+           unknown: 
+                  speed         user         nice          sys         idle       
+    irq
+           #1     0 MHz        270 s          0 s         63 s       1549 s       
+    0 s  
+      Memory: 4.0 GB (512.87890625 MB free)
+      Uptime: 371.95 sec
+      Load Avg:  4.23  8.1  8.02
       WORD_SIZE: 64
       LLVM: libLLVM-20.1.8 (ORCJIT, skylake-avx512)
       GC: Built with stock GC
@@ -2567,7 +2567,7 @@ Then, we can run the benchmark and show the comparison.
       File &quot;/home/circleci/project/benchopt/base.py&quot;, line 117, in _set_objective
         self.set_objective(**objective_dict)
       File 
-    &quot;/home/circleci/project/examples/temp_benchmark_0o7z8dpz/julia_solver/solvers/
+    &quot;/home/circleci/project/examples/temp_benchmark_cqjuat3o/julia_solver/solvers/
     julia_gd.py&quot;, line 21, in set_objective
         jl = get_jl_interpreter()
              ^^^^^^^^^^^^^^^^^^^^
@@ -2587,7 +2587,7 @@ Then, we can run the benchmark and show the comparison.
     RuntimeError: &lt;exception str() failed&gt;
     <span style="color: #000080; text-decoration-color: #000080; font-weight: bold">    |--Julia-GD[lr=0.01]:</span> <span style="color: #800000; text-decoration-color: #800000; font-weight: bold">error</span>                                               
     <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">Saving result in: </span>
-    <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">temp_benchmark_0o7z8dpz/julia_solver/outputs/benchopt_run_2026-12-11_12h26m24.</span>
+    <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">temp_benchmark_cqjuat3o/julia_solver/outputs/benchopt_run_2026-12-11_12h37m05.</span>
     <span style="color: #008000; text-decoration-color: #008000; font-weight: bold">parquet</span>
     /home/circleci/project/benchopt/plotting/__init__.py:94: FutureWarning: View 
     &#x27;Subopt. (log)&#x27; uses the deprecated options [&#x27;scale&#x27;]. Update it in the 
@@ -2601,14 +2601,14 @@ Then, we can run the benchmark and show the comparison.
       warnings.warn(
     Rendering benchmark results...
        Processing 
-    temp_benchmark_0o7z8dpz/julia_solver/outputs/benchopt_run_2026-12-11_12h26m24.
+    temp_benchmark_cqjuat3o/julia_solver/outputs/benchopt_run_2026-12-11_12h37m05.
     parquet
     done
     Writing results to 
-    temp_benchmark_0o7z8dpz/julia_solver/outputs/julia_solver_benchopt_run_2026-12
-    -11_12h26m24.html
+    temp_benchmark_cqjuat3o/julia_solver/outputs/julia_solver_benchopt_run_2026-12
+    -11_12h37m05.html
     Writing julia_solver index to 
-    temp_benchmark_0o7z8dpz/julia_solver/outputs/julia_solver.html
+    temp_benchmark_cqjuat3o/julia_solver/outputs/julia_solver.html
 
 
 
@@ -2634,7 +2634,7 @@ other, hinting to a loading time for the solver.
 
 .. rst-class:: sphx-glr-timing
 
-   **Total running time of the script:** (3 minutes 33.391 seconds)
+   **Total running time of the script:** (3 minutes 17.845 seconds)
 
 
 .. _sphx_glr_download_auto_examples_run_julia_solver.py:

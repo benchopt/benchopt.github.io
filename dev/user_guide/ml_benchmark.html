@@ -282,6 +282,7 @@
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../available_benchmarks.html">Available benchmarks</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://benchopt.github.io/results/">Results website</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../contrib.html">How to contribute</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../whats_new.html">What’s new</a></li>
 </ul>
@@ -413,7 +414,12 @@ must be defined by the user. A typical workflow is the following:</p>
         <span class="c1"># Specify a cross-validation splitter as the `cv` attribute.</span>
         <span class="c1"># This will be automatically used in `self.get_split` to split</span>
         <span class="c1"># the arrays provided.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">cv</span> <span class="o">=</span> <span class="n">GroupKFold</span><span class="p">(</span><span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">random_state</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">seed</span><span class="p">)</span>
+        <span class="c1"># Seed the folds with get_seed, so each repetition draws new</span>
+        <span class="c1"># folds (scikit-learn &gt;= 1.6 for a shuffled GroupKFold).</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">cv</span> <span class="o">=</span> <span class="n">GroupKFold</span><span class="p">(</span>
+            <span class="n">n_splits</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+            <span class="n">random_state</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">get_seed</span><span class="p">(</span><span class="n">use_repetition</span><span class="o">=</span><span class="kc">True</span><span class="p">),</span>
+        <span class="p">)</span>
 
         <span class="c1"># If the cross-validation requires some metadata, it can be</span>
         <span class="c1"># provided in the `cv_metadata` attribute. This will be passed</span>
