@@ -803,9 +803,14 @@ results. Never write them back into persisted results, and use the
 <code class="docutils literal notranslate"><span class="pre">*_full_name</span></code> columns as the canonical identity.</p>
 </section>
 <section id="custom-html-result-page">
-<h2>Custom HTML result page<a class="headerlink" href="#custom-html-result-page" title="Link to this heading">#</a></h2>
-<p>To replace the whole result page, pass a
-<a class="reference external" href="https://www.makotemplates.org">Mako</a> template to <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">plot</span></code>:</p>
+<span id="custom-html-page"></span><h2>Custom HTML result page<a class="headerlink" href="#custom-html-result-page" title="Link to this heading">#</a></h2>
+<p>To replace the whole result page, set a
+<a class="reference external" href="https://www.makotemplates.org">Mako</a> template in the benchmark’s
+<code class="docutils literal notranslate"><span class="pre">config.yml</span></code>, with a path relative to the benchmark folder:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">html_template</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">templates/my_page.mako.html</span>
+</pre></div>
+</div>
+<p>or pass it to <code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">plot</span></code>, which takes precedence over the config:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>benchopt<span class="w"> </span>plot<span class="w"> </span>.<span class="w"> </span>--html-template<span class="w"> </span>my_page.mako.html
 </pre></div>
 </div>
@@ -819,6 +824,12 @@ the plot name, then by the plot name followed by its option values, e.g.
 results that no default plot gives, add a custom <code class="docutils literal notranslate"><span class="pre">table</span></code> plot computing them.
 As the template is rendered in the benchmark’s process, it can import from
 <code class="docutils literal notranslate"><span class="pre">benchmark_utils</span></code>.</p>
+<p>The result files store the <code class="docutils literal notranslate"><span class="pre">html_template</span></code> of the config. The <a class="reference external" href="https://benchopt.github.io/results/">result
+website</a> renders the published results
+with the custom plots and this template, fetched from the head of the
+benchmark’s GitHub repository, given by the <code class="docutils literal notranslate"><span class="pre">url</span></code> of its objective. A custom
+plot that fails there is left out of the page, and a template that fails is
+replaced by the default page.</p>
 <p>The default template, <a class="reference external" href="https://github.com/benchopt/benchopt/blob/main/benchopt/plotting/html/templates/result.mako.html">result.mako.html</a>,
 is a good starting point for your own.</p>
 </section>
