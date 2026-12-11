@@ -514,8 +514,9 @@ benchmark. It can be used to configure the visualization or the data directory.
 The available options are:</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">plots</span></code>, <em>list</em>: Select the plots to display for the benchmark. Should be
-valid plot kinds. The list can simply be one item by line, with each item
-indented, as:</p>
+valid plot kinds. By default, all plots are shown, except the objective
+curve and the bar chart when every method is run once. The list can simply
+be one item by line, with each item indented, as:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">plots</span><span class="p">:</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">objective_curve</span>
 <span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">bar_chart</span>
