@@ -472,12 +472,13 @@ the benchmark runner has not yet created the correct runtime context, and the
 seed has not been initialized.</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>When <code class="docutils literal notranslate"><span class="pre">get_data</span></code> is called by <a class="reference internal" href="../benchmark_workflow/run_benchmark.html#prepare-datasets"><span class="std std-ref">benchopt prepare</span></a>,
-only the dataset is known. A <code class="docutils literal notranslate"><span class="pre">Dataset</span></code> may therefore only call
-<code class="docutils literal notranslate"><span class="pre">get_seed(use_dataset=True)</span></code> from <code class="docutils literal notranslate"><span class="pre">get_data</span></code>; requesting the objective,
-solver or repetition seed raises an error, since these are not defined at
-preparation time. Use the same <code class="docutils literal notranslate"><span class="pre">--seed</span></code> for <code class="docutils literal notranslate"><span class="pre">prepare</span></code> and <code class="docutils literal notranslate"><span class="pre">run</span></code> so the
-prepared data matches the run.</p>
+<p>During <a class="reference internal" href="../benchmark_workflow/run_benchmark.html#prepare-datasets"><span class="std std-ref">benchopt prepare</span></a>, only the dataset is
+known. A <code class="docutils literal notranslate"><span class="pre">Dataset.prepare</span></code> may therefore only call
+<code class="docutils literal notranslate"><span class="pre">get_seed(use_dataset=True)</span></code>. Requesting the objective, solver or
+repetition seed raises an error, since these are not defined at preparation
+time. A dataset without <code class="docutils literal notranslate"><span class="pre">prepare</span></code> falls back to <code class="docutils literal notranslate"><span class="pre">get_data</span></code>, which runs as
+the first repetition and may also use <code class="docutils literal notranslate"><span class="pre">use_repetition=True</span></code>. Use the same
+<code class="docutils literal notranslate"><span class="pre">--seed</span></code> for <code class="docutils literal notranslate"><span class="pre">prepare</span></code> and <code class="docutils literal notranslate"><span class="pre">run</span></code> so the prepared data matches the run.</p>
 </div>
 <section id="examples">
 <h3>Examples<a class="headerlink" href="#examples" title="Link to this heading">#</a></h3>
