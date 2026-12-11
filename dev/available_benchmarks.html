@@ -393,7 +393,12 @@
             <nav aria-label="Page">
                 <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#featured-benchmarks">Featured benchmarks</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-benchmarks">More benchmarks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-benchmarks">More benchmarks</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#machine-learning">Machine learning</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optimization">Optimization</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#older-optimization-benchmarks">Older optimization benchmarks</a></li>
+</ul>
+</li>
 </ul>
             </nav>
         </div>
@@ -413,31 +418,40 @@
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-0-content" class="sd-tab-label" for="sd-tab-item-0">
-NanoGPT</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
-<p>A benchmark comparing various optimizers on training <code class="docutils literal notranslate"><span class="pre">NanoGPT</span></code> models.</p>
+TSRadar</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
+<p>TSRadar compares time series foundation models on forecasting,
+classification and EEG tasks, with one protocol for every model.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><style type="text/css">
 span.prompt1:before {
   content: "$ ";
 }
-</style><span class="prompt1">git<span class="w"> </span>clone<span class="w"> </span>https://github.com/benchopt/benchmark_nanogpt.git</span>
+</style><span class="prompt1">git<span class="w"> </span>clone<span class="w"> </span>https://github.com/benchopt/tsradar.git</span>
+<span class="prompt1">benchopt<span class="w"> </span>run<span class="w"> </span>tsradar</span>
+</pre></div></div><p>which will produce an interactive HTML report to visualize the results.</p>
+</div>
+<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
+NanoGPT</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<p>A benchmark comparing various optimizers on training <code class="docutils literal notranslate"><span class="pre">NanoGPT</span></code> models.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span class="prompt1">git<span class="w"> </span>clone<span class="w"> </span>https://github.com/benchopt/benchmark_nanogpt.git</span>
 <span class="prompt1">benchopt<span class="w"> </span>run<span class="w"> </span>benchmark_nanogpt</span>
 </pre></div></div><p>which will produce an interactive HTML report to visualize the results.</p>
 <iframe class="benchmark_result"
       src="https://benchopt.github.io/results/benchmark_nanogpt_benchmark_nanogpt_benchopt_run_2025-10-31_13h48m48.html"
    frameBorder='0' style="position: relative; width: 100%;">
 </iframe></div>
-<input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
-<label aria-controls="sd-tab-item-1-content" class="sd-tab-label" for="sd-tab-item-1">
-Unsupervised Domain Adaptation</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
+<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" for="sd-tab-item-2">
+Unsupervised Domain Adaptation</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
 <p>A benchmark comparing various methods for unsupervised domain adaptation.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span class="prompt1">git<span class="w"> </span>clone<span class="w"> </span>https://github.com/scikit-adaptation/skada-bench.git</span>
 <span class="prompt1">benchopt<span class="w"> </span>run<span class="w"> </span>skada-bench<span class="w"> </span>--config<span class="w"> </span>configs/Simulated.yml<span class="w"> </span>--no-plot</span>
 </pre></div></div><p>which will produce a parquet file with the results that can be visualized
 using instruction on the <code class="docutils literal notranslate"><span class="pre">README.md</span></code> of the <a class="github reference external" href="https://github.com/scikit-adaptation/skada-bench">scikit-adaptation/skada-bench</a>.</p>
 </div>
-<input id="sd-tab-item-2" name="sd-tab-set-0" type="radio">
-<label aria-controls="sd-tab-item-2-content" class="sd-tab-label" for="sd-tab-item-2">
-Minimal benchmark</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
+<input id="sd-tab-item-3" name="sd-tab-set-0" type="radio">
+<label aria-controls="sd-tab-item-3-content" class="sd-tab-label" for="sd-tab-item-3">
+Minimal benchmark</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
 <p>A minimal benchmark comparing various solvers on a toy problem.</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span class="prompt1">benchopt<span class="w"> </span>run<span class="w"> </span>examples/minimal_benchmark</span>
 </pre></div></div><p>which will produce an interactive HTML report to visualize the results.</p>
@@ -452,56 +466,76 @@ learning tasks.</p>
 </section>
 <section id="more-benchmarks">
 <h2>More benchmarks<a class="headerlink" href="#more-benchmarks" title="Link to this heading">#</a></h2>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>Some benchmarks are briefly described in the list below. For a complete
-list of benchmarks, see GitHub repositories of the form <a class="reference external" href="https://github.com/orgs/benchopt/repositories?q=benchmark_&amp;type=all&amp;language=&amp;sort=stargazers/">benchopt/benchmark_*</a>.</p>
-</div>
-<p><strong>Notation:</strong>  In what follows, <span class="math notranslate nohighlight">\(n\)</span> (or <code class="docutils literal notranslate"><span class="pre">n_samples</span></code>) stands for the number of samples and <span class="math notranslate nohighlight">\(p\)</span> (or <code class="docutils literal notranslate"><span class="pre">n_features</span></code>) stands for the number of features.</p>
+<section id="machine-learning">
+<h3>Machine learning<a class="headerlink" href="#machine-learning" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/benchopt/tsradar">TSRadar</a>: time series foundation
+models on forecasting, classification and EEG tasks.</p></li>
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_nanogpt">NanoGPT</a>: optimizers for
+training GPT models.</p></li>
+<li><p><a class="reference external" href="https://github.com/scikit-adaptation/skada-bench">SKADA-Bench</a>:
+unsupervised domain adaptation.</p></li>
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_inverse_problems">Inverse problems</a>:
+image restoration with DeepInv.</p></li>
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_bci">BCI</a>: brain computer
+interface decoding.</p></li>
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_tsad">Time series anomaly detection</a>.</p></li>
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_resnet_classif">ResNet classification</a>
+(<a class="reference external" href="https://benchopt.github.io/results/benchmark_resnet_classif.html">results</a>).</p></li>
+</ul>
+</section>
+<section id="optimization">
+<h3>Optimization<a class="headerlink" href="#optimization" title="Link to this heading">#</a></h3>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_bilevel">Bilevel optimization</a>
+(<a class="reference external" href="https://benchopt.github.io/results/benchmark_bilevel.html">results</a>).</p></li>
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_lasso">Lasso</a>
+(<a class="reference external" href="https://benchopt.github.io/results/benchmark_lasso.html">results</a>).</p></li>
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_logreg_l2">L2-regularized logistic regression</a>
+(<a class="reference external" href="https://benchopt.github.io/results/benchmark_logreg_l2.html">results</a>).</p></li>
+</ul>
+</section>
+<section id="older-optimization-benchmarks">
+<h3>Older optimization benchmarks<a class="headerlink" href="#older-optimization-benchmarks" title="Link to this heading">#</a></h3>
+<p>These benchmarks on classical convex problems are less actively maintained.</p>
+<details class="sd-sphinx-override sd-dropdown sd-card sd-mb-3">
+<summary class="sd-summary-title sd-card-header">
+<span class="sd-summary-text">Show the older optimization benchmarks</span><span class="sd-summary-state-marker sd-summary-chevron-right"><svg version="1.1" width="1.5em" height="1.5em" class="sd-octicon sd-octicon-chevron-right" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.72 18.78a.75.75 0 0 1 0-1.06L14.44 12 8.72 6.28a.751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018l6.25 6.25a.75.75 0 0 1 0 1.06l-6.25 6.25a.75.75 0 0 1-1.06 0Z"></path></svg></span></summary><div class="sd-summary-content sd-card-body docutils">
+<p class="sd-card-text"><strong>Notation:</strong>  In what follows, <span class="math notranslate nohighlight">\(n\)</span> (or <code class="docutils literal notranslate"><span class="pre">n_samples</span></code>) stands for the number of samples and <span class="math notranslate nohighlight">\(p\)</span> (or <code class="docutils literal notranslate"><span class="pre">n_features</span></code>) stands for the number of features.</p>
 <div class="math notranslate nohighlight">
 \[y \in \mathbb{R}^n, X = [x_1^\top, \dots, x_n^\top]^\top \in \mathbb{R}^{n \times p}\]</div>
 <ul class="simple">
-<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_ols">Ordinary Least Squares (OLS)</a>: <a class="reference external" href="https://github.com/benchopt/benchmark_ols/actions"><img alt="Build Status OLS" src="https://github.com/benchopt/benchmark_ols/actions/workflows/main.yml/badge.svg" /></a></p></li>
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_ols">Ordinary Least Squares (OLS)</a></p></li>
 </ul>
 <div class="math notranslate nohighlight">
 \[\min_w \frac{1}{2} \|y - Xw\|^2_2\]</div>
 <ul class="simple">
-<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_nnls">Non-Negative Least Squares (NNLS)</a>: <a class="reference external" href="https://github.com/benchopt/benchmark_nnls/actions"><img alt="Build Status NNLS" src="https://github.com/benchopt/benchmark_nnls/actions/workflows/main.yml/badge.svg" /></a></p></li>
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_nnls">Non-Negative Least Squares (NNLS)</a></p></li>
 </ul>
 <div class="math notranslate nohighlight">
 \[\min_{w \geq 0} \frac{1}{2} \|y - Xw\|^2_2\]</div>
 <ul class="simple">
-<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_lasso">LASSO: L1-regularized least squares</a>: <a class="reference external" href="https://github.com/benchopt/benchmark_lasso/actions"><img alt="Build Status Lasso" src="https://github.com/benchopt/benchmark_lasso/actions/workflows/main.yml/badge.svg" /></a></p></li>
-</ul>
-<div class="math notranslate nohighlight">
-\[\min_w \frac{1}{2} \|y - Xw\|^2_2 + \lambda \|w\|_1\]</div>
-<ul class="simple">
-<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_logreg_l2">L2-regularized logistic regression</a>: <a class="reference external" href="https://github.com/benchopt/benchmark_logreg_l2/actions"><img alt="Build Status LogRegL2" src="https://github.com/benchopt/benchmark_logreg_l2/actions/workflows/main.yml/badge.svg" /></a></p></li>
-</ul>
-<div class="math notranslate nohighlight">
-\[\min_w \sum_{i=1}^{n} \log(1 + \exp(-y_i x_i^\top w)) + \frac{\lambda}{2} \|w\|_2^2\]</div>
-<ul class="simple">
-<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_logreg_l1">L1-regularized logistic regression</a>: <a class="reference external" href="https://github.com/benchopt/benchmark_logreg_l1/actions"><img alt="Build Status LogRegL1" src="https://github.com/benchopt/benchmark_logreg_l1/actions/workflows/main.yml/badge.svg" /></a></p></li>
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_logreg_l1">L1-regularized logistic regression</a></p></li>
 </ul>
 <div class="math notranslate nohighlight">
 \[\min_w \sum_{i=1}^{n} \log(1 + \exp(-y_i x_i^\top w)) + \lambda \|w\|_1\]</div>
 <ul class="simple">
-<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_huber_l2">L2-regularized Huber regression</a>: <a class="reference external" href="https://github.com/benchopt/benchmark_huber_l2/actions"><img alt="Build Status HuberL2" src="https://github.com/benchopt/benchmark_huber_l2/actions/workflows/main.yml/badge.svg" /></a></p></li>
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_huber_l2">L2-regularized Huber regression</a></p></li>
 </ul>
 <div class="math notranslate nohighlight">
 \[\min_{w, \sigma} {\sum_{i=1}^n \left(\sigma + H_{\epsilon}\left(\frac{X_{i}w - y_{i}}{\sigma}\right)\sigma\right) + \lambda \|w\|_2^2}\]</div>
-<p>where</p>
+<p class="sd-card-text">where</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}H_{\epsilon}(z) = \begin{cases}
        z^2, &amp; \text {if } |z| &lt; \epsilon, \\
        2\epsilon|z| - \epsilon^2, &amp; \text{otherwise}
 \end{cases}\end{split}\]</div>
 <ul class="simple">
-<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_quantile_regression">L1-regularized quantile regression</a>: <a class="reference external" href="https://github.com/benchopt/benchmark_quantile_regression/actions"><img alt="Build Status QuantileRegL1" src="https://github.com/benchopt/benchmark_quantile_regression/actions/workflows/main.yml/badge.svg" /></a></p></li>
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_quantile_regression">L1-regularized quantile regression</a></p></li>
 </ul>
 <div class="math notranslate nohighlight">
 \[\min_{w} \frac{1}{n} \sum_{i=1}^{n} PB_q(y_i - X_i w) + \lambda ||w||_1\]</div>
-<p>where <span class="math notranslate nohighlight">\(PB_q\)</span> is the pinball loss:</p>
+<p class="sd-card-text">where <span class="math notranslate nohighlight">\(PB_q\)</span> is the pinball loss:</p>
 <div class="math notranslate nohighlight">
 \[\begin{split}PB_q(t) = q \max(t, 0) + (1 - q) \max(-t, 0) =
 \begin{cases}
@@ -510,27 +544,39 @@ list of benchmarks, see GitHub repositories of the form <a class="reference exte
     (q - 1) t, &amp; t &lt; 0
 \end{cases}\end{split}\]</div>
 <ul class="simple">
-<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_linear_ica">Linear ICA</a>: <a class="reference external" href="https://github.com/benchopt/benchmark_linear_ica/actions"><img alt="Build Status LinearICA" src="https://github.com/benchopt/benchmark_linear_ica/actions/workflows/main.yml/badge.svg" /></a></p></li>
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_linear_ica">Linear ICA</a></p></li>
 </ul>
-<p>Given some data <span class="math notranslate nohighlight">\(X  \in \mathbb{R}^{d \times n}\)</span> assumed to be linearly
+<p class="sd-card-text">Given some data <span class="math notranslate nohighlight">\(X  \in \mathbb{R}^{d \times n}\)</span> assumed to be linearly
 related to unknown independent sources <span class="math notranslate nohighlight">\(S  \in \mathbb{R}^{d \times n}\)</span> with</p>
 <div class="math notranslate nohighlight">
 \[X = A S\]</div>
-<p>where <span class="math notranslate nohighlight">\(A  \in \mathbb{R}^{d \times d}\)</span> is also unknown, the objective of
+<p class="sd-card-text">where <span class="math notranslate nohighlight">\(A  \in \mathbb{R}^{d \times d}\)</span> is also unknown, the objective of
 linear ICA is to recover <span class="math notranslate nohighlight">\(A\)</span> up to permutation and scaling of its columns.
 The objective in this benchmark is related to some estimation on <span class="math notranslate nohighlight">\(A\)</span>
 quantified with the so-called AMARI distance.</p>
 <ul class="simple">
-<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_jointdiag">Approximate Joint Diagonalization (AJD)</a>: <a class="reference external" href="https://github.com/benchopt/benchmark_jointdiag/actions"><img alt="Build Status JointDiag" src="https://github.com/benchopt/benchmark_jointdiag/actions/workflows/main.yml/badge.svg" /></a></p></li>
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_jointdiag">Approximate Joint Diagonalization (AJD)</a></p></li>
 </ul>
-<p>Given n square symmetric positive matrices <span class="math notranslate nohighlight">\(C^i\)</span>, it consists of solving
+<p class="sd-card-text">Given n square symmetric positive matrices <span class="math notranslate nohighlight">\(C^i\)</span>, it consists of solving
 the following problem:</p>
 <div class="math notranslate nohighlight">
 \[\min_B \frac{1}{2n} \sum_{i=1}^n \log |\textrm{diag} (B C^i B^{\top}) | - \log | B C^i B^{\top} |\]</div>
-<p>where <span class="math notranslate nohighlight">\(|\cdot|\)</span> stands for the matrix determinant and <span class="math notranslate nohighlight">\(\textrm{diag}\)</span> stands
+<p class="sd-card-text">where <span class="math notranslate nohighlight">\(|\cdot|\)</span> stands for the matrix determinant and <span class="math notranslate nohighlight">\(\textrm{diag}\)</span> stands
 for the operator that keeps only the diagonal elements of a matrix. Optionally, the
 matrix <span class="math notranslate nohighlight">\(B\)</span> can be enforced to be orthogonal.</p>
-<p>See <a class="reference external" href="https://github.com/orgs/benchopt/repositories?q=benchmark_+sort%3Aname-asc">benchmark_* repositories on GitHub</a> for more.</p>
+<p class="sd-card-text">Other optimization benchmarks:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://github.com/jolars/benchmark_lasso_path">Lasso path</a></p></li>
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_elastic_net">Elastic Net</a></p></li>
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_mcp">MCP</a></p></li>
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_slope">SLOPE</a></p></li>
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_linear_svm_binary_classif_no_intercept">Linear SVM for binary classification</a></p></li>
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_tv_1d">1D total variation denoising</a></p></li>
+<li><p><a class="reference external" href="https://github.com/benchopt/benchmark_tv_2d">2D total variation denoising</a></p></li>
+</ul>
+</div>
+</details><p>See <a class="reference external" href="https://github.com/orgs/benchopt/repositories?q=benchmark_+sort%3Aname-asc">benchmark_* repositories on GitHub</a> for more.</p>
+</section>
 </section>
 </section>
 
@@ -582,7 +628,12 @@ matrix <span class="math notranslate nohighlight">\(B\)</span> can be enforced t
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#featured-benchmarks">Featured benchmarks</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-benchmarks">More benchmarks</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#more-benchmarks">More benchmarks</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#machine-learning">Machine learning</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#optimization">Optimization</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#older-optimization-benchmarks">Older optimization benchmarks</a></li>
+</ul>
+</li>
 </ul>
   </nav></div>
 
