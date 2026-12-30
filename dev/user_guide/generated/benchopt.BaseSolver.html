@@ -538,6 +538,8 @@ Else, the <cite>stop_val</cite> parameter should be specified.</p>
 <dd class="field-odd"><dl class="simple">
 <dt><strong>stop_val</strong><span class="classifier">int | float | callable</span></dt><dd><p>Value for the stopping criterion of the solver for. It allows to
 sample the time/accuracy curve in the benchmark.
+With the <code class="docutils literal notranslate"><span class="pre">&quot;iteration&quot;</span></code> strategy, the first call is <code class="docutils literal notranslate"><span class="pre">run(0)</span></code>,
+which should leave the initial point for <code class="docutils literal notranslate"><span class="pre">get_result</span></code>.
 If it is a callable, then it should act as a callback. This
 callback should be called once for each iteration with argument
 the current iterate <cite>parameters</cite>. The callback returns False when

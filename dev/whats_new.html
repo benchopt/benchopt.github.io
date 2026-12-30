@@ -543,6 +543,12 @@ By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">prepare</span></code> fallback to <code class="docutils literal notranslate"><span class="pre">get_data</span></code> now works when calling
 <code class="docutils literal notranslate"><span class="pre">get_seed(use_repetition=True)</span></code>. By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1070">#1070</a>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">benchopt</span> <span class="pre">test</span></code> quotes the arguments it passes to pytest, so that
+<code class="docutils literal notranslate"><span class="pre">-k</span> <span class="pre">&quot;not</span> <span class="pre">get_data&quot;</span></code> works, and its help lists <code class="docutils literal notranslate"><span class="pre">--skip-install</span></code>.
+<code class="docutils literal notranslate"><span class="pre">group_by</span></code> in a parallel config accepts the comma-separated form of the
+CLI. <code class="docutils literal notranslate"><span class="pre">get_instance</span></code> raises on an unknown parameter, instead of silently
+keeping the default value.
+By <a class="reference external" href="https://tommoral.github.io">Thomas Moreau</a> (<a class="reference external" href="https://github.com/benchopt/benchopt/pull/1082">#1082</a>)</p></li>
 </ul>
 </section>
 </section>

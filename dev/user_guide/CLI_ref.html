@@ -830,7 +830,7 @@ dataset), additional values can be given with the following syntax:</p>
 <dl class="std option">
 <dt class="sig sig-object std" id="cmdoption-benchopt-test-env-name">
 <span class="sig-name descname"><span class="pre">--env-name</span></span><span class="sig-prename descclassname"> <span class="pre">&lt;NAME&gt;</span></span><a class="headerlink" href="#cmdoption-benchopt-test-env-name" title="Link to this definition">#</a></dt>
-<dd><p>Environment to run the test in. If it is not provided a temporary one is created for the test.</p>
+<dd><p>Environment to run the tests in. If it is not provided, the tests run in the current environment, and the install tests create a temporary one.</p>
 </dd></dl>
 
 <dl class="std option">
@@ -852,6 +852,7 @@ dataset), additional values can be given with the following syntax:</p>
 <dd><p>Optional argument(s)</p>
 </dd></dl>
 
+<p>Other arguments are passed to pytest, e.g. <cite>-k EXPR</cite>, <cite>-x</cite>, and the benchopt options <cite>–skip-install</cite> (skip the solvers’ install tests) and <cite>–skip-env</cite> (skip the tests that create a conda env).</p>
 </section>
 </section>
 <section id="benchopt-process-results">
